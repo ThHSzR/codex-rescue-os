@@ -1,0 +1,5 @@
+usbutils
+util-linux
+pciutils
+smartmontools
+nvme-cli
