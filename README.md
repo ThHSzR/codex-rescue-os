@@ -4,7 +4,7 @@ Linux portátil para diagnóstico e recuperação assistida por IA. Protótipo p
 
 ## Primeiro uso no Ubuntu
 
-Conecte o pendrive e execute sem sudo, na raiz do projeto.
+Comece com o pendrive desconectado. Execute sem sudo na raiz do projeto e repita `make audit` após conectar o Kingston.
 
 ```sh
 make test
@@ -16,3 +16,5 @@ A auditoria usa Bash, util-linux e, opcionalmente, usbutils. Compare a lista ant
 Registre resultados anonimizados no [diário](docs/development-log/001.md). Não publique saídas brutas de clientes.
 
 [Arquitetura](docs/architecture.md) · [Decisões](docs/decisions/001.md) · [Testes](docs/experiments/protocol.md) · [Plano](ROADMAP.md) · [Segurança](SECURITY.md)
+
+[Primeiro teste no Ubuntu](docs/installation.md) · [Requisitos e critérios de aceitação](docs/requirements.md)
