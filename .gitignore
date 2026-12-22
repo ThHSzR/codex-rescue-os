@@ -1,0 +1,12 @@
+*.iso
+*.img
+*.qcow2
+*.raw
+.env*
+*.pem
+*.key
+.codex/
+logs/
+backups/
+workspace/
+out/

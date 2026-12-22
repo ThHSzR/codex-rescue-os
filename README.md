@@ -1,2 +1,18 @@
-# codex-rescue-os
-Portable Linux environment for AI-assisted diagnostics and recovery
+# Codex Rescue OS
+
+Linux portátil para diagnóstico e recuperação assistida por IA. Protótipo para Debian Live amd64 em um Kingston de 16 GB. Ainda não há imagem inicializável.
+
+## Primeiro uso no Ubuntu
+
+Conecte o pendrive e execute sem sudo, na raiz do projeto.
+
+```sh
+make test
+make audit
+```
+
+A auditoria usa Bash, util-linux e, opcionalmente, usbutils. Compare a lista antes e depois de conectar o Kingston. Confira modelo, capacidade e transporte. Em caso de ambiguidade, retire outros dispositivos USB de armazenamento e repita. A topologia USB mostra a velocidade negociada. O desempenho real requer medição separada.
+
+Registre resultados anonimizados no [diário](docs/development-log/001.md). Não publique saídas brutas de clientes.
+
+[Arquitetura](docs/architecture.md) · [Decisões](docs/decisions/001.md) · [Testes](docs/experiments/protocol.md) · [Plano](ROADMAP.md) · [Segurança](SECURITY.md)
