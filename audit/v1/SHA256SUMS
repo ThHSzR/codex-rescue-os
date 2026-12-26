@@ -8,8 +8,9 @@ d1d3c3b5e468efa955f502d3e4b72e97a58a01ece195ff68d98a6a3276f02ded  ./05-boot-usb-
 e810a6ee028c6067f3a2b7b233326fde1fd57e40f9e35324999893b1800a1e4d  ./08-chat.md
 b65bbad40add2e014395c49d96596c1ea757b3bac0f4003cfebb7f13817fe445  ./09-autonomia.md
 afc40c213c2410ae62cef3493628d6c91814322442d31f7a35957bf41427dbe3  ./10-planejamento.md
-d75552685b2676fc0af5ac33f5c0696886f2c27a6a354bfe5181544993e6b7c1  ./README.md
-6ea1ce35f10a3d622f8665defd125184435348b9c5acecbf39d5658a2a1044b5  ./eventos.jsonl
+56a982f91c3ee3eba94bdbd8728d133f630101d36eb203e0bfc29dd3771cbdce  ./11-propostas.md
+f05fa96fa4a1e3641008af06bb7bd2fb4c542551bc7166db197d97c130c7ae22  ./README.md
+8edb9165482e9b7b752b6f9009b97464a93ba0a3cfeb6a93125721802ee77081  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -30,6 +31,9 @@ b627bfb36eca79517bc9c455be696a6c10996d21cdbb2d91a7ab6da56761c6b5  ./evidence/per
 c62338b191306807115209c1b4ac66550a50b117b87b590b87a68471baf94940  ./evidence/planner-interrupted.txt
 d3bda28d91325e17b77ed6c198ad504474f37cc2ebc2cfd7af0f30d2e223d468  ./evidence/planner-tests.txt
 e88d1a9a1c6dec32e38a020c6c17942892ff80641e300df1f3c88125ffad63e1  ./evidence/planner-uefi.png
+52aba4b90782bb3fb41c0738699ac968923d3186cff0153d64534ab242b49cb4  ./evidence/proposal-codex.txt
+b94338d57035e17e88b3e280ae6a0c480e2a3682acb2c0d857daf64cae339ea4  ./evidence/proposal-readback.txt
+f1b9a7b1499e83329cf7929bc17f5d04fa26ffd7e1364eeeb6c0a40a43c00b3d  ./evidence/proposal-tests.txt
 6276c5cb75e05c95f9a5ffa8824157c9202282962cbb931ae3236be5131ef488  ./evidence/real-bios-console.png
 b63656f4f5a2e6947724263c4a66c443dbeac55f7f80d7a0734f609170011ce6  ./evidence/real-bios-diagnose.png
 0a55142cc0b5397e31d0e496d0a5b87db392d597aa3bdd282dfc89aad6f138eb  ./evidence/real-bios-marker.png

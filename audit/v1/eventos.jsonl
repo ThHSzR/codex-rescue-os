@@ -18,3 +18,5 @@
 {"data":"2026-12-26","evento":"planejador_codex","resultado":"hipotese","sondas":["links","rotas"],"dados":"sinteticos"}
 {"data":"2026-12-26","evento":"planejador_uefi","resultado":"chat_e_catalogo_visiveis","origem":"Kingston físico em QEMU sem rede"}
 {"data":"2026-12-26","evento":"planejador_host","resultado":"hipotese","sondas":["memoria","temperatura"],"dados":"medições pontuais reais do host"}
+{"data":"2026-12-26","evento":"proposta_codex","dados":"sintéticos","proposta":"linux_localhost","testes":40,"modulos_usb":"cmp_ok"}
+{"data":"2026-12-26","evento":"proposta_usb","uefi":"timeout_udisks_antes_da_vm","testes_releitura":14}

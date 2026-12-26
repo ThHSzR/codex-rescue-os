@@ -1,0 +1,19 @@
+test_chat_consumes_offer_only_once (test_proposals.Proposals.test_chat_consumes_offer_only_once) ... ok
+test_concurrent_change_preserved (test_proposals.Proposals.test_concurrent_change_preserved) ... ok
+test_content_changed_before_review (test_proposals.Proposals.test_content_changed_before_review) ... ok
+test_dns_requires_link_route_and_failed_lookup (test_proposals.Proposals.test_dns_requires_link_route_and_failed_lookup) ... ok
+test_executor_hash (test_proposals.Proposals.test_executor_hash) ... ok
+test_expired_approval_writes_nothing (test_proposals.Proposals.test_expired_approval_writes_nothing) ... ok
+test_expiry (test_proposals.Proposals.test_expiry) ... ok
+test_functional_failure_reverts (test_proposals.Proposals.test_functional_failure_reverts) ... ok
+test_functional_localhost (test_proposals.Proposals.test_functional_localhost) ... ok
+test_hypothesis_is_not_permission (test_proposals.Proposals.test_hypothesis_is_not_permission) ... ok
+test_proposal_to_rollback_audit (test_proposals.Proposals.test_proposal_to_rollback_audit) ... ok
+test_reject_injected_or_wrong_target (test_proposals.Proposals.test_reject_injected_or_wrong_target) ... ok
+test_success_and_replay (test_proposals.Proposals.test_success_and_replay) ... ok
+test_wrong_code (test_proposals.Proposals.test_wrong_code) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.111s
+
+OK

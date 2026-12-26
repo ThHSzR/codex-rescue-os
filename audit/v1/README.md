@@ -27,3 +27,4 @@ Registro reproduzível da origem, preflight, construção, verificações e limi
 [Investigação e reparos](09-autonomia.md)
 
 [Planejamento pelo Codex](10-planejamento.md)
+- [11 — Propostas de reparo](11-propostas.md)

@@ -11,3 +11,4 @@
 - Investigação por sintoma e reparos restritos de hosts e DNS com confirmação, checkpoint e reversão.
 
 - Planejamento iterativo pelo Codex com catálogo fechado, limite de rodadas, auditoria por caso e /retomar.
+- Propostas de localhost e DNS vinculadas às sondas, revisão local, checkpoint e reversão após falha de validação.

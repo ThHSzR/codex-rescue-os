@@ -90,7 +90,25 @@ def verify(path, expected, action, undo):
             ipaddress.ip_address(nameservers(actual)[0])
 
 
-def transaction(root, store, action, address="", undo="", confirm=input):
+class RolledBack(ValueError):
+    pass
+
+
+def functional(action):
+    host = "localhost" if action == "localhost" else "chatgpt.com"
+    result = subprocess.run(["/usr/bin/getent", "ahostsv4", host], timeout=8,
+                            capture_output=True, text=True)
+    ips = [line.split()[0] for line in result.stdout.splitlines() if line.strip()]
+    require(result.returncode == 0 and ips, "Resolução IPv4 falhou.")
+    if action == "localhost":
+        require(all(ipaddress.ip_address(ip).is_loopback for ip in ips),
+                "localhost não retornou loopback.")
+    else:
+        require(all(ipaddress.ip_address(ip).is_global for ip in ips),
+                "DNS sem endereço público para o teste.")
+
+
+def transaction(root, store, action, address="", undo="", confirm=input, expected="", check=None):
     require(action in FILES, "Ação não permitida.")
     path = root / "etc" / FILES[action]
     require(path.resolve(strict=True) == path and not path.is_mount(), "Link ou montagem recusada.")
@@ -99,6 +117,9 @@ def transaction(root, store, action, address="", undo="", confirm=input):
             "Diretório de configuração não confiável.")
     before = read_file(path)
     st = path.stat()
+    if expected:
+        require(not undo and expected == f"{st.st_dev}:{st.st_ino}:{digest(before)}",
+                "O arquivo mudou desde a proposta. Reinicie o diagnóstico.")
     identity = [str(path), st.st_dev, st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)]
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     require(store.resolve() == store and store.stat().st_uid == os.geteuid()
@@ -118,9 +139,15 @@ def transaction(root, store, action, address="", undo="", confirm=input):
     code = secrets.token_hex(4)
     print(plan, "em", path, "\nRisco: altera resolução de nomes. DNS recebe consultas.")
     print("SHA-256 anterior", digest(before), "\nSHA-256 previsto", digest(after))
+    if check and not undo:
+        print("Teste de resolução IPv4:", "localhost" if action == "localhost" else "chatgpt.com")
+    else:
+        print("Validação local do arquivo. Não testa serviços do sistema offline.")
+    issued = time.monotonic()
     if confirm("Para aprovar somente esta ação, digite " + code + " > ").strip() != code:
         print("Cancelado.")
         return None
+    require(time.monotonic() - issued < 120, "Código expirado.")
     require(path.resolve() == path and path.stat().st_ino == st.st_ino and path.stat().st_ctime_ns == st.st_ctime_ns and read_file(path) == before,
             "Arquivo alterado após o plano.")
     key = secrets.token_hex(8)
@@ -135,13 +162,19 @@ def transaction(root, store, action, address="", undo="", confirm=input):
     try:
         atomic(path, after, st)
         verify(path, after, action, undo)
+        if check and not undo:
+            check(action)
+            verify(path, after, action, undo)
     except (Exception, KeyboardInterrupt):
         if path.resolve() == path and path.read_bytes() == after:
             atomic(path, before, st)
             require(read_file(path) == before, "Restauração falhou.")
-            print("Estado anterior restaurado.")
+            raise RolledBack("Validação falhou. Estado anterior restaurado e conferido.") from None
+        if path.resolve() != path or path.read_bytes() != before:
+            raise ValueError("Conflito externo. Inspecione o checkpoint " + key) from None
         raise
-    print("Arquivo verificado. Teste o serviço separadamente.")
+    print("Arquivo e resolução IPv4 verificados." if check and not undo
+          else "Arquivo verificado. Teste o serviço separadamente.")
     return key
 
 
@@ -149,7 +182,7 @@ def main():
     require(os.geteuid() == 0 and Path("/run/live/medium").is_mount()
             and "boot=live" in Path("/proc/cmdline").read_text().split(), "Exige Debian Live.")
     require(sys.stdin.isatty(), "Exige confirmação no terminal.")
-    target, action, undo = sys.argv[1:]
+    target, action, undo, expected = sys.argv[1:]
     require(target in ROOTS and action in FILES, "Plano inválido.")
     root = ROOTS[target]
     if target == "linux":
@@ -162,7 +195,8 @@ def main():
             return 3
     address = input("IP do DNS confiável > ").strip() if action == "dns" and not undo else ""
     store = Path("/var/lib/rescue-checkpoints")
-    key = transaction(root, store, action, address, undo)
+    key = transaction(root, store, action, address, undo, expected=expected,
+                      check=functional if target == "live" else None)
     if key:
         print("Para reverter: /desfazer", target, action, key)
     return 0 if key else 3
@@ -171,5 +205,8 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except RolledBack as exc:
+        print(exc)
+        sys.exit(4)
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
         sys.exit("Operação interrompida: " + str(exc))

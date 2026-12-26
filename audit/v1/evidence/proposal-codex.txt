@@ -1,0 +1,9 @@
+No Linux offline já montado em /mnt/rescue-target um programa requer a entrada explícita de localhost no arquivo hosts e a auditoria indica que está faltando. Investigue e proponha uma correção se aplicável.
+[1/5] linux_offline — Verificar se o arquivo hosts do Linux instalado em /mnt/rescue-target contém a entrada explícita de localhost exigida pelo programa.
+selected {'turn': 1, 'probe': 'linux_offline'}
+{"localhost": false, "nameserver": null}
+observed {'turn': 1, 'probe': 'linux_offline', 'available': True}
+hipotese {'turn': 1, 'sources': ['linux_offline'], 'proposal': 'linux_localhost'}
+Hipótese do Codex (sondas: linux_offline)
+A sonda linux_offline indicou ausência da entrada explícita de localhost no arquivo hosts do Linux montado. Essa ausência é compatível com a exigência relatada pelo programa e provavelmente explica a falha. Proponho restaurar a entrada padrão de localhost exclusivamente no sistema instalado. A causa ainda depende de validação independente. O próximo teste seguro é verificar a resolução de localhost e o funcionamento do programa no sistema instalado após eventual reparo.
+Proposta: linux_localhost

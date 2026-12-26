@@ -92,7 +92,7 @@ def ask(binary, env, cwd, info, history, question, *, schema=None, timeout=120):
         return re.sub(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]", "", out.read_text())[:6000]
 
 
-REPAIR_HASH = "18fa823a91d56c6138017afd7faea3b98c2837db4b2ab9e8c1d21383dd5568ae"
+REPAIR_HASH = "9eea741b2bca63c961d6e3d9f15cc7c960620fd3af676dc07ca9818622f4ac6e"
 
 
 def recommendations(network, root=Path("/etc")):
@@ -114,7 +114,43 @@ def recommendations(network, root=Path("/etc")):
         yield "Plano disponível para análise: /reparar live " + action
 
 
-def repair_command(q):
+def prepare(case):
+    if case.proposal == "nenhum":
+        return None
+    if case.proposal not in planner.candidates(case.observations):
+        raise ValueError("Proposta sem evidência")
+    target, action = case.proposal.split("_")
+    root = planner.ROOTS[target]
+    if target == "linux" and (not root.is_mount() or root.resolve() != root):
+        return None
+    try:
+        stamp = planner.snapshot(root, action)
+    except (OSError, ValueError):
+        return None
+    if not stamp:
+        return None
+    path = root / "etc" / planner.FILES[action]
+    print("Proposta para", path)
+    print("Adicionar 127.0.0.1 localhost" if action == "localhost"
+          else "Adicionar um DNS de sua escolha. Esse servidor receberá consultas.")
+    print("/aplicar abre a revisão e exige código. /cancelar descarta. Validade de 5 minutos.")
+    return (target, action, stamp, case.identifier, time.monotonic())
+
+
+def apply_offer(offer):
+    if not offer or time.monotonic() - offer[4] >= 300:
+        print("Proposta ausente ou expirada. Relate o problema novamente.")
+        return
+    target, action, stamp, identifier, _ = offer
+    if target == "live" and action == "dns":
+        if (not planner.collect("links")["ipv4"] or not planner.collect("rotas")["ipv4"]
+                or planner.collect("dns").get("indisponivel") != "falha NSS ou timeout"):
+            print("Condições de rede alteradas. Refaça o diagnóstico.")
+            return
+    repair_command(f"/reparar {target} {action}", stamp, identifier)
+
+
+def repair_command(q, expected="", identifier=""):
     parts = q.split()
     undo = parts[0] == "/desfazer"
     if (len(parts) != (4 if undo else 3) or parts[1] not in ("live", "linux")
@@ -126,13 +162,15 @@ def repair_command(q):
     if hashlib.sha256(source).hexdigest() != REPAIR_HASH:
         raise RuntimeError("Executor divergente do manifesto.")
     meta = {"target": parts[1], "operation": parts[2]}
+    if identifier:
+        meta["case"] = identifier
     append_audit(LOG, str(os.getuid()), parts[0], "requested", meta)
     if not Path("/run/live/medium").is_mount():
         raise RuntimeError("Reparos disponíveis somente no Debian Live.")
     result = sp.run(["/usr/bin/sudo", "--", "/usr/bin/python3", "-I", "-S", "-c",
-                     source.decode(), parts[1], parts[2], parts[3] if undo else ""],
+                     source.decode(), parts[1], parts[2], parts[3] if undo else "", expected],
                     cwd="/", env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"})
-    status = {0: "verified", 3: "cancelled"}.get(result.returncode, "failed")
+    status = {0: "verified", 3: "cancelled", 4: "rolled_back"}.get(result.returncode, "failed")
     append_audit(LOG, str(os.getuid()), parts[0], status, meta)
 
 
@@ -146,10 +184,11 @@ def chat():
     with tempfile.TemporaryDirectory(dir="/dev/shm", prefix="rescue-") as tmp:
         env = {"HOME": tmp, "CODEX_HOME": tmp, "PATH": "/usr/bin:/bin",
                "LANG": "C.UTF-8", "TERM": os.getenv("TERM", "linux")}
-        history, online, pending = [], False, None
+        history, online, pending, offer = [], False, None, None
         print("\033[2J\033[H\033[1;36m  CODEX RESCUE OS  /  Diagnóstico assistido\033[0m")
         print("  Após /login, o Codex escolhe até 5 sondas por relato e revisa o plano.")
         print("  /retomar   continuar após falha (até 5 min)    /sondas   catálogo")
+        print("  /aplicar   revisar proposta do Codex     /cancelar   descartar")
         print("  /reparar   opções com checkpoint     /desfazer   restaurar")
         print("  /login   conectar ao ChatGPT pelo navegador de outro dispositivo")
         print("  /local   diagnóstico offline     /dados   resumo técnico")
@@ -163,6 +202,16 @@ def chat():
                     continue
                 if q in ("/menu", "/sair", "0"):
                     return
+                previous, offer = offer, None
+                if q == "/cancelar":
+                    if previous:
+                        append_audit(LOG, str(os.getuid()), "proposal", "cancelled", {"case": previous[3]})
+                    print("Nenhuma proposta pendente.")
+                    continue
+                if q == "/aplicar":
+                    pending = None
+                    apply_offer(previous)
+                    continue
                 if q.split()[0] in ("/reparar", "/desfazer"):
                     pending = None
                     repair_command(q)
@@ -233,6 +282,11 @@ def chat():
                     if q != "/local":
                         print("Investigação local. Use /login para análise pelo Codex.")
                 print(answer)
+                if provider == "codex" and case.proposal != "nenhum":
+                    offer = prepare(case)
+                    audit("offered" if offer else "blocked", {"proposal": case.proposal})
+                    if not offer:
+                        print("Proposta bloqueada. Arquivo gerenciado, ausente ou incompatível.")
                 append_audit(LOG, str(os.getuid()), "chat", "completed",
                              {"provider": provider, "ms": int((time.monotonic()-start)*1000)})
             except (EOFError, KeyboardInterrupt):
