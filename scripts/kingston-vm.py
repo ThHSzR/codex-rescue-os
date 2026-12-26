@@ -1,0 +1,66 @@
+from gi.repository import Gio,GLib
+import os,fcntl
+path='/dev/disk/by-id/usb-Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0'
+dev=os.path.realpath(path)
+bus=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
+res,fds=bus.call_with_unix_fd_list_sync('org.freedesktop.UDisks2','/org/freedesktop/UDisks2/block_devices/'+os.path.basename(dev),'org.freedesktop.UDisks2.Block','OpenForBackup',GLib.Variant('(a{sv})',({},)),None,Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION,120000,None,None)
+fd=fds.get(res.unpack()[0])
+assert os.fstat(fd).st_rdev==os.stat(path).st_rdev and fcntl.fcntl(fd,3)&3==0
+print(dev,os.pread(fd,2,510).hex())
+
+import subprocess as sp, time, tempfile, shutil, socket
+from pathlib import Path
+assert os.pread(fd,2,510)==bytes.fromhex('55aa')
+assert not sp.check_output(['lsblk','-nro','MOUNTPOINTS',dev]).strip()
+with tempfile.TemporaryDirectory(dir='work') as tmp:
+    overlay=tmp+'/usb.qcow2'
+    sp.run(['qemu-img','create','-u','-f','qcow2','-F','raw','-b','/dev/fdset/1',overlay,str(os.lseek(fd,0,2))],check=True)
+    for mode in ('uefi','bios'):
+        mon=tmp+'/'+mode
+        args=['qemu-system-x86_64','-enable-kvm','-m','2048','-smp','1','-nic','none','-display','none','-monitor','unix:'+mon+',server=on,wait=off','-add-fd',f'fd={fd},set=1','-device','qemu-xhci','-blockdev','driver=host_device,filename=/dev/fdset/1,node-name=physical,read-only=on','-blockdev','driver=raw,file=physical,node-name=base,read-only=on','-blockdev','driver=qcow2,node-name=stick,backing=base,file.driver=file,file.filename='+overlay,'-device','usb-storage,drive=stick,bootindex=1']
+        if mode=='uefi':
+            shutil.copyfile('/usr/share/OVMF/OVMF_VARS_4M.fd',tmp+'/vars')
+            args+=['-drive','if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd','-drive','if=pflash,format=raw,file='+tmp+'/vars']
+        p=sp.Popen(args,pass_fds=(fd,))
+        try:
+            time.sleep(2)
+            if p.poll()!=None: raise RuntimeError(p.returncode)
+            with socket.socket(socket.AF_UNIX) as sock:
+                sock.connect(mon)
+                def send(line):
+                    sock.sendall((line+chr(10)).encode())
+                    time.sleep(.15)
+                    sock.setblocking(False)
+                    try: sock.recv(65536)
+                    except BlockingIOError: pass
+                    sock.setblocking(True)
+                def shot(name):
+                    base='work/real-'+mode+'-'+name
+                    send('screendump '+base+'.ppm')
+                    time.sleep(.6)
+                    sp.run(['convert',base+'.ppm',base+'.png'],check=True)
+                    print(base,flush=True)
+                def keys(cmd):
+                    for c in cmd: send('sendkey '+{' ':'spc','-':'minus','.':'dot'}.get(c,c))
+                    send('sendkey ret')
+                    time.sleep(2)
+                time.sleep(10)
+                shot('menu')
+                keys('')
+                time.sleep(50)
+                shot('console')
+                keys('1')
+                shot('menu-diagnostic')
+                keys('')
+                keys('0')
+                keys('rescue-os diagnose')
+                shot('diagnose')
+                keys('touch kingstonvone' if mode=='uefi' else 'ls kingstonvone')
+                keys('sync')
+                shot('marker')
+                send('system_powerdown')
+                try: p.wait(timeout=15)
+                except sp.TimeoutExpired: pass
+        finally:
+            if p.poll()==None: p.terminate()
+            p.wait()

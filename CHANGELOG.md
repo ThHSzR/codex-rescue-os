@@ -3,3 +3,5 @@
 - Planejamento do ambiente Debian Live e protocolo experimental.
 - Auditoria inicial de armazenamento e USB com testes simulados.
 - Roteiro do Ubuntu, critérios de aceitação e registro dos limites do ambiente de teste.
+
+- V1 com CLI, menu de login local, construção Debian Live, persistência e evidências de boot do Kingston em QEMU.

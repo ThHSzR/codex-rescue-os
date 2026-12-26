@@ -1,0 +1,26 @@
+live-boot
+live-config
+live-config-systemd
+python3
+openssh-server
+openssh-client
+iproute2
+iputils-ping
+dnsutils
+smartmontools
+nvme-cli
+gdisk
+parted
+e2fsprogs
+dosfstools
+ntfs-3g
+cryptsetup
+cryptsetup-initramfs
+rsync
+testdisk
+gddrescue
+less
+vim-tiny
+systemd-sysv
+sudo
+### Intentionally excluded: desktop environment, automatic remote AI credentials, and auto-started SSH.

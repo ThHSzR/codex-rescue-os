@@ -1,0 +1,151 @@
+debian-live-13.8.0-amd64-standard.iso: OK
+Parallel mksquashfs: Using 1 processor
+Creating 4.0 filesystem on ./work/local-live-stage/rescue-os.squashfs, block size 1048576.
+[===================================================================|] 4/4 100%
+
+Exportable Squashfs 4.0 filesystem, xz compressed, data block size 1048576
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 3.06 Kbytes (0.00 Mbytes)
+	44.20% of uncompressed filesystem size (6.92 Kbytes)
+Inode table size 182 bytes (0.18 Kbytes)
+	51.41% of uncompressed inode table size (354 bytes)
+Directory table size 186 bytes (0.18 Kbytes)
+	80.52% of uncompressed directory table size (231 bytes)
+Number of duplicate files found 0
+Number of inodes 11
+Number of files 4
+Number of fragments 1
+Number of symbolic links 0
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 7
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Copying of file objects from ISO image to disk filesystem is: Enabled
+xorriso : NOTE : ISO image bears MBR with  -boot_image any partition_offset=16
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :    1403 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev './work/debian-live-13.8.0-amd64-standard.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR isohybrid cyl-align-on GPT APM
+Media summary: 1 session, 988328 data blocks, 1930m data, 28.2g free
+Volume id    : 'd-live 13.8.0 st amd64'
+xorriso : UPDATE :       1 files restored (  1717b) in 1 seconds = 0.0xD
+Extracted from ISO image: file '/boot/grub/grub.cfg'='./work/local-live-stage/grub.cfg'
+xorriso : UPDATE :       1 files restored (   357b) in 1 seconds = 0.0xD
+Extracted from ISO image: file '/isolinux/live.cfg'='./work/local-live-stage/isolinux-live.cfg'
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : ISO image bears MBR with  -boot_image any partition_offset=16
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :    1403 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev './work/debian-live-13.8.0-amd64-standard.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR isohybrid cyl-align-on GPT APM
+Media summary: 1 session, 988328 data blocks, 1930m data, 30.1g free
+Volume id    : 'd-live 13.8.0 st amd64'
+Drive current: -outdev './outputs/rescue-os-debian-13.8.0-amd64.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 30.1g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+xorriso : NOTE : Replayed 23 boot related commands
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/live/rescue-os.squashfs'='./work/local-live-stage/rescue-os.squashfs'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/live/filesystem.module'='./work/local-live-stage/filesystem.module'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/boot/grub/grub.cfg'='./work/local-live-stage/grub.cfg'
+xorriso : UPDATE :       1 files added in 1 seconds
+Added to ISO image: file '/isolinux/live.cfg'='./work/local-live-stage/isolinux-live.cfg'
+xorriso : NOTE : Copying to System Area: 32768 bytes from file '--interval:imported_iso:0s-15s:zero_mbrpt,zero_gpt,zero_apm:./work/debian-live-13.8.0-amd64-standard.iso'
+libisofs: NOTE : Aligned image size to cylinder size by 386 blocks
+xorriso : UPDATE : Writing:      32768s    3.3%   fifo 100%  buf  50%
+xorriso : UPDATE : Writing:     122880s   12.4%   fifo 100%  buf  50%  443.7xD 
+xorriso : UPDATE : Writing:     442368s   44.8%   fifo 100%  buf  50%  471.2xD 
+xorriso : UPDATE : Writing:     747120s   75.7%   fifo  18%  buf  50%  448.7xD 
+xorriso : UPDATE : Writing:     940377s   95.2%   fifo   0%  buf  50%  285.3xD 
+ISO image produced: 987312 sectors
+Written to medium : 987472 sectors at LBA 48
+Writing to './outputs/rescue-os-debian-13.8.0-amd64.iso' completed successfully.
+
+xorriso : NOTE : Re-assessing -outdev './outputs/rescue-os-debian-13.8.0-amd64.iso'
+xorriso : NOTE : ISO image bears MBR with  -boot_image any partition_offset=16
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :    1405 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -dev './outputs/rescue-os-debian-13.8.0-amd64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR isohybrid cyl-align-on GPT APM
+Media summary: 1 session, 987312 data blocks, 1928m data, 28.2g free
+Volume id    : 'd-live 13.8.0 st amd64'
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : ISO image bears MBR with  -boot_image any partition_offset=16
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :    1405 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev './outputs/rescue-os-debian-13.8.0-amd64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR isohybrid cyl-align-on GPT APM
+Media summary: 1 session, 987312 data blocks, 1928m data, 28.2g free
+Volume id    : 'd-live 13.8.0 st amd64'
+El Torito catalog  : 1095  1
+El Torito cat path : /isolinux/boot.cat
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4        2760
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00   6656        1096
+El Torito img path :   1  /isolinux/isolinux.bin
+El Torito img opts :   1  boot-info-table isohybrid-suitable
+El Torito img path :   2  /boot/grub/efi.img
+System area options: 0x00000102
+System area summary: MBR isohybrid cyl-align-on GPT APM
+ISO image size/512 : 3949440
+Partition offset   : 16
+MBR heads per cyl  : 121
+MBR secs per head  : 32
+MBR partition table:   N Status  Type        Start       Blocks
+MBR partition      :   1   0x80  0x00           64      3949376
+MBR partition      :   2   0x00  0xef         4384         6656
+MBR partition path :   2  /boot/grub/efi.img
+GPT                :   N  Info
+GPT disk GUID      :      2161874edce82947939105728f74794a
+GPT entry array    :      12  208  overlapping
+GPT lba range      :      64  3949386  3949439
+GPT partition name :   1  490053004f00480079006200720069006400
+GPT partname local :   1  ISOHybrid
+GPT partition GUID :   1  2161874edce82947939005728f74794a
+GPT type GUID      :   1  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   1  0x1000000000000001
+GPT start and size :   1  64  3949320
+GPT partition name :   2  490053004f004800790062007200690064003100
+GPT partname local :   2  ISOHybrid1
+GPT partition GUID :   2  2161874edce82947939305728f74794a
+GPT type GUID      :   2  a2a0d0ebe5b9334487c068b6b72699c7
+GPT partition flags:   2  0x1000000000000001
+GPT start and size :   2  4384  6656
+GPT partition path :   2  /boot/grub/efi.img
+APM                :   N  Info
+APM block size     :      2048
+APM gap fillers    :      0
+APM partition name :   1  EFI
+APM partition type :   1  Apple_HFS
+APM start and size :   1  1096  1664
+APM partition path :   1  /boot/grub/efi.img
+Imagem pronta: ./outputs/rescue-os-debian-13.8.0-amd64.iso

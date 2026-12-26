@@ -10,3 +10,8 @@ logs/
 backups/
 workspace/
 out/
+
+__pycache__/
+*.py[cod]
+work/
+.venv/

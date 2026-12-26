@@ -4,3 +4,4 @@ audit:
 test:
 	bash -n scripts/audit.sh
 	bash tests/audit.sh
+	PYTHONPATH=src python3 -m unittest discover -s tests -v

@@ -1,0 +1,13 @@
+{"data":"2026-12-24","evento":"preflight_usb","resultado":"observado","detalhe":"Kingston DataTraveler 2.0 serial SERIAL_LOCAL; 14.4G; partição FAT ESD-USB montada; sem escrita pelo projeto"}
+{"data":"2026-12-24","evento":"integridade_base_debian","resultado":"passou","detalhe":"SHA-512 de debian-live-13.8.0-amd64-standard.iso conferido contra SHA512SUMS oficial; OK"}
+{"data":"2026-12-24","evento":"preparacao_dependencias_host","resultado":"interrompido","detalhe":"script apt chegou ao postrm do kernel e falhou ao regenerar GRUB protegido; não repetir nem alterar bootloader do host"}
+{"data":"2026-12-24","evento":"build_iso_local","resultado":"passou","detalhe":"ISO Debian Live personalizada; módulo rescue-os; configuração de persistência; xorriso reportou El Torito, MBR/isohybrid, GPT e APM"}
+{"data":"2026-12-24","evento":"qemu_bios_diagnostico","resultado":"passou","detalhe":"boot live e comando rescue-os diagnose no console; saída JSON de plataforma, armazenamento e rede"}
+{"data":"2026-12-24","evento":"persistencia_qemu_duas_sessoes","resultado":"passou","detalhe":"marcador x sobreviveu a duas sessões; debugfs encontrou /rw/home/user/x; e2fsck -f -n passou"}
+{"data":"2026-12-24","evento":"instalacao_usb_fisica","resultado":"nao_executado","detalhe":"executor sem elevação; dispositivo permaneceu montado e sem alterações; usuário autorizou a operação, mas não existe mecanismo de sudo neste executor"}
+{"data":"2026-12-24","evento":"gravacao_usb_iso","resultado":"parcial","detalhe":"dd gravou 2022440960 bytes e cmp integral passou; sgdisk -e falhou com Invalid partition data porque ISO é MBR híbrida; persistência ainda não criada"}
+{"data":"2026-12-24","evento":"persistencia_usb_fisica","resultado":"passou","detalhe":"sfdisk acrescentou /dev/sdb3 MBR 12.5G; ext4 RESCUE-PERSIST; e2fsck passou; persistence.conf / union lido após montagem; ISO preservada após MBR"}
+{"data":"2026-12-24","evento":"boot_layout_instalado_vm","resultado":"passou_com_limite","detalhe":"BIOS e UEFI/OVMF inicializaram imagem equivalente com overlay QCOW2; diagnostico no guest; marcador x persistiu entre boots e foi confirmado por debugfs/e2fsck; boot direto de /dev/sdb não executado por permissão"}
+{"data":"2026-12-24","evento":"correcao_evidencia_uefi","resultado":"corrigido","detalhe":"captura UEFI anterior mostrava editor GRUB e era falso positivo; novo smoke aguarda menu e valida presença de console; nova captura válida em 05-boot-usb-virtual.md"}
+{"data": "2026-12-25", "evento": "kingston_direto_qemu", "resultado": "passou", "detalhe": "UEFI e BIOS, marcador no overlay. Falha no Note relatada pelo usu\u00e1rio, causa pendente."}
+{"data": "2026-12-25", "evento": "menu_tty1", "resultado": "passou_uefi_bios_qemu_usb_real"}

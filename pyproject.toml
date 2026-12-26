@@ -1,0 +1,9 @@
+[project]
+name = "rescue-os-orchestrator"
+version = "0.1.0"
+description = "Read-only first diagnostic and audit CLI for a portable rescue environment"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

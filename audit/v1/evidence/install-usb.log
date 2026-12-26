@@ -1,0 +1,76 @@
+
+Instalação iniciada: 2026-12-24T17:16:15-03:00
+./outputs/rescue-os-debian-13.8.0-amd64.iso: SUCESSO
+ID_MODEL=DataTraveler_2.0
+ID_SERIAL=Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0
+444596224 bytes (445 MB, 424 MiB) copied, 1 s, 439 MB/s1098907648 bytes (1,1 GB, 1,0 GiB) copied, 2 s, 547 MB/s1224736768 bytes (1,2 GB, 1,1 GiB) copied, 3 s, 403 MB/s1333788672 bytes (1,3 GB, 1,2 GiB) copied, 4 s, 329 MB/s1426063360 bytes (1,4 GB, 1,3 GiB) copied, 5 s, 281 MB/s1484783616 bytes (1,5 GB, 1,4 GiB) copied, 6 s, 242 MB/s1509949440 bytes (1,5 GB, 1,4 GiB) copied, 7 s, 213 MB/s1526726656 bytes (1,5 GB, 1,4 GiB) copied, 8 s, 183 MB/s1535115264 bytes (1,5 GB, 1,4 GiB) copied, 9 s, 167 MB/s1543503872 bytes (1,5 GB, 1,4 GiB) copied, 10 s, 148 MB/s1551892480 bytes (1,6 GB, 1,4 GiB) copied, 11 s, 137 MB/s1560281088 bytes (1,6 GB, 1,5 GiB) copied, 15 s, 106 MB/s1568669696 bytes (1,6 GB, 1,5 GiB) copied, 16 s, 101 MB/s1577058304 bytes (1,6 GB, 1,5 GiB) copied, 17 s, 92,9 MB/s1585446912 bytes (1,6 GB, 1,5 GiB) copied, 20 s, 78,0 MB/s1593835520 bytes (1,6 GB, 1,5 GiB) copied, 21 s, 75,3 MB/s1602224128 bytes (1,6 GB, 1,5 GiB) copied, 25 s, 64,8 MB/s1610612736 bytes (1,6 GB, 1,5 GiB) copied, 28 s, 56,6 MB/s1619001344 bytes (1,6 GB, 1,5 GiB) copied, 37 s, 44,0 MB/s1627389952 bytes (1,6 GB, 1,5 GiB) copied, 72 s, 22,7 MB/s1635778560 bytes (1,6 GB, 1,5 GiB) copied, 79 s, 20,6 MB/s1644167168 bytes (1,6 GB, 1,5 GiB) copied, 81 s, 20,3 MB/s1652555776 bytes (1,7 GB, 1,5 GiB) copied, 82 s, 20,2 MB/s1660944384 bytes (1,7 GB, 1,5 GiB) copied, 83 s, 20,1 MB/s1669332992 bytes (1,7 GB, 1,6 GiB) copied, 84 s, 19,9 MB/s1677721600 bytes (1,7 GB, 1,6 GiB) copied, 88 s, 19,0 MB/s1686110208 bytes (1,7 GB, 1,6 GiB) copied, 89 s, 18,9 MB/s1694498816 bytes (1,7 GB, 1,6 GiB) copied, 90 s, 18,8 MB/s1702887424 bytes (1,7 GB, 1,6 GiB) copied, 91 s, 18,7 MB/s1711276032 bytes (1,7 GB, 1,6 GiB) copied, 93 s, 18,4 MB/s1719664640 bytes (1,7 GB, 1,6 GiB) copied, 95 s, 18,2 MB/s1728053248 bytes (1,7 GB, 1,6 GiB) copied, 96 s, 18,0 MB/s1736441856 bytes (1,7 GB, 1,6 GiB) copied, 105 s, 16,5 MB/s1744830464 bytes (1,7 GB, 1,6 GiB) copied, 106 s, 16,5 MB/s1753219072 bytes (1,8 GB, 1,6 GiB) copied, 107 s, 16,4 MB/s1761607680 bytes (1,8 GB, 1,6 GiB) copied, 108 s, 16,3 MB/s1769996288 bytes (1,8 GB, 1,6 GiB) copied, 109 s, 16,2 MB/s1778384896 bytes (1,8 GB, 1,7 GiB) copied, 110 s, 16,2 MB/s1786773504 bytes (1,8 GB, 1,7 GiB) copied, 111 s, 16,1 MB/s1795162112 bytes (1,8 GB, 1,7 GiB) copied, 112 s, 16,0 MB/s1803550720 bytes (1,8 GB, 1,7 GiB) copied, 114 s, 15,8 MB/s1811939328 bytes (1,8 GB, 1,7 GiB) copied, 117 s, 15,5 MB/s1820327936 bytes (1,8 GB, 1,7 GiB) copied, 119 s, 15,3 MB/s1828716544 bytes (1,8 GB, 1,7 GiB) copied, 120 s, 15,3 MB/s1837105152 bytes (1,8 GB, 1,7 GiB) copied, 121 s, 15,2 MB/s1845493760 bytes (1,8 GB, 1,7 GiB) copied, 122 s, 15,1 MB/s1853882368 bytes (1,9 GB, 1,7 GiB) copied, 135 s, 13,8 MB/s1862270976 bytes (1,9 GB, 1,7 GiB) copied, 138 s, 13,5 MB/s1870659584 bytes (1,9 GB, 1,7 GiB) copied, 140 s, 13,4 MB/s1879048192 bytes (1,9 GB, 1,8 GiB) copied, 141 s, 13,3 MB/s1887436800 bytes (1,9 GB, 1,8 GiB) copied, 142 s, 13,3 MB/s1895825408 bytes (1,9 GB, 1,8 GiB) copied, 144 s, 13,2 MB/s1904214016 bytes (1,9 GB, 1,8 GiB) copied, 147 s, 13,0 MB/s1912602624 bytes (1,9 GB, 1,8 GiB) copied, 148 s, 12,9 MB/s1920991232 bytes (1,9 GB, 1,8 GiB) copied, 150 s, 12,8 MB/s1929379840 bytes (1,9 GB, 1,8 GiB) copied, 151 s, 12,8 MB/s1937768448 bytes (1,9 GB, 1,8 GiB) copied, 152 s, 12,7 MB/s1946157056 bytes (1,9 GB, 1,8 GiB) copied, 153 s, 12,7 MB/s1954545664 bytes (2,0 GB, 1,8 GiB) copied, 154 s, 12,7 MB/s1962934272 bytes (2,0 GB, 1,8 GiB) copied, 156 s, 12,6 MB/s1971322880 bytes (2,0 GB, 1,8 GiB) copied, 156 s, 12,6 MB/s1979711488 bytes (2,0 GB, 1,8 GiB) copied, 158 s, 12,6 MB/s1988100096 bytes (2,0 GB, 1,9 GiB) copied, 158 s, 12,6 MB/s1996488704 bytes (2,0 GB, 1,9 GiB) copied, 159 s, 12,5 MB/s2004877312 bytes (2,0 GB, 1,9 GiB) copied, 160 s, 12,5 MB/s2013265920 bytes (2,0 GB, 1,9 GiB) copied, 161 s, 12,5 MB/s2021654528 bytes (2,0 GB, 1,9 GiB) copied, 162 s, 12,5 MB/s2022440960 bytes (2,0 GB, 1,9 GiB) copied, 162 s, 12,5 MB/s
+241+1 records in
+241+1 records out
+2022440960 bytes (2,0 GB, 1,9 GiB) copied, 487,565 s, 4,1 MB/s
+Invalid partition data!
+FALHA: linha 49, comando sgdisk -e "$device", status 2
+
+Retomada da persistência: 2026-12-24T17:50:19-03:00
+ID_MODEL=DataTraveler_2.0
+ID_SERIAL=Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0
+./outputs/rescue-os-debian-13.8.0-amd64.iso: SUCESSO
+FALHA: linha 26, comando findmnt -rn -S "${device}1" -o TARGET, status 1
+FALHA: linha 27, comando findmnt -rn -S "${device}2" -o TARGET, status 1
+FALHA: linha 28, comando findmnt -rn -S "${device}3" -o TARGET, status 1
+Verificando se ninguém está usando este disco no momento ... OK
+
+O dispositivo contém a assinatura "iso9660" e ela pode ser mantida no dispositivo. É recomendado apagar o dispositivo com wipefs(8) ou sfdisk --wipe, para evitar possíveis colisões.
+
+Disco /dev/sdb: 14,42 GiB, 15483273216 bytes, 30240768 setores
+Modelo de disco: DataTraveler 2.0
+Unidades: setor de 1 * 512 = 512 bytes
+Tamanho de setor (lógico/físico): 512 bytes / 512 bytes
+Tamanho E/S (mínimo/ótimo): 512 bytes / 512 bytes
+Tipo de rótulo do disco: dos
+Identificador do disco: 0x33c1242b
+
+Situação antiga:
+
+Dispositivo Inicializar Início     Fim Setores Tamanho Id Tipo
+/dev/sdb1   *               64 3949439 3949376    1,9G  0 Vazia
+/dev/sdb2                 4384   11039    6656    3,3M ef EFI (FAT-12/16/32)
+
+/dev/sdb3: Criada uma nova partição 3 do tipo "Linux" e de tamanho 12,5 GiB.
+/dev/sdb4: Concluído.
+
+Situação nova:
+Tipo de rótulo do disco: dos
+Identificador do disco: 0x33c1242b
+
+Dispositivo Inicializar  Início      Fim  Setores Tamanho Id Tipo
+/dev/sdb1   *                64  3949439  3949376    1,9G  0 Vazia
+/dev/sdb2                  4384    11039     6656    3,3M ef EFI (FAT-12/16/32)
+/dev/sdb3               3983360 30240767 26257408   12,5G 83 Linux
+
+A tabela de partição foi alterada.
+Chamando ioctl() para reler tabela de partição.
+Sincronizando discos.
+mke2fs 1.47.0 (5-Feb-2023)
+A criar sistema de ficheiros com 3282176 4k blocos e 820928 inodes
+UUID do sistema de ficheiros: UUID_LOCAL
+Cópias de segurança de superblocos gravadas em blocos: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632, 2654208
+
+A alocar tabelas de grupo:   0/101       pronto                            
+Gravando tabelas inode:   0/101       pronto                            
+A criar diário (16384 blocos): concluído
+Escrevendo superblocos e informações de contabilidade de sistema de arquivos:   0/101       concluído
+
+e2fsck 1.47.0 (5-Feb-2023)
+Passo 1: Verificando inodes, blocks, e os tamanhos.
+Passo 2: Verificando estrutura directory
+Passo 3: Checando conectividade com o directory
+Passo 4: Checando contagens de referência
+Passo 5: Procurando informações de resumo group
+RESCUE-PERSIST: 12/820928 ficheiros (0.0% não-contíguos), 78171/3282176 blocos
+NAME   MODEL            SERIAL                   TRAN RM  SIZE FSTYPE  LABEL                  MOUNTPOINTS
+sdb    DataTraveler 2.0 SERIAL_LOCAL usb   1 14,4G iso9660 d-live 13.8.0 st amd64 
+├─sdb1                                                 1  1,9G iso9660 d-live 13.8.0 st amd64 
+├─sdb2                                                 1  3,3M vfat                           
+└─sdb3                                                 1 12,5G ext4    RESCUE-PERSIST         
+PASSOU: boot híbrido preservado, partição RESCUE-PERSIST criada, conteúdo e filesystem verificados.
