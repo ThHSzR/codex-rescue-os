@@ -29,3 +29,4 @@
 {"data":"2026-12-26","evento":"console_abnt2","boot":"uefi_usb_fisico_qemu","entrada":"çÇ;:","troca":"US","testes":48}
 {"data":"2026-12-26","evento":"reteste_mnt_id","overlay_original":true,"codex":"host","autorizacao":"simulada","reparo":"verified","desfazer":"verified","falha_nss":"rolled_back","sha256":"ok","saida":0}
 {"data":"2026-12-26","evento":"login_live","origem":"kingston_fisico","binario":"sha256_ok","tls":"ok","login":"iniciado"}
+{"data":"2026-12-26","evento":"conversa_live","login":"confirmado_pelo_operador","provedor":"codex_no_convidado","transporte":"nat","observacao":true,"hipotese":true,"resultado":"completed","transcricao":false}

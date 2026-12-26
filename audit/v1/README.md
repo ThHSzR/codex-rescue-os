@@ -35,3 +35,5 @@ Na raiz do repositório execute `(cd audit/v1 && sha256sum -c SHA256SUMS)`. O [m
 - [Evidências](evidence/) contêm capturas e resultados de teste. O [extrato serial da etapa 14](evidence/ui-overlay-live.txt) registra os identificadores de decisão e a verificação do hash final.
 
 A instalação e a manutenção da persistência envolveram gravações autorizadas no Kingston. Nos ensaios de boot direto em QEMU, o dispositivo foi aberto para leitura e as escritas ficaram em uma camada descartável. O inventário inicial, a gravação da mídia e a inicialização da VM são operações distintas.
+
+**Login direto no Live** · Na [etapa 15](15-login-live.md), o Codex do próprio convidado autenticou e concluiu uma conversa. Veja a [sequência de eventos sanitizada](evidence/live-login.txt).

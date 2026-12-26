@@ -40,6 +40,12 @@ Um pendrive para investigar falhas mesmo quando o Linux instalado não inicia. O
 
 *Captura do Kingston físico em QEMU/KVM. [Abrir a galeria com o menu, o seletor de teclado e os registros de recuperação.](docs/galeria.md)*
 
+### Login direto no Live
+
+O [ensaio online da etapa 15](audit/v1/15-login-live.md) confirmou uma conversa pelo executável do próprio Kingston. A VM usou rede NAT, o operador autorizou a conta no navegador e o chat investigou uma pergunta sobre memória. O [registro técnico](audit/v1/evidence/live-login.txt) confirma execução, seleção e observação de uma sonda, hipótese e conclusão. O computador hospedeiro não forneceu a sessão do Codex.
+
+Para usar, digite `/login` no console e siga o endereço e o código exibidos na sua tela. Aguarde a confirmação e faça a pergunta no próprio Live. Não compartilhe códigos ou capturas de autenticação. Use `/sair` para encerrar o chat.
+
 ## O que o sistema consegue reparar
 
 | Situação | Ação disponível | Como conferir |
@@ -82,7 +88,7 @@ No ensaio de `localhost`, o convidado iniciou pelo **Kingston físico em modo so
 
 [Extrato serial](audit/v1/evidence/ui-overlay-live.txt) · [Relatório do ensaio](audit/v1/14-teclado.md) · [Histórico do falso positivo em OverlayFS](audit/v1/12-laboratorio-usb.md)
 
-O login no convidado e a aprovação humana foram simulados. O teste demonstra o comportamento do fluxo nesse cenário. A comparação de tempo, erros e intervenções entre métodos ainda depende da coleta experimental.
+Nesse ensaio de reparo da etapa 14, o login no convidado e a aprovação humana foram simulados. A etapa 15 validou o login separadamente. O teste demonstra o comportamento do fluxo nesse cenário. A comparação de tempo, erros e intervenções entre métodos ainda depende da coleta experimental.
 
 ## Testes locais
 

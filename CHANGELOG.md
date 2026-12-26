@@ -19,3 +19,4 @@
 - Reteste em UEFI no OverlayFS original com reparo de localhost e reversões manual e automática.
 - Apresentação da V1 com capa vetorial, galeria de capturas originais, diagrama da arquitetura, referência de comandos, protocolo comparativo e índice das 14 etapas de auditoria.
 - Laboratório de login direto no Live com visualizador local, rede NAT e eventos técnicos sem transcrição.
+- Login real por dispositivo e primeira consulta concluída pelo binário do Kingston no convidado UEFI.

@@ -32,3 +32,13 @@ O canal de auditoria exporta somente rótulos fixos. Não há captura de tela, p
 ## Execução observada
 
 PASSOU — abertura de leitura do Kingston, boot, confirmação do binário, conexão TLS e início do login por dispositivo no convidado. O observador não recolhe credenciais. Esses eventos preliminares não estabelecem que houve conversa.
+
+## Resultado da conversa direta
+
+**PASSOU em 26/12/2026.** Após a autorização por dispositivo, Thiago confirmou que a tela mostrava a conexão e autorizou uma pergunta de teste. Uma solicitação sobre memória disponível foi digitada no chat do convidado pelo teclado virtual. Não foi usado o adaptador de IA do ensaio anterior. O Note enviou apenas eventos de teclado e forneceu a infraestrutura da VM. O binário autenticado no Live executou a consulta ao serviço online.
+
+O extrato em evidence/live-login.txt foi limitado à primeira conversa concluída. LIVE_EXEC_STARTED e CODEX_STARTED foram seguidos por PLAN_SELECTED, PLAN_OBSERVED, PLAN_HIPOTESE e CODEX_COMPLETED. A ordem inicial dos dois primeiros eventos pode variar com o intervalo de leitura do observador. A hipótese requer referência a uma observação válida. O orquestrador imprime a resposta antes de registrar a conclusão.
+
+O teste valida autenticação e uma interação real com planejamento e coleta. O observador não exporta o identificador da sonda nem o texto da resposta. O valor de memória e a exatidão da resposta não foram auditados. Não houve reparo nesse ensaio. A VM ficou disponível ao operador após a pergunta. O descarte da sessão após saída, a revogação e a repetição em hardware sem VM não foram testados nesta etapa.
+
+Verificações adicionais — sintaxe Bash, compilação dos dois scripts Python, testes de inventário e 48 testes Python aprovados com make test. O repositório público de pacotes foi usado somente para obter o visualizador e suas bibliotecas. O repositório do projeto recebeu os scripts sanitizados e evidências técnicas.

@@ -10,13 +10,15 @@
 - [x] Investigar por [sondas iterativas](audit/v1/10-planejamento.md) e conferir [propostas vinculadas a evidências](audit/v1/11-propostas.md).
 - [x] Demonstrar reparo de localhost, desfazer e reversão automática no [OverlayFS original do convidado](audit/v1/evidence/ui-overlay-live.txt).
 
+- [x] Autenticar e concluir uma [consulta pelo próprio Live](audit/v1/15-login-live.md) com rede NAT.
+
 ## Próxima validação
 
 | Prioridade | Trabalho | Como encerrar |
 |---|---|---|
 | 1 | Partida direta em hardware | Registrar firmware, chegada ao chat, layout físico e retenção da preferência após reinício |
 | 2 | Persistência e modo limpo | Comparar marcadores e arquivos sensíveis antes e depois de cada modo |
-| 3 | Login no próprio Live | Demonstrar entrada, uso e encerramento sem credenciais remanescentes |
+| 3 | Fim da sessão online | Verificar descarte após saída, interrupção e reinício sem credenciais remanescentes |
 | 4 | Reparos em Linux offline descartável | Reiniciar o alvo, verificar o serviço e comparar hashes de controle |
 | 5 | Acesso remoto | Testar SSH por chave em rede isolada, recusa de senha, queda e reconexão |
 | 6 | Desempenho | Medir duas portas USB, RAM em repouso e tempo de partida com o [mesmo protocolo](docs/decisions/001.md) |
