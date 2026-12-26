@@ -9,6 +9,11 @@ import subprocess
 from pathlib import Path
 sys.path.insert(0, str(Path.home() / ".rescue"))
 
+if __package__:
+    from . import console_ui as ui
+else:
+    import console_ui as ui
+
 LOG = Path.home() / ".local/state/rescue-os/audit.jsonl"
 
 
@@ -25,18 +30,24 @@ def menu():
     while True:
         mode = "UEFI" if Path("/sys/firmware/efi").exists() else "BIOS"
         persist = any(Path("/run/live/persistence").glob("*/persistence.conf"))
-        print("\033[2J\033[H\033[1;36m  CODEX RESCUE OS   /   V1\033[0m")
-        print("  " + "─" * 55)
+        ui.header("Ferramentas")
         print(f"  Debian Live   {platform.machine()}   {mode}   Kernel {platform.release()}")
-        print("  Persistência", "detectada" if persist else "não confirmada")
-        print("\n  [1] Diagnóstico local       [2] Discos e partições")
-        print("  [3] Rede e rotas            [4] Validar auditoria")
-        print("  [5] Conversar com Codex     [0] Abrir terminal\n")
+        print("  Persistência", "detectada" if persist else "não confirmada", "\n")
+        for left, right in (("1 Diagnóstico local", "2 Discos e partições"),
+                            ("3 Rede e rotas", "4 Validar auditoria"),
+                            ("5 Conversar com Codex", "6 Teclado"),
+                            ("0 Abrir terminal", "")):
+            print("  " + ui.paint("[" + left[0] + "]", 33) + f" {left[2:]:26}" +
+                  (ui.paint("[" + right[0] + "]", 33) + " " + right[2:] if right else ""))
+        print()
         choice = input("  Escolha > ").strip()
         if choice == "0":
             print("Para voltar ao menu, digite rescue-menu")
             return
         try:
+            if choice == "6":
+                ui.keyboard()
+                continue
             if choice == "5":
                 assistant()
                 continue
@@ -67,6 +78,7 @@ def menu():
 
 if __name__ == "__main__":
     try:
+        ui.apply(ui.preferred())
         assistant()
         menu()
     except (KeyboardInterrupt, EOFError):

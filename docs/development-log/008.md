@@ -28,3 +28,5 @@ O chat instalado é exercitado em pseudoterminal após o boot. O login é simula
 FALHOU a abertura de leitura. Em duas tentativas, o agente Polkit esteve ativo e UDisks OpenForBackup retornou `g-io-error-quark: Timeout was reached (24)` após 300 segundos em cada uma. O processo não recebeu o descritor do Kingston. A conta do executor não possui acesso de leitura direta ao dispositivo de bloco.
 
 NÃO EXECUTADO — boot do Kingston atualizado, diagnóstico, aplicação, desfazer e reversão automática no /etc original da VM. Os resultados anteriores da etapa 12 não valem para esta revisão. O próximo ensaio começa na autorização local de leitura com o comando acima, sem nova instalação.
+
+O reteste foi concluído no boot da [etapa 14](14-teclado.md), incluindo a verificação da montagem original.

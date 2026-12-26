@@ -33,8 +33,8 @@ printf 'filesystem.squashfs\nrescue-os.squashfs\n' > "$stage/filesystem.module"
 xorriso -osirrox on -indev "$source_iso" \
   -extract /boot/grub/grub.cfg "$stage/grub.cfg" \
   -extract /isolinux/live.cfg "$stage/isolinux-live.cfg"
-sed -i 's/Live system (amd64)/Codex Rescue OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST quiet splash/' "$stage/grub.cfg"
-sed -i 's/Live system (amd64)/Codex Rescue OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST quiet splash/' "$stage/isolinux-live.cfg"
+sed -i 's/Live system (amd64)/Codex Rescue OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST keyboard-model=abnt2 keyboard-layouts=br quiet splash/' "$stage/grub.cfg"
+sed -i 's/Live system (amd64)/Codex Rescue OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST keyboard-model=abnt2 keyboard-layouts=br quiet splash/' "$stage/isolinux-live.cfg"
 
 rm -f "$output_iso"
 xorriso -indev "$source_iso" -outdev "$output_iso" \

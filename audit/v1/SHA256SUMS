@@ -10,9 +10,10 @@ b65bbad40add2e014395c49d96596c1ea757b3bac0f4003cfebb7f13817fe445  ./09-autonomia
 afc40c213c2410ae62cef3493628d6c91814322442d31f7a35957bf41427dbe3  ./10-planejamento.md
 56a982f91c3ee3eba94bdbd8728d133f630101d36eb203e0bfc29dd3771cbdce  ./11-propostas.md
 a52b93265dd5a08038e7d11ec285a33f8b22aaaecb82248b6b46127a0bbde50d  ./12-laboratorio-usb.md
-645910cc46289f542a4de230b887e0fa885e1497865469cc695c990fc6147dab  ./13-kingston-overlay.md
-2de66906f0e7d6bc728bf510cc39a897cc935712299b7bdfa88f73adb58dce96  ./README.md
-31cae573402cfdc894850aade99e44d19d274c4fbe9a034be8c1e2b18ca6f323  ./eventos.jsonl
+b10d8414f2e3533549b7e9103828c39cdae2d934a5f42f1245a1d12e5e265427  ./13-kingston-overlay.md
+5a00b2ff3440ad449e023b6d5aba630188b9ae4af2dd15f8fd72f9277af22d1b  ./14-teclado.md
+b538d981858c4e8b2e16bf46b379e4b8138727b763dcce34f96892644de506b3  ./README.md
+0be8d418adf105de55dbfbf58f2e2d7d3ee6d7ce00f2c0b529fcc4f8cffadaba  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -23,6 +24,7 @@ f8dca982198c92e886cac7aece0391c7e02edfb993da5fda972012ea03321e74  ./evidence/cha
 064e1dbf78ea732ed59686b5b551601192e50123d1b7cf2261247ae0bc61012a  ./evidence/chat-uefi-menu-diagnostic.png
 df4e9debe5765233e2a466a3c84335435034bd7ca7f9fe2129e1d4cb5289b5ba  ./evidence/chat-uefi-offline.png
 e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/install-usb.log
+420f699c0324d5871caa3b74a7fb61d545f6a839d69d6bc1399e62938b2f7683  ./evidence/keyboard-tests.txt
 e553be43cfb025ecc0dc8d2ebd01d1f27953d85f54e7739f56c6a690ed756c8d  ./evidence/kingston-mntid-tests.txt
 d515282f43722ed56bb660f17360d202a600d9185ad53cbaf0083f47cb6270e7  ./evidence/kingston-mntid.sha256
 4bcc35b868e3c293ac046a48e9d37d3118f94f78947c24d7010f51b9cc42dd83  ./evidence/menu-bios-console.png
@@ -49,6 +51,12 @@ f9da223a7591c1303d3307adf9bd461e041bd2152bc0796fbef7bebaf960c4c6  ./evidence/rea
 493da7dbf9ed3725fd7166eb44dd24469a23a070d97f093bd573f19bfd662766  ./evidence/real-uefi-menu.png
 cd07305cd5f8efd789733f57ff05c9117f3650d652dd142498bcd665d72a13fd  ./evidence/repair-tests.txt
 0fabfba7c8db9c76b9641849679dee8367381862ff2e52950a1a3ed3df8a7205  ./evidence/uefi-smoke.png
+572ca13d8d9d4522247765edc92b1558e6a59d6eff16b949b8ef25051321d80f  ./evidence/ui-br-keys.png
+2503a7b35e0966c191e3352a9aed16366561bfc109f5a7705584666357b87b10  ./evidence/ui-console.png
+4b70cdb196a49a61d32367253856951511cb97e5a59ede8f2c1a80e967c39704  ./evidence/ui-keyboard.png
+7f9bd66e8ffea581eb60c00c850b8bc24604ca3e3d9e5e2aea3b9668321d34c5  ./evidence/ui-overlay-live.txt
+6c18855374166a553ec715a373fb8d412dc0ccbeb19ed385175749a1fdfcdf6a  ./evidence/ui-tools.png
+0ae5eb0c20669285e86e02a50061432538b2f6729b6f898cbcef43984e1b90c5  ./evidence/ui-us-keys.png
 2c489867dcc05681dc43551473df8b8b2ff40e616cf0ba27509fd728814bfe6f  ./evidence/usb-lab-sr0.png
 684e75bba72343959a8ae5f2d265706f2341e78950258c3f3a37a1a22b4f3b71  ./evidence/usb-live-decisions.txt
 29d06bcca162a94919ac74ba32bdcaf46b2fc51b8d28cf37f5953cd388ab8510  ./evidence/usb-regression.txt

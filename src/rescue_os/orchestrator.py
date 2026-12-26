@@ -11,10 +11,11 @@ from pathlib import Path
 import hashlib
 import stat
 if __package__:
-    from . import planner
+    from . import planner, console_ui as ui
     from .investigation import investigate
 else:
     import planner
+    import console_ui as ui
     from investigation import investigate
 from rescue_os.core import append_audit, diagnose
 
@@ -185,24 +186,31 @@ def chat():
         env = {"HOME": tmp, "CODEX_HOME": tmp, "PATH": "/usr/bin:/bin",
                "LANG": "C.UTF-8", "TERM": os.getenv("TERM", "linux")}
         history, online, pending, offer = [], False, None, None
-        print("\033[2J\033[H\033[1;36m  CODEX RESCUE OS  /  Diagnóstico assistido\033[0m")
-        print("  Após /login, o Codex escolhe até 5 sondas por relato e revisa o plano.")
-        print("  /retomar   continuar após falha (até 5 min)    /sondas   catálogo")
-        print("  /aplicar   revisar proposta do Codex     /cancelar   descartar")
-        print("  /reparar   opções com checkpoint     /desfazer   restaurar")
-        print("  /login   conectar ao ChatGPT pelo navegador de outro dispositivo")
-        print("  /local   diagnóstico offline     /dados   resumo técnico")
-        print("  /menu    ferramentas e terminal  /sair    fechar sessão")
-        print("  Após login, o Codex recebe relato, histórico e resultados das sondas.")
-        print("  Não inclua senhas. O login é temporário. Sem reparos automáticos.")
+        def welcome():
+            ui.header("Diagnóstico assistido")
+            print("  Descreva o problema ou use " + ui.paint("/login", 33) + " para conectar o Codex.")
+            print("  Até 5 sondas por relato. Revise cada reparo antes de autorizar.\n")
+            for cmd, hint in (("/local    /dados", "Diagnóstico offline e resumo"),
+                              ("/sondas   /retomar", "Catálogo e retomada do caso"),
+                              ("/aplicar  /cancelar", "Revisar ou descartar proposta"),
+                              ("/reparar  /desfazer", "Reparo manual e restauração"),
+                              ("teclado   menu", "Trocar layout ou abrir ferramentas")):
+                print("  " + ui.paint(f"{cmd:23}", 36) + hint)
+            print(ui.paint("\n  Login temporário. O Codex recebe relato, histórico e sondas.", 33))
+            print("  Não inclua senhas. Use /sair para fechar a sessão.")
+        welcome()
         while True:
             try:
                 q = input("\nVocê > ").strip()
                 if not q:
                     continue
-                if q in ("/menu", "/sair", "0"):
+                if q in ("/menu", "menu", "/sair", "0"):
                     return
                 previous, offer = offer, None
+                if q in ("teclado", "/teclado"):
+                    ui.keyboard()
+                    welcome()
+                    continue
                 if q == "/cancelar":
                     if previous:
                         append_audit(LOG, str(os.getuid()), "proposal", "cancelled", {"case": previous[3]})

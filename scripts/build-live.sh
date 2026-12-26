@@ -27,7 +27,7 @@ chmod 0755 "$build_dir/config/includes.chroot/usr/local/bin/rescue-os"
   cd "$build_dir"
   lb config --distribution "$release" --architectures "$architecture" \
     --binary-images iso-hybrid --archive-areas "main contrib non-free-firmware" \
-    --bootappend-live "boot=live components persistence persistence-label=RESCUE-PERSIST"
+    --bootappend-live "boot=live components persistence persistence-label=RESCUE-PERSIST keyboard-model=abnt2 keyboard-layouts=br"
   lb build
 )
 

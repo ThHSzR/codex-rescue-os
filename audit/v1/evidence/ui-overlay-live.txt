@@ -1,0 +1,13 @@
+PASS original overlay /etc/hosts overlay same mount as /
+UEFI Live {'uefi_live': True, 'particoes_efi': 1} {'nameserver': False, 'localhost': False}
+MODULES 636e206d3cafd23dd75084eff7711bd75629408cabb567035ecf8c71c6b4f3e8 f4d221a57b5d92540083ba6960b39a911fc1e46aff28afd979304b820806302d 87d8f2f2f4fe9a534cf5f29bb4e4577fad43174171485beee54aabbe9e9f3b6b
+Codex autenticado no host, nova consulta
+OBS {} DECISION resolver nenhum
+Codex autenticado no host, nova consulta
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+PASS manual undo
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+PASS original overlay /etc/hosts overlay same mount as /
+PASS automatic rollback and audit 3fb899038d4647060205aaeb1127757428c9efe7af8c97a967965a2b0881560b
+PASS host verified modules, original overlay and restored SHA-256

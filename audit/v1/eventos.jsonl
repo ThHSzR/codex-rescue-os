@@ -26,3 +26,5 @@
 {"data":"2026-12-26","evento":"overlay_mnt_id","testes":43,"copy_up":"passou","bind_bloqueado":true,"atualizado_usb":false}
 {"data":"2026-12-26","evento":"kingston_mnt_id","revisao":"d08f162","modulos_conferidos":4,"releitura":"ro","testes":43}
 {"data":"2026-12-26","evento":"boot_kingston_mnt_id","udisks":"timeout","tentativas":2,"limite_s_por_tentativa":300,"vm_iniciada":false}
+{"data":"2026-12-26","evento":"console_abnt2","boot":"uefi_usb_fisico_qemu","entrada":"çÇ;:","troca":"US","testes":48}
+{"data":"2026-12-26","evento":"reteste_mnt_id","overlay_original":true,"codex":"host","autorizacao":"simulada","reparo":"verified","desfazer":"verified","falha_nss":"rolled_back","sha256":"ok","saida":0}

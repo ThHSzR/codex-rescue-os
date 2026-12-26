@@ -56,8 +56,20 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 keys('')
                 time.sleep(115 if lab else 50)
                 shot('console')
+                # Physical ABNT2 keys, then select US for HMP's US key names.
+                for key in ('semicolon','shift-semicolon','slash','shift-slash'):
+                    send('sendkey '+key)
+                shot('br-keys')
+                send('sendkey ctrl-u')
+                keys('menu')
+                shot('tools')
+                keys('6')
+                shot('keyboard')
+                keys('2')
+                send('sendkey semicolon')
+                shot('us-keys')
+                keys('')
                 if lab:
-                    keys('/menu')
                     keys('0')
                     keys('sudo mount -r -t iso9660 -L RESCUELAB /mnt')
                     keys('bash /mnt/run')
@@ -70,6 +82,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                         send('system_powerdown')
                     p.wait(timeout=60)
                     break
+                keys('5')
                 keys('/sondas')
                 shot('catalog')
                 keys('/aplicar')

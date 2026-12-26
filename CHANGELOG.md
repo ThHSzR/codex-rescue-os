@@ -15,3 +15,5 @@
 - Ensaio UEFI com USB físico somente leitura, overlay temporário e teste separado do transporte do provedor.
 - Compara IDs de montagem para distinguir arquivos OverlayFS de bind mounts e testa reversão após copy-up.
 - Atualização do Kingston com detecção por mnt_id e verificação do OverlayFS original nos dois cenários de localhost.
+- ABNT2 por padrão no console local, quatro layouts com teste e preferência persistente, arte ASCII e atalhos sem barra.
+- Reteste em UEFI no OverlayFS original com reparo de localhost e reversões manual e automática.
