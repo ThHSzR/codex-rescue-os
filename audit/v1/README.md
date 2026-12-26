@@ -26,6 +26,7 @@ Registros de 24 a 26 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 14 | A repetição funcionou sobre a montagem original? | [Teclado, interface e reversão](14-teclado.md) |
 | 15 | O Codex autentica e atende dentro do próprio Live? | [Ensaio online](15-login-live.md) |
 | 16 | Como abrir a página oficial no celular? | [Login por QR](16-login-qr.md) |
+| 17 | A prévia é legível no console do Kingston? | [Ensaio de QR no Live](17-qr-kingston.md) |
 
 ## Como conferir
 

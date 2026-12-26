@@ -48,7 +48,7 @@ O [ensaio online da etapa 15](audit/v1/15-login-live.md) confirmou uma conversa 
 
 **No celular** — escaneie o QR ou abra [auth.openai.com/codex/device](https://auth.openai.com/codex/device). O QR contém apenas a URL. Na revisão com suporte a QR, digite `qr` no Live para ver a prévia.
 
-Para usar, digite `/login` no console e siga o endereço e o código exibidos na sua tela. Aguarde a confirmação e faça a pergunta no próprio Live. Não compartilhe códigos ou capturas de autenticação. Use `/sair` para encerrar o chat.
+Para usar, digite `/login`, escaneie o QR e pressione Enter no Live. Digite o código temporário no site oficial pelo celular. Aguarde a confirmação e faça a pergunta no próprio Live. Não compartilhe códigos ou capturas de autenticação. Use `/sair` para encerrar o chat.
 
 ## O que o sistema consegue reparar
 

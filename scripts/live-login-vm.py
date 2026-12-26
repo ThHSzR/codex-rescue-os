@@ -1,4 +1,4 @@
-"""Run the physical Live via private VNC. Never collect screen or keyboard data."""
+"""Run the physical Live via private VNC. Check the public QR preview before authentication only."""
 import os, socket, subprocess as sp, tempfile, shutil, time, fcntl
 from pathlib import Path
 from gi.repository import Gio, GLib
@@ -68,6 +68,25 @@ with tempfile.TemporaryDirectory(dir='/tmp',prefix='rescue-live-') as tmp:
                         print(event.decode().strip())
                     if event.strip()==b'AUTH_TLS_OK':
                         time.sleep(3)
+                        if os.getenv('RESCUE_CHECK_QR') == '1':
+                            line('qr')
+                            # Decode only the public preview before requesting a device code.
+                            frame=Path(tmp)/'preview.ppm'
+                            mon.sendall(f'screendump {frame}\n'.encode())
+                            time.sleep(1)
+                            try:
+                                scanner=Path('work/qrtools/usr/bin/zbarimg')
+                                scanenv=dict(os.environ, LD_LIBRARY_PATH=str(Path('work/qrtools/usr/lib/x86_64-linux-gnu').resolve()))
+                                scan=sp.run([str(scanner) if scanner.exists() else 'zbarimg','--nodbus','-q','--raw',str(frame)],
+                                            capture_output=True, timeout=10, env=scanenv)
+                                valid=scan.returncode==0 and scan.stdout.strip()==b'https://auth.openai.com/codex/device'
+                                print('PUBLIC_QR_OK' if valid else 'PUBLIC_QR_FAILED')
+                                if valid:
+                                    sp.run(['convert',str(frame),'-crop','624x620+0+0','work/public-qr.png'],check=True)
+                            except (OSError,sp.TimeoutExpired):
+                                print('PUBLIC_QR_UNAVAILABLE')
+                            finally:
+                                frame.unlink(missing_ok=True)
                         line('/login')
                         mon.close()
             vm.wait()

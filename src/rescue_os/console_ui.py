@@ -158,15 +158,37 @@ def qr_lines():
         yield "".join(" ▄▀█"[int(a)*2 + int(b)] for a, b in zip(top, bottom))
 
 
+def qr_background():
+    # Two 8x16 cells make a square. Do not rely on console half-block glyphs.
+    for row in _QR:
+        previous = None
+        line = []
+        for bit in row:
+            if bit != previous:
+                line.append("\033[40m" if bit == "1" else "\033[47m")
+                previous = bit
+            line.append("  ")
+        yield "".join(line) + "\033[0m"
+
+
 def login_qr(preview=False):
     width, height = shutil.get_terminal_size()
     visible = (sys.stdout.isatty() and os.getenv("TERM") != "dumb"
-               and "NO_COLOR" not in os.environ and width >= 42)
-    if visible and (preview or height >= 38) and height >= 23:
+               and "NO_COLOR" not in os.environ and width >= 42 and height >= 23)
+    large = width >= 77 and height >= 42
+    if visible:
         print("\033[2J\033[H" + paint("  CODEX RESCUE OS   /   Login", 36))
-        for row in qr_lines():
-            print("  \033[30;47m" + row + "\033[0m")
-    elif not preview and visible and height >= 23:
-        print("  Digite qr antes de /login para ver o QR em tela pequena.")
+        if large:
+            for row in qr_background():
+                print("  " + row)
+        else:
+            for row in qr_lines():
+                print("  \033[30;47m" + row + "\033[0m")
     print("  " + DEVICE_URL)
-    print("  " + ("Escaneie e digite /login no Live." if preview else "Digite o código no site oficial."))
+    if preview:
+        print("  Escaneie e digite /login no Live.")
+    elif visible:
+        input("  Escaneie e pressione Enter para gerar o código > ")
+        print("\033[2J\033[H", end="", flush=True)
+    else:
+        print("  Digite o código no site oficial.")

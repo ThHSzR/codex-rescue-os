@@ -31,3 +31,4 @@
 {"data":"2026-12-26","evento":"login_live","origem":"kingston_fisico","binario":"sha256_ok","tls":"ok","login":"iniciado"}
 {"data":"2026-12-26","evento":"conversa_live","login":"confirmado_pelo_operador","provedor":"codex_no_convidado","transporte":"nat","observacao":true,"hipotese":true,"resultado":"completed","transcricao":false}
 {"data":"2026-12-26","evento":"qr_dispositivo","png":"zbar_ok","matriz_terminal":"zbar_ok","testes":51}
+{"data":"2026-12-26","evento":"qr_kingston","modulos":2,"releitura":"cmp_sha256_ok","origem":"1ce458c"}

@@ -79,11 +79,36 @@ class Console(unittest.TestCase):
 
     def test_qr_terminal_and_compact_preview(self):
         from os import terminal_size
-        for height, preview in [(50, False), (25, True)]:
+        for height, preview in [(50, True), (25, True)]:
             with (patch('sys.stdout', new_callable=io.StringIO) as out,
                   patch.object(out,'isatty',return_value=True),
                   patch.dict(ui.os.environ, {'TERM':'linux'}, clear=True),
                   patch.object(ui.shutil,'get_terminal_size',return_value=terminal_size((80,height)))):
                 ui.login_qr(preview)
-                self.assertEqual(out.getvalue().count("\033[30;47m"), 19)
+                self.assertEqual(out.getvalue().count("\033[30;47m"), 19 if height==25 else 0)
                 self.assertIn(ui.DEVICE_URL, out.getvalue())
+
+    def test_large_qr_without_font_symbols(self):
+        import re
+        rendered = []
+        for line in ui.qr_background():
+            pixels = []
+            for color, spaces in re.findall(r'\x1b\[(40|47)m( +)', line):
+                self.assertEqual(len(spaces) % 2, 0)
+                pixels.extend(('1' if color == '40' else '0') * (len(spaces)//2))
+            self.assertEqual(len(pixels), 37)
+            rendered.append(''.join(pixels))
+        self.assertEqual(tuple(rendered), ui._QR)
+
+    def test_wait_before_device_code(self):
+        from os import terminal_size
+        with (patch('sys.stdout', new_callable=io.StringIO) as out,
+              patch.object(out, 'isatty', return_value=True),
+              patch.dict(ui.os.environ, {'TERM':'linux'}, clear=True),
+              patch.object(ui.shutil,'get_terminal_size',return_value=terminal_size((80,50))),
+              patch('builtins.input', return_value='') as key):
+            ui.login_qr(preview=True)
+            key.assert_not_called()
+            ui.login_qr()
+            key.assert_called_once()
+            self.assertTrue(out.getvalue().endswith('\033[2J\033[H'))
