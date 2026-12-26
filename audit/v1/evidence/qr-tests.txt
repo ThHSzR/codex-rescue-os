@@ -1,0 +1,56 @@
+test_default_and_invalid_preference (test_console_ui.Console.test_default_and_invalid_preference) ... ok
+test_login_qr_no_tty (test_console_ui.Console.test_login_qr_no_tty) ... ok
+test_menu_keyboard (test_console_ui.Console.test_menu_keyboard) ... ok
+test_never_load_on_host (test_console_ui.Console.test_never_load_on_host) ... ok
+test_qr_represents_only_fixed_public_url (test_console_ui.Console.test_qr_represents_only_fixed_public_url) ... ok
+test_qr_terminal_and_compact_preview (test_console_ui.Console.test_qr_terminal_and_compact_preview) ... ok
+test_real_maps_without_loading (test_console_ui.Console.test_real_maps_without_loading) ... ok
+test_switch_and_save (test_console_ui.Console.test_switch_and_save) ... ok
+test_audit_rejects_missing_fields (test_core.CoreTests.test_audit_rejects_missing_fields) ... ok
+test_audit_round_trip_and_independent_validation (test_core.CoreTests.test_audit_round_trip_and_independent_validation) ... ok
+test_block_device_write_is_always_disabled (test_core.CoreTests.test_block_device_write_is_always_disabled) ... ok
+test_rejects_non_device_target (test_core.CoreTests.test_rejects_non_device_target) ... ok
+test_failure_does_not_expose_provider_error (test_orchestrator.ChatTests.test_failure_does_not_expose_provider_error) ... ok
+test_output_is_text_not_command (test_orchestrator.ChatTests.test_output_is_text_not_command) ... ok
+test_redaction_and_unknown_network (test_orchestrator.ChatTests.test_redaction_and_unknown_network) ... ok
+test_branch_by_evidence (test_planner.PlannerTests.test_branch_by_evidence) ... ok
+test_dns_avoids_external_lookup_without_link (test_planner.PlannerTests.test_dns_avoids_external_lookup_without_link) ... ok
+test_limit (test_planner.PlannerTests.test_limit) ... ok
+test_logged_in_chat_uses_model_and_resumes_same_case (test_planner.PlannerTests.test_logged_in_chat_uses_model_and_resumes_same_case) ... ok
+test_no_diagnosis_from_failed_probe (test_planner.PlannerTests.test_no_diagnosis_from_failed_probe) ... ok
+test_no_repeat (test_planner.PlannerTests.test_no_repeat) ... ok
+test_refuse_unknown_tool_arguments_or_fabricated_source (test_planner.PlannerTests.test_refuse_unknown_tool_arguments_or_fabricated_source) ... ok
+test_resume (test_planner.PlannerTests.test_resume) ... ok
+test_timeout (test_planner.PlannerTests.test_timeout) ... ok
+test_chat_consumes_offer_only_once (test_proposals.Proposals.test_chat_consumes_offer_only_once) ... ok
+test_concurrent_change_preserved (test_proposals.Proposals.test_concurrent_change_preserved) ... ok
+test_content_changed_before_review (test_proposals.Proposals.test_content_changed_before_review) ... ok
+test_distinct_mount_ids_block_before_approval (test_proposals.Proposals.test_distinct_mount_ids_block_before_approval) ... ok
+test_dns_requires_link_route_and_failed_lookup (test_proposals.Proposals.test_dns_requires_link_route_and_failed_lookup) ... ok
+test_executor_hash (test_proposals.Proposals.test_executor_hash) ... ok
+test_expired_approval_writes_nothing (test_proposals.Proposals.test_expired_approval_writes_nothing) ... ok
+test_expiry (test_proposals.Proposals.test_expiry) ... ok
+test_functional_failure_reverts (test_proposals.Proposals.test_functional_failure_reverts) ... ok
+test_functional_localhost (test_proposals.Proposals.test_functional_localhost) ... ok
+test_hypothesis_is_not_permission (test_proposals.Proposals.test_hypothesis_is_not_permission) ... ok
+test_mount_info_missing_fails_closed (test_proposals.Proposals.test_mount_info_missing_fails_closed) ... ok
+test_overlay_device_difference_is_not_a_mount (test_proposals.Proposals.test_overlay_device_difference_is_not_a_mount) ... ok
+test_proposal_to_rollback_audit (test_proposals.Proposals.test_proposal_to_rollback_audit) ... ok
+test_reject_injected_or_wrong_target (test_proposals.Proposals.test_reject_injected_or_wrong_target) ... ok
+test_success_and_replay (test_proposals.Proposals.test_success_and_replay) ... ok
+test_wrong_code (test_proposals.Proposals.test_wrong_code) ... ok
+test_adaptive (test_repair.Lab.test_adaptive) ... ok
+test_change_during_confirmation (test_repair.Lab.test_change_during_confirmation) ... ok
+test_check_failure_restores (test_repair.Lab.test_check_failure_restores) ... ok
+test_dns (test_repair.Lab.test_dns) ... ok
+test_do_not_offer_managed_file_or_dns_without_route (test_repair.Lab.test_do_not_offer_managed_file_or_dns_without_route) ... ok
+test_refusal (test_repair.Lab.test_refusal) ... ok
+test_reject_command_injection (test_repair.Lab.test_reject_command_injection) ... ok
+test_rollback_and_conflict (test_repair.Lab.test_rollback_and_conflict) ... ok
+test_symlink_and_tamper (test_repair.Lab.test_symlink_and_tamper) ... ok
+test_unsafe_mode (test_repair.Lab.test_unsafe_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.363s
+
+OK

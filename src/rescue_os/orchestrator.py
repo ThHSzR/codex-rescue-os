@@ -194,6 +194,7 @@ def chat():
                               ("/sondas   /retomar", "Catálogo e retomada do caso"),
                               ("/aplicar  /cancelar", "Revisar ou descartar proposta"),
                               ("/reparar  /desfazer", "Reparo manual e restauração"),
+                              ("qr        /login", "Ver QR ou iniciar login pelo celular"),
                               ("teclado   menu", "Trocar layout ou abrir ferramentas")):
                 print("  " + ui.paint(f"{cmd:23}", 36) + hint)
             print(ui.paint("\n  Login temporário. O Codex recebe relato, histórico e sondas.", 33))
@@ -224,7 +225,11 @@ def chat():
                     pending = None
                     repair_command(q)
                     continue
+                if q in ("qr", "/qr"):
+                    ui.login_qr(preview=True)
+                    continue
                 if q == "/login":
+                    ui.login_qr()
                     online = sp.run([str(CLI), "login", "--device-auth"], cwd=tmp,
                                     env=env, timeout=900).returncode == 0
                     print("Conectado. Descreva o problema." if online else "Login não concluído.")

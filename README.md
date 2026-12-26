@@ -44,6 +44,10 @@ Um pendrive para investigar falhas mesmo quando o Linux instalado não inicia. O
 
 O [ensaio online da etapa 15](audit/v1/15-login-live.md) confirmou uma conversa pelo executável do próprio Kingston. A VM usou rede NAT, o operador autorizou a conta no navegador e o chat investigou uma pergunta sobre memória. O [registro técnico](audit/v1/evidence/live-login.txt) confirma execução, seleção e observação de uma sonda, hipótese e conclusão. O computador hospedeiro não forneceu a sessão do Codex.
 
+[![QR para abrir a página oficial de autorização](docs/assets/codex-device.png)](https://auth.openai.com/codex/device)
+
+**No celular** — escaneie o QR ou abra [auth.openai.com/codex/device](https://auth.openai.com/codex/device). O QR contém apenas a URL. Na revisão com suporte a QR, digite `qr` no Live para ver a prévia.
+
 Para usar, digite `/login` no console e siga o endereço e o código exibidos na sua tela. Aguarde a confirmação e faça a pergunta no próprio Live. Não compartilhe códigos ou capturas de autenticação. Use `/sair` para encerrar o chat.
 
 ## O que o sistema consegue reparar

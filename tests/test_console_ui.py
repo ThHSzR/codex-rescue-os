@@ -59,3 +59,31 @@ class Console(unittest.TestCase):
                 for pair in (b'39 = +U+00e7 +U+00c7', b'89 = U+002f U+003f',
                              b'86 = U+005c U+007c', b'53 = U+003b U+003a'):
                     self.assertIn(pair, data)
+
+    def test_qr_represents_only_fixed_public_url(self):
+        self.assertEqual(ui.DEVICE_URL, "https://auth.openai.com/codex/device")
+        pixels = []
+        for line in ui.qr_lines():
+            self.assertEqual(len(line), 37)
+            cells = [" ▄▀█".index(c) for c in line]
+            pixels.extend(["".join(str(c >> 1) for c in cells),
+                           "".join(str(c & 1) for c in cells)])
+        self.assertEqual(tuple(pixels[:-1]), ui._QR)
+        self.assertTrue(all(row.startswith("0000") and row.endswith("0000") for row in pixels))
+
+    def test_login_qr_no_tty(self):
+        with patch('sys.stdout', new_callable=io.StringIO) as out:
+            ui.login_qr()
+            self.assertIn(ui.DEVICE_URL, out.getvalue())
+            self.assertNotIn("\033", out.getvalue())
+
+    def test_qr_terminal_and_compact_preview(self):
+        from os import terminal_size
+        for height, preview in [(50, False), (25, True)]:
+            with (patch('sys.stdout', new_callable=io.StringIO) as out,
+                  patch.object(out,'isatty',return_value=True),
+                  patch.dict(ui.os.environ, {'TERM':'linux'}, clear=True),
+                  patch.object(ui.shutil,'get_terminal_size',return_value=terminal_size((80,height)))):
+                ui.login_qr(preview)
+                self.assertEqual(out.getvalue().count("\033[30;47m"), 19)
+                self.assertIn(ui.DEVICE_URL, out.getvalue())
