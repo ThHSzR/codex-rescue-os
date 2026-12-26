@@ -7,8 +7,9 @@ d1d3c3b5e468efa955f502d3e4b72e97a58a01ece195ff68d98a6a3276f02ded  ./05-boot-usb-
 59c0f47255fb66cfa8af02694e63d584e61a0dc5053f4b64b70e3c2a5f3a920b  ./07-menu.md
 e810a6ee028c6067f3a2b7b233326fde1fd57e40f9e35324999893b1800a1e4d  ./08-chat.md
 b65bbad40add2e014395c49d96596c1ea757b3bac0f4003cfebb7f13817fe445  ./09-autonomia.md
-05c0cf43949f1ceae520a55fc1967c9b1e0cdf898c900cdf84031b74781eaf6d  ./README.md
-457cb5b87e0908073300e68d474fd583968458729631cedbfd028b5e82fb2306  ./eventos.jsonl
+afc40c213c2410ae62cef3493628d6c91814322442d31f7a35957bf41427dbe3  ./10-planejamento.md
+d75552685b2676fc0af5ac33f5c0696886f2c27a6a354bfe5181544993e6b7c1  ./README.md
+6ea1ce35f10a3d622f8665defd125184435348b9c5acecbf39d5658a2a1044b5  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -25,6 +26,10 @@ e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/ins
 0de1f2d50ddffa906d5966890ab5b1a46545b4d7d68230948b19c5505dddf0f1  ./evidence/menu-uefi-menu-diagnostic.png
 1742a743daece74a7b53f1c229e20e5e09d9baef0b907bc0ce9e66a384e1c9bb  ./evidence/persistence-session-1.png
 b627bfb36eca79517bc9c455be696a6c10996d21cdbb2d91a7ab6da56761c6b5  ./evidence/persistence-session-2.png
+47a58e7191dbb64005c0c8c8a5ebf226840e4721240181b18b0e8560bcc40d6e  ./evidence/planner-codex.txt
+c62338b191306807115209c1b4ac66550a50b117b87b590b87a68471baf94940  ./evidence/planner-interrupted.txt
+d3bda28d91325e17b77ed6c198ad504474f37cc2ebc2cfd7af0f30d2e223d468  ./evidence/planner-tests.txt
+e88d1a9a1c6dec32e38a020c6c17942892ff80641e300df1f3c88125ffad63e1  ./evidence/planner-uefi.png
 6276c5cb75e05c95f9a5ffa8824157c9202282962cbb931ae3236be5131ef488  ./evidence/real-bios-console.png
 b63656f4f5a2e6947724263c4a66c443dbeac55f7f80d7a0734f609170011ce6  ./evidence/real-bios-diagnose.png
 0a55142cc0b5397e31d0e496d0a5b87db392d597aa3bdd282dfc89aad6f138eb  ./evidence/real-bios-marker.png

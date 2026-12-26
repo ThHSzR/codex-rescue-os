@@ -1,0 +1,13 @@
+Laboratório sintético. Tenho link mas não acesso a internet. Investigue acesso IPv4 e separe falha de link, configuração de rota ou DNS. Verifique pelo menos duas evidências distintas antes da conclusão.
+[1/5] links — Verificar a portadora e o endereçamento IPv4 das interfaces do Live para distinguir falha de link de ausência de configuração IPv4.
+selected {'turn': 1, 'probe': 'links'}
+{"interfaces": 1, "portadora": 1, "ipv4": 1}
+observed {'turn': 1, 'probe': 'links', 'available': True}
+[2/5] rotas — Como o Live apresenta portadora e endereço IPv4, verificar a existência de rota padrão IPv4 permite investigar uma possível falha de roteamento antes de testar o DNS.
+selected {'turn': 2, 'probe': 'rotas'}
+{"ipv4": false, "ipv6": false}
+observed {'turn': 2, 'probe': 'rotas', 'available': True}
+[3/5] resolver — Como há portadora e endereço IPv4, mas falta rota padrão, verificar as diretivas do resolvedor permite identificar uma possível falha adicional de configuração DNS sem depender de conectividade externa.
+selected {'turn': 3, 'probe': 'resolver'}
+{"nameserver": true, "localhost": true}
+observed {'turn': 3, 'probe': 'resolver', 'available': True}

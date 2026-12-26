@@ -25,3 +25,5 @@ Registro reproduzível da origem, preflight, construção, verificações e limi
 [Integração do chat e testes](08-chat.md)
 
 [Investigação e reparos](09-autonomia.md)
+
+[Planejamento pelo Codex](10-planejamento.md)
