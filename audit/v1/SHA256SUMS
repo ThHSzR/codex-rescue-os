@@ -10,8 +10,9 @@ b65bbad40add2e014395c49d96596c1ea757b3bac0f4003cfebb7f13817fe445  ./09-autonomia
 afc40c213c2410ae62cef3493628d6c91814322442d31f7a35957bf41427dbe3  ./10-planejamento.md
 56a982f91c3ee3eba94bdbd8728d133f630101d36eb203e0bfc29dd3771cbdce  ./11-propostas.md
 a52b93265dd5a08038e7d11ec285a33f8b22aaaecb82248b6b46127a0bbde50d  ./12-laboratorio-usb.md
-e4851a707180f149944100ec9e7844dc30875c699a3b33f0b036f6bb6fda57a1  ./README.md
-f53a94b5fa328ca8c92de3b62229af514f62d12e1e4b4fd85d3b6012d59e4585  ./eventos.jsonl
+73efd8c867044df86fbead9170dfcf6ab450968978de0f13ffb5a7f3af6fd619  ./13-kingston-overlay.md
+2de66906f0e7d6bc728bf510cc39a897cc935712299b7bdfa88f73adb58dce96  ./README.md
+9df20b54738dc0de60c30462328c7adaa72e7bf1513df3372ef2cb6ecb9c76db  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -22,6 +23,8 @@ f8dca982198c92e886cac7aece0391c7e02edfb993da5fda972012ea03321e74  ./evidence/cha
 064e1dbf78ea732ed59686b5b551601192e50123d1b7cf2261247ae0bc61012a  ./evidence/chat-uefi-menu-diagnostic.png
 df4e9debe5765233e2a466a3c84335435034bd7ca7f9fe2129e1d4cb5289b5ba  ./evidence/chat-uefi-offline.png
 e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/install-usb.log
+e553be43cfb025ecc0dc8d2ebd01d1f27953d85f54e7739f56c6a690ed756c8d  ./evidence/kingston-mntid-tests.txt
+d515282f43722ed56bb660f17360d202a600d9185ad53cbaf0083f47cb6270e7  ./evidence/kingston-mntid.sha256
 4bcc35b868e3c293ac046a48e9d37d3118f94f78947c24d7010f51b9cc42dd83  ./evidence/menu-bios-console.png
 4dfa3427235efdc0d7fa4d4d4edcdac0e8dc29350270b8c51cc6748e38467fd7  ./evidence/menu-bios-menu-diagnostic.png
 28924ce23a6a56698c75140a5c3a0c1f5c103d6facf1f4a51d3ebd24c8c60a26  ./evidence/menu-uefi-console.png

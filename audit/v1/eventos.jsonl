@@ -24,3 +24,4 @@
 {"data":"2026-12-26","evento":"lab_usb_auxiliar","resultado":"sr0_indisponivel","persistencia_detectada":true}
 {"data":"2026-12-26","evento":"lab_usb_live","boot":"uefi","alvo":"etc_em_ram","provedor":"codex_host_cache","aprovacao":"simulada","aplicar":"verified","desfazer":"verified","falha_nss":"rolled_back","hash_original":true,"controlador":"timeout"}
 {"data":"2026-12-26","evento":"overlay_mnt_id","testes":43,"copy_up":"passou","bind_bloqueado":true,"atualizado_usb":false}
+{"data":"2026-12-26","evento":"kingston_mnt_id","revisao":"d08f162","modulos_conferidos":4,"releitura":"ro","testes":43}

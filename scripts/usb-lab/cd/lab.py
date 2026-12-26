@@ -9,12 +9,20 @@ assert Path('/sys/class/dmi/id/product_name').read_text().strip()=='RESCUE-LAB-O
 assert os.getuid()!=0 and Path('/run/live/medium').is_mount()
 path=Path('/etc/hosts')
 assert not repair.file_mount(path) and not path.is_symlink()
+def check_overlay():
+    assert repair.mount_id(path) == repair.mount_id(path.parent) == repair.mount_id(Path('/'))
+    fs = sp.check_output(['findmnt','-n','-o','FSTYPE','-T',str(path)],text=True).strip()
+    assert fs == 'overlay', fs
+    print('PASS original overlay /etc/hosts', fs, 'same mount as /')
+check_overlay()
+# Provide a non-loopback IPv4 address for NSS in the NIC-less guest.
+sp.run(['sudo','ip','address','replace','192.0.2.1/32','dev','lo'],check=True)
 before=b'# disposable lab\n'
 def write(dest,data):
     sp.run(['sudo','tee',dest],input=data,stdout=sp.DEVNULL,check=True)
 write(path,before)
 print('UEFI Live',planner.collect('boot'),planner.collect('resolver'))
-print('MODULES',*[hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for m in (chat,planner)])
+print('MODULES',*[hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for m in (chat,planner,repair)])
 def relay(binary,env,tmp,state,*args,**kwargs):
     os.write(3,b'ASK '+json.dumps(state['resultados']).encode()+b'\n')
     return os.fdopen(os.dup(3),'rb',buffering=0).readline().decode()
@@ -43,8 +51,10 @@ def approve():
 wait(b'Voc.* > ')
 send(b'/login')
 wait(b'Conectado')
+wait(b'Voc.* > ')
 send(b'localhost ausente no Live')
 wait(b'Validade de 5 minutos')
+wait(b'Voc.* > ')
 send(b'/aplicar')
 approve()
 key=wait(rb'Checkpoint ([a-f0-9]{16})').group(1)
@@ -64,6 +74,7 @@ try:
     wait(b'Voc.* > ')
     send(b'localhost ausente no Live')
     wait(b'Validade de 5 minutos')
+    wait(b'Voc.* > ')
     send(b'/aplicar')
     approve()
     wait(b'restaurado e conferido')
@@ -73,6 +84,8 @@ try:
     os.waitpid(pid,0)
     log=chat.LOG.read_text()
     assert 'rolled_back' in log and log.count('verified')==2
-    print('\nPASS automatic rollback and audit',hashlib.sha256(path.read_bytes()).hexdigest())
+    check_overlay()
 finally:
     write(nss,old)
+assert nss.read_bytes()==old
+print('PASS automatic rollback and audit',hashlib.sha256(path.read_bytes()).hexdigest())

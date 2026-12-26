@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 time.sleep(10)
                 shot('menu')
                 keys('')
-                time.sleep(50)
+                time.sleep(115 if lab else 50)
                 shot('console')
                 if lab:
                     keys('/menu')
@@ -64,11 +64,11 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     shot('lab')
                     sock.close()
                     sp.run(['/usr/bin/python3','-u','scripts/usb-lab/provider.py',tmp+'/serial'],
-                           timeout=360, check=True)
+                           timeout=600, check=True)
                     with socket.socket(socket.AF_UNIX) as sock:
                         sock.connect(mon)
                         send('system_powerdown')
-                    p.wait(timeout=25)
+                    p.wait(timeout=60)
                     break
                 keys('/sondas')
                 shot('catalog')

@@ -29,3 +29,4 @@ Registro reproduzível da origem, preflight, construção, verificações e limi
 [Planejamento pelo Codex](10-planejamento.md)
 - [11 — Propostas de reparo](11-propostas.md)
 - [12 — Laboratório de reversão no Kingston](12-laboratorio-usb.md)
+- [13 — Correção no Kingston e teste do OverlayFS original](13-kingston-overlay.md)

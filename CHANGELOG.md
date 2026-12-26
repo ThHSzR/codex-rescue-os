@@ -14,3 +14,4 @@
 - Propostas de localhost e DNS vinculadas às sondas, revisão local, checkpoint e reversão após falha de validação.
 - Ensaio UEFI com USB físico somente leitura, overlay temporário e teste separado do transporte do provedor.
 - Compara IDs de montagem para distinguir arquivos OverlayFS de bind mounts e testa reversão após copy-up.
+- Atualização do Kingston com detecção por mnt_id e verificação do OverlayFS original nos dois cenários de localhost.
