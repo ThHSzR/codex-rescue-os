@@ -23,3 +23,5 @@ Registro reproduzível da origem, preflight, construção, verificações e limi
 [Menu automático no Kingston](07-menu.md)
 
 [Integração do chat e testes](08-chat.md)
+
+[Investigação e reparos](09-autonomia.md)

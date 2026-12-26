@@ -8,6 +8,11 @@ import tempfile
 import time
 from pathlib import Path
 
+import hashlib
+if __package__:
+    from .investigation import investigate
+else:
+    from investigation import investigate
 from rescue_os.core import append_audit, diagnose
 
 LOG = Path.home() / ".local/state/rescue-os/audit.jsonl"
@@ -69,6 +74,31 @@ def ask(binary, env, cwd, info, history, question):
         return re.sub(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]", "", out.read_text())[:6000]
 
 
+REPAIR_HASH = "18fa823a91d56c6138017afd7faea3b98c2837db4b2ab9e8c1d21383dd5568ae"
+
+
+def repair_command(q):
+    parts = q.split()
+    undo = parts[0] == "/desfazer"
+    if (len(parts) != (4 if undo else 3) or parts[1] not in ("live", "linux")
+            or parts[2] not in ("localhost", "dns")
+            or (undo and not re.fullmatch("[a-f0-9]{16}", parts[3]))):
+        print("/reparar live|linux localhost|dns  ou  /desfazer live|linux localhost|dns ID")
+        return
+    source = (Path(__file__).parent / "repair.py").read_bytes()
+    if hashlib.sha256(source).hexdigest() != REPAIR_HASH:
+        raise RuntimeError("Executor divergente do manifesto.")
+    meta = {"target": parts[1], "operation": parts[2]}
+    append_audit(LOG, str(os.getuid()), parts[0], "requested", meta)
+    if not Path("/run/live/medium").is_mount():
+        raise RuntimeError("Reparos disponíveis somente no Debian Live.")
+    result = sp.run(["/usr/bin/sudo", "--", "/usr/bin/python3", "-I", "-S", "-c",
+                     source.decode(), parts[1], parts[2], parts[3] if undo else ""],
+                    cwd="/", env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"})
+    status = {0: "verified", 3: "cancelled"}.get(result.returncode, "failed")
+    append_audit(LOG, str(os.getuid()), parts[0], status, meta)
+
+
 def chat():
     if os.geteuid() == 0:
         print("Use uma conta sem privilégios.")
@@ -81,6 +111,8 @@ def chat():
                "LANG": "C.UTF-8", "TERM": os.getenv("TERM", "linux")}
         history, online = [], False
         print("\033[2J\033[H\033[1;36m  CODEX RESCUE OS  /  Diagnóstico assistido\033[0m")
+        print("  Relate o sintoma. Investigo rede, boot, discos e desempenho.")
+        print("  /reparar   opções com checkpoint     /desfazer   restaurar")
         print("  /login   conectar ao ChatGPT pelo navegador de outro dispositivo")
         print("  /local   diagnóstico offline     /dados   resumo técnico")
         print("  /menu    ferramentas e terminal  /sair    fechar sessão")
@@ -93,6 +125,9 @@ def chat():
                     continue
                 if q in ("/menu", "/sair", "0"):
                     return
+                if q.split()[0] in ("/reparar", "/desfazer"):
+                    repair_command(q)
+                    continue
                 if q == "/login":
                     online = sp.run([str(CLI), "login", "--device-auth"], cwd=tmp,
                                     env=env, timeout=900).returncode == 0
@@ -108,6 +143,13 @@ def chat():
                 if q == "/dados":
                     print(json.dumps(info, ensure_ascii=False, indent=2))
                     continue
+                if q != "/local":
+                    info["investigacao"] = investigate(q, info)
+                    print(json.dumps(info["investigacao"], ensure_ascii=True, indent=2))
+                    append_audit(LOG, str(os.getuid()), "investigate", "completed",
+                                 {"probes": list(info["investigacao"])})
+                    if "rede" in info["investigacao"]:
+                        print("Para entradas ausentes: /reparar live localhost ou /reparar live dns")
                 start = time.monotonic()
                 provider = "codex" if online and q != "/local" else "regras"
                 append_audit(LOG, str(os.getuid()), "chat", "started", {"provider": provider})
@@ -118,7 +160,7 @@ def chat():
                 else:
                     answer = offline(info)
                     if q != "/local":
-                        print("Use /login para conversar. Sua pergunta não foi enviada.")
+                        print("Investigação local. Use /login para análise pelo Codex.")
                 print(answer)
                 append_audit(LOG, str(os.getuid()), "chat", "completed",
                              {"provider": provider, "ms": int((time.monotonic()-start)*1000)})

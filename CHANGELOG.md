@@ -7,3 +7,5 @@
 - V1 com CLI, menu de login local, construção Debian Live, persistência e evidências de boot do Kingston em QEMU.
 
 - Chat no boot, integração Codex CLI, diagnóstico por regras e auditoria por interação.
+
+- Investigação por sintoma e reparos restritos de hosts e DNS com confirmação, checkpoint e reversão.

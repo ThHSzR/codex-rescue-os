@@ -1,0 +1,21 @@
+test_audit_rejects_missing_fields (test_core.CoreTests.test_audit_rejects_missing_fields) ... ok
+test_audit_round_trip_and_independent_validation (test_core.CoreTests.test_audit_round_trip_and_independent_validation) ... ok
+test_block_device_write_is_always_disabled (test_core.CoreTests.test_block_device_write_is_always_disabled) ... ok
+test_rejects_non_device_target (test_core.CoreTests.test_rejects_non_device_target) ... ok
+test_failure_does_not_expose_provider_error (test_orchestrator.ChatTests.test_failure_does_not_expose_provider_error) ... ok
+test_output_is_text_not_command (test_orchestrator.ChatTests.test_output_is_text_not_command) ... ok
+test_redaction_and_unknown_network (test_orchestrator.ChatTests.test_redaction_and_unknown_network) ... ok
+test_adaptive (test_repair.Lab.test_adaptive) ... ok
+test_change_during_confirmation (test_repair.Lab.test_change_during_confirmation) ... ok
+test_check_failure_restores (test_repair.Lab.test_check_failure_restores) ... ok
+test_dns (test_repair.Lab.test_dns) ... ok
+test_refusal (test_repair.Lab.test_refusal) ... ok
+test_reject_command_injection (test_repair.Lab.test_reject_command_injection) ... ok
+test_rollback_and_conflict (test_repair.Lab.test_rollback_and_conflict) ... ok
+test_symlink_and_tamper (test_repair.Lab.test_symlink_and_tamper) ... ok
+test_unsafe_mode (test_repair.Lab.test_unsafe_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.108s
+
+OK
