@@ -3,7 +3,7 @@ import os,fcntl
 path='/dev/disk/by-id/usb-Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0'
 dev=os.path.realpath(path)
 bus=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
-res,fds=bus.call_with_unix_fd_list_sync('org.freedesktop.UDisks2','/org/freedesktop/UDisks2/block_devices/'+os.path.basename(dev),'org.freedesktop.UDisks2.Block','OpenForBackup',GLib.Variant('(a{sv})',({},)),None,Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION,120000,None,None)
+res,fds=bus.call_with_unix_fd_list_sync('org.freedesktop.UDisks2','/org/freedesktop/UDisks2/block_devices/'+os.path.basename(dev),'org.freedesktop.UDisks2.Block','OpenForBackup',GLib.Variant('(a{sv})',({},)),None,Gio.DBusCallFlags.ALLOW_INTERACTIVE_AUTHORIZATION,300000,None,None)
 fd=fds.get(res.unpack()[0])
 assert os.fstat(fd).st_rdev==os.stat(path).st_rdev and fcntl.fcntl(fd,3)&3==0
 print(dev,os.pread(fd,2,510).hex())
@@ -21,6 +21,12 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
         if mode=='uefi':
             shutil.copyfile('/usr/share/OVMF/OVMF_VARS_4M.fd',tmp+'/vars')
             args+=['-drive','if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd','-drive','if=pflash,format=raw,file='+tmp+'/vars']
+        lab=os.getenv('RESCUE_REPAIR_LAB') == '1'
+        if lab:
+            if mode != 'uefi':
+                raise RuntimeError('Use RESCUE_UEFI_ONLY=1')
+            args+=['-smbios','type=1,product=RESCUE-LAB-OVERLAY','-cdrom','work/lab.iso',
+                   '-serial','unix:'+tmp+'/serial,server=on,wait=off']
         p=sp.Popen(args,pass_fds=(fd,))
         try:
             time.sleep(2)
@@ -49,6 +55,17 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 keys('')
                 time.sleep(50)
                 shot('console')
+                if lab:
+                    keys('/menu')
+                    keys('0')
+                    keys('sudo mount /dev/sr0 /mnt')
+                    keys('bash /mnt/run')
+                    shot('lab')
+                    sp.run(['/usr/bin/python3','-u','scripts/usb-lab/provider.py',tmp+'/serial'],
+                           timeout=360, check=True)
+                    send('system_powerdown')
+                    p.wait(timeout=25)
+                    break
                 keys('/sondas')
                 shot('catalog')
                 keys('/aplicar')

@@ -1,0 +1,7 @@
+Codex autenticado no host, nova consulta
+OBS {} DECISION resolver nenhum
+Codex autenticado no host, nova consulta
+OBS {'resolver': {'localhost': False, 'nameserver': False}} DECISION hipotese live_localhost
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'localhost': False, 'nameserver': False}} DECISION hipotese live_localhost
+Protocolo sintético aprovado, sem execução do auxiliar

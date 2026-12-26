@@ -1,0 +1,15 @@
+set -eu
+grep -qw boot=live /proc/cmdline
+grep -qx RESCUE-LAB-OVERLAY /sys/class/dmi/id/product_name
+test -d /sys/firmware/efi
+sudo chmod 600 /dev/ttyS0
+sudo chown user /dev/ttyS0
+stty raw -echo 115200 </dev/ttyS0
+exec 3<>/dev/ttyS0
+echo READY >&3
+while read -r name <&3; do
+  case "$name" in
+    lab) python3 -u /mnt/lab.py >&3 2>&3 ;;
+    stop) break ;;
+  esac
+done

@@ -9,8 +9,9 @@ e810a6ee028c6067f3a2b7b233326fde1fd57e40f9e35324999893b1800a1e4d  ./08-chat.md
 b65bbad40add2e014395c49d96596c1ea757b3bac0f4003cfebb7f13817fe445  ./09-autonomia.md
 afc40c213c2410ae62cef3493628d6c91814322442d31f7a35957bf41427dbe3  ./10-planejamento.md
 56a982f91c3ee3eba94bdbd8728d133f630101d36eb203e0bfc29dd3771cbdce  ./11-propostas.md
-f05fa96fa4a1e3641008af06bb7bd2fb4c542551bc7166db197d97c130c7ae22  ./README.md
-8edb9165482e9b7b752b6f9009b97464a93ba0a3cfeb6a93125721802ee77081  ./eventos.jsonl
+52c3eaf0e76893cc7edef42437b5a31c077b8ad5a219df081deff052440e1cf3  ./12-laboratorio-usb.md
+e4851a707180f149944100ec9e7844dc30875c699a3b33f0b036f6bb6fda57a1  ./README.md
+e15b52a6b4dadb72d4d77ef4c248ffa0019509b5250e33405f17c1eed01fc77f  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -44,5 +45,7 @@ f9da223a7591c1303d3307adf9bd461e041bd2152bc0796fbef7bebaf960c4c6  ./evidence/rea
 493da7dbf9ed3725fd7166eb44dd24469a23a070d97f093bd573f19bfd662766  ./evidence/real-uefi-menu.png
 cd07305cd5f8efd789733f57ff05c9117f3650d652dd142498bcd665d72a13fd  ./evidence/repair-tests.txt
 0fabfba7c8db9c76b9641849679dee8367381862ff2e52950a1a3ed3df8a7205  ./evidence/uefi-smoke.png
+4356282487257418397d2efb6afa6dc0db4ea585eb6aee2cfc0c7b70a68d5914  ./evidence/usb-relay-synthetic.txt
+1fef3bffccdcb48e61405b3d06f41bf2fd37e82e1cbee5650dc2de8d58e34f02  ./evidence/usb-repair-console.png
 0a9696ba8d991486f3e45f586550801c263c8b4f64a7d62ed5a668637596a3db  ./inputs/SHA512SUMS
 29c633b7425fd5e7615074289112061712e653c4adbf597aa2e9d5dae87a2edb  ./inputs/filesystem.packages

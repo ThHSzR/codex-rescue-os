@@ -12,3 +12,4 @@
 
 - Planejamento iterativo pelo Codex com catálogo fechado, limite de rodadas, auditoria por caso e /retomar.
 - Propostas de localhost e DNS vinculadas às sondas, revisão local, checkpoint e reversão após falha de validação.
+- Ensaio UEFI com USB físico somente leitura, overlay temporário e teste separado do transporte do provedor.
