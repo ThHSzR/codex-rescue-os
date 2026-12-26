@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 import hashlib
+import stat
 if __package__:
     from .investigation import investigate
 else:
@@ -75,6 +76,25 @@ def ask(binary, env, cwd, info, history, question):
 
 
 REPAIR_HASH = "18fa823a91d56c6138017afd7faea3b98c2837db4b2ab9e8c1d21383dd5568ae"
+
+
+def recommendations(network, root=Path("/etc")):
+    for filename, action in (("hosts", "localhost"), ("resolv.conf", "dns")):
+        if network.get(filename) is not False:
+            continue
+        path = root / filename
+        try:
+            st = path.lstat()
+            if (not stat.S_ISREG(st.st_mode) or path.is_mount() or path.resolve() != path
+                    or st.st_nlink != 1 or st.st_mode & 0o7022 or os.listxattr(path)):
+                yield f"{filename} protegido ou gerenciado. Revise o serviço responsável."
+                continue
+        except OSError:
+            continue
+        if action == "dns" and not (network.get("links") and network.get("rota_ipv4")):
+            yield "Verifique primeiro o link e a rota IPv4. Alterar DNS não cria uma rota."
+            continue
+        yield "Plano disponível para análise: /reparar live " + action
 
 
 def repair_command(q):
@@ -145,11 +165,13 @@ def chat():
                     continue
                 if q != "/local":
                     info["investigacao"] = investigate(q, info)
-                    print(json.dumps(info["investigacao"], ensure_ascii=True, indent=2))
+                    findings = info["investigacao"]
+                    for topic, details in findings.items():
+                        print(topic, json.dumps(details, ensure_ascii=False))
                     append_audit(LOG, str(os.getuid()), "investigate", "completed",
-                                 {"probes": list(info["investigacao"])})
-                    if "rede" in info["investigacao"]:
-                        print("Para entradas ausentes: /reparar live localhost ou /reparar live dns")
+                                 {"probes": list(findings)})
+                    for note in recommendations(findings.get("rede", {})):
+                        print(note)
                 start = time.monotonic()
                 provider = "codex" if online and q != "/local" else "regras"
                 append_audit(LOG, str(os.getuid()), "chat", "started", {"provider": provider})

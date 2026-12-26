@@ -85,6 +85,16 @@ class Lab(unittest.TestCase):
             orchestrator.repair_command("/reparar /dev/sda localhost")
             call.assert_not_called()
 
+    def test_do_not_offer_managed_file_or_dns_without_route(self):
+        etc = self.root / "etc"
+        self.hosts.unlink()
+        self.hosts.symlink_to("/etc/hosts")
+        (etc / "resolv.conf").touch(mode=0o644)
+        info = {"hosts": False, "resolv.conf": False, "links": 0, "rota_ipv4": False}
+        notes = list(agent for agent in orchestrator.recommendations(info, etc))
+        self.assertEqual(len(notes), 2)
+        self.assertNotIn("/reparar", str(notes))
+
     def test_adaptive(self):
         info = dict(links_ativos=0, rota_padrao_ipv4=False, discos=[], livre_raiz_MiB=600)
         with patch("rescue_os.investigation.probe", return_value=None) as call:

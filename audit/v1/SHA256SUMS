@@ -6,14 +6,16 @@ d1d3c3b5e468efa955f502d3e4b72e97a58a01ece195ff68d98a6a3276f02ded  ./05-boot-usb-
 70365c78345749e47ed4143ae08112ab77213cc75fabd366c66dccdcd7e50535  ./06-kingston-real.md
 59c0f47255fb66cfa8af02694e63d584e61a0dc5053f4b64b70e3c2a5f3a920b  ./07-menu.md
 e810a6ee028c6067f3a2b7b233326fde1fd57e40f9e35324999893b1800a1e4d  ./08-chat.md
-0d8ee830166afd33d1f7cee71a3f4adfdc25d6476e7e3e784506131a1b9c9414  ./09-autonomia.md
+b65bbad40add2e014395c49d96596c1ea757b3bac0f4003cfebb7f13817fe445  ./09-autonomia.md
 05c0cf43949f1ceae520a55fc1967c9b1e0cdf898c900cdf84031b74781eaf6d  ./README.md
-e7859179ec3d9c9c33996a93d5ed2d88185f5d22d8d32cef5846c91a935ff4af  ./eventos.jsonl
+457cb5b87e0908073300e68d474fd583968458729631cedbfd028b5e82fb2306  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
 30ef7323853118f33b35b00f0856178c05792e2e0003441f9b0269679f80e5e9  ./evidence/build-v1.log
 dafc3a721d4fc8fc8febf7f1b774873cd3e979fe2a6fd955cfa0a238a9e06c0a  ./evidence/chat-uefi-console.png
+f8dca982198c92e886cac7aece0391c7e02edfb993da5fda972012ea03321e74  ./evidence/chat-uefi-guard.png
+3df6f4114d3896e16c0078328b36537d9ebd6ba4a10fbb1c4c821ee9effe8cd7  ./evidence/chat-uefi-investigation.png
 064e1dbf78ea732ed59686b5b551601192e50123d1b7cf2261247ae0bc61012a  ./evidence/chat-uefi-menu-diagnostic.png
 df4e9debe5765233e2a466a3c84335435034bd7ca7f9fe2129e1d4cb5289b5ba  ./evidence/chat-uefi-offline.png
 e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/install-usb.log
@@ -31,7 +33,7 @@ ca1cfa38129ac012280246bf03a5736aa90d69cb81a445449609ba51d7b1b02b  ./evidence/rea
 f9da223a7591c1303d3307adf9bd461e041bd2152bc0796fbef7bebaf960c4c6  ./evidence/real-uefi-diagnose.png
 3b9661238922ceb2cc03ced666fcbb48e34978de33586eaddbaa7527760df40e  ./evidence/real-uefi-marker.png
 493da7dbf9ed3725fd7166eb44dd24469a23a070d97f093bd573f19bfd662766  ./evidence/real-uefi-menu.png
-99be33f030676c881670c7a795a50b94bc3a8bc9d42fe4641a0113bf591777b3  ./evidence/repair-tests.txt
+cd07305cd5f8efd789733f57ff05c9117f3650d652dd142498bcd665d72a13fd  ./evidence/repair-tests.txt
 0fabfba7c8db9c76b9641849679dee8367381862ff2e52950a1a3ed3df8a7205  ./evidence/uefi-smoke.png
 0a9696ba8d991486f3e45f586550801c263c8b4f64a7d62ed5a668637596a3db  ./inputs/SHA512SUMS
 29c633b7425fd5e7615074289112061712e653c4adbf597aa2e9d5dae87a2edb  ./inputs/filesystem.packages

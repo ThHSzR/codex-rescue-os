@@ -9,6 +9,7 @@ test_adaptive (test_repair.Lab.test_adaptive) ... ok
 test_change_during_confirmation (test_repair.Lab.test_change_during_confirmation) ... ok
 test_check_failure_restores (test_repair.Lab.test_check_failure_restores) ... ok
 test_dns (test_repair.Lab.test_dns) ... ok
+test_do_not_offer_managed_file_or_dns_without_route (test_repair.Lab.test_do_not_offer_managed_file_or_dns_without_route) ... ok
 test_refusal (test_repair.Lab.test_refusal) ... ok
 test_reject_command_injection (test_repair.Lab.test_reject_command_injection) ... ok
 test_rollback_and_conflict (test_repair.Lab.test_rollback_and_conflict) ... ok
@@ -16,6 +17,6 @@ test_symlink_and_tamper (test_repair.Lab.test_symlink_and_tamper) ... ok
 test_unsafe_mode (test_repair.Lab.test_unsafe_mode) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.108s
+Ran 17 tests in 0.121s
 
 OK
