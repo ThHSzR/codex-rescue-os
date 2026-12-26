@@ -17,6 +17,7 @@ if ! printf '%s  %s\n' "$hash" "$target" | sha256sum -c --status -; then
     printf '%s  %s\n' "$hash" "$target.new" | sha256sum -c -
     mv "$target.new" "$target"
 fi
+install -m 600 src/rescue_os/planner.py "$dir/.rescue/planner.py"
 install -m 600 src/rescue_os/repair.py "$dir/.rescue/repair.py"
 install -m 600 src/rescue_os/investigation.py "$dir/.rescue/investigation.py"
 install -m 600 src/rescue_os/orchestrator.py "$dir/.rescue/orchestrator.py"

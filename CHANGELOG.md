@@ -9,3 +9,5 @@
 - Chat no boot, integração Codex CLI, diagnóstico por regras e auditoria por interação.
 
 - Investigação por sintoma e reparos restritos de hosts e DNS com confirmação, checkpoint e reversão.
+
+- Planejamento iterativo pelo Codex com catálogo fechado, limite de rodadas, auditoria por caso e /retomar.

@@ -49,6 +49,8 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 keys('')
                 time.sleep(50)
                 shot('console')
+                keys('/sondas')
+                shot('catalog')
                 keys('sem internet e disco lento')
                 shot('investigation')
                 keys('/reparar live localhost')
