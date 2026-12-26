@@ -6,6 +6,18 @@ part=/dev/disk/by-id/usb-Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0-part3
 root=$(findmnt -rn -S "$(readlink -f "$part")" -o TARGET)
 dir=$root/rw/home/user
 [[ "$(realpath "$dir")" == "$dir" && -O "$dir" && -f "$dir/.profile" && ! -L "$dir/.profile" ]]
+[[ ! -L "$dir/.rescue" && ! -L "$dir/.rescue/bin" ]]
+mkdir -p "$dir/.rescue/bin"
+binary=$(command -v codex)
+hash=046cfe6da4cb02263537141873d63f8a7b457062aabc4a47d99a08c37ccec51b
+target="$dir/.rescue/bin/codex"
+if ! printf '%s  %s\n' "$hash" "$target" | sha256sum -c --status -; then
+    printf '%s  %s\n' "$hash" "$binary" | sha256sum -c -
+    install -m 700 "$binary" "$target.new"
+    printf '%s  %s\n' "$hash" "$target.new" | sha256sum -c -
+    mv "$target.new" "$target"
+fi
+install -m 600 src/rescue_os/orchestrator.py "$dir/.rescue/orchestrator.py"
 cp -n "$dir/.profile" "$dir/.profile.pre-rescue"
 install -m 600 src/rescue_os/menu.py "$dir/.rescue-menu.py"
 if ! grep -q '^# Codex Rescue OS - tty1' "$dir/.profile"; then

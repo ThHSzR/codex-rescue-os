@@ -35,13 +35,13 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     except BlockingIOError: pass
                     sock.setblocking(True)
                 def shot(name):
-                    base='work/real-'+mode+'-'+name
+                    base='work/chat-'+mode+'-'+name
                     send('screendump '+base+'.ppm')
                     time.sleep(.6)
                     sp.run(['convert',base+'.ppm',base+'.png'],check=True)
                     print(base,flush=True)
                 def keys(cmd):
-                    for c in cmd: send('sendkey '+{' ':'spc','-':'minus','.':'dot'}.get(c,c))
+                    for c in cmd: send('sendkey '+{'/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c))
                     send('sendkey ret')
                     time.sleep(2)
                 time.sleep(10)
@@ -49,6 +49,11 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 keys('')
                 time.sleep(50)
                 shot('console')
+                keys('/versao')
+                shot('version')
+                keys('/local')
+                shot('offline')
+                keys('/menu')
                 keys('1')
                 shot('menu-diagnostic')
                 keys('')

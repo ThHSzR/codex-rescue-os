@@ -1,6 +1,6 @@
 # Codex Rescue OS
 
-Linux portátil para diagnóstico e recuperação assistida por IA. Protótipo para Debian Live amd64 em um Kingston de 16 GB. A V1 inicializa pelo Kingston com menu no console local. Consulte o [guia da V1](docs/v1.md) e a [auditoria](audit/v1/README.md).
+Linux portátil para diagnóstico e recuperação assistida por IA. Protótipo para Debian Live amd64 em um Kingston de 16 GB. A V1 inicializa pelo Kingston com chat Codex e menu no console local. Consulte o [guia da V1](docs/v1.md) e a [auditoria](audit/v1/README.md).
 
 ## Primeiro uso no Ubuntu
 

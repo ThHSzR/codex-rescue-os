@@ -1,11 +1,24 @@
 """Console local do Codex Rescue OS."""
 import json
+import sys
+sys.path.insert(0, "/usr/lib/rescue-os")
+
 import platform
 import shutil
 import subprocess
 from pathlib import Path
+sys.path.insert(0, str(Path.home() / ".rescue"))
 
 LOG = Path.home() / ".local/state/rescue-os/audit.jsonl"
+
+
+def assistant():
+    try:
+        from orchestrator import chat
+        chat()
+    except (ImportError, OSError) as exc:
+        print("Chat indisponível:", exc)
+        input("Enter para abrir ferramentas ")
 
 
 def menu():
@@ -18,12 +31,15 @@ def menu():
         print("  Persistência", "detectada" if persist else "não confirmada")
         print("\n  [1] Diagnóstico local       [2] Discos e partições")
         print("  [3] Rede e rotas            [4] Validar auditoria")
-        print("  [0] Abrir terminal\n")
+        print("  [5] Conversar com Codex     [0] Abrir terminal\n")
         choice = input("  Escolha > ").strip()
         if choice == "0":
             print("Para voltar ao menu, digite rescue-menu")
             return
         try:
+            if choice == "5":
+                assistant()
+                continue
             if choice == "1":
                 result = subprocess.run(["rescue-os", "diagnose"], stdout=subprocess.PIPE,
                                         text=True, check=True, timeout=40)
@@ -51,6 +67,7 @@ def menu():
 
 if __name__ == "__main__":
     try:
+        assistant()
         menu()
     except (KeyboardInterrupt, EOFError):
         print()
