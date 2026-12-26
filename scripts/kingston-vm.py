@@ -25,7 +25,8 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
         if lab:
             if mode != 'uefi':
                 raise RuntimeError('Use RESCUE_UEFI_ONLY=1')
-            args+=['-smbios','type=1,product=RESCUE-LAB-OVERLAY','-cdrom','work/lab.iso',
+            args+=['-smbios','type=1,product=RESCUE-LAB-OVERLAY','-drive','if=none,id=labdisk,format=raw,readonly=on,file=work/lab.iso',
+                   '-device','usb-storage,drive=labdisk,removable=on',
                    '-serial','unix:'+tmp+'/serial,server=on,wait=off']
         p=sp.Popen(args,pass_fds=(fd,))
         try:
@@ -47,7 +48,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     sp.run(['convert',base+'.ppm',base+'.png'],check=True)
                     print(base,flush=True)
                 def keys(cmd):
-                    for c in cmd: send('sendkey '+{'/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c))
+                    for c in cmd: send('sendkey '+('shift-'+c.lower() if c.isupper() else {'/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c)))
                     send('sendkey ret')
                     time.sleep(2)
                 time.sleep(10)
@@ -58,12 +59,15 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 if lab:
                     keys('/menu')
                     keys('0')
-                    keys('sudo mount /dev/sr0 /mnt')
+                    keys('sudo mount -r -t iso9660 -L RESCUELAB /mnt')
                     keys('bash /mnt/run')
                     shot('lab')
+                    sock.close()
                     sp.run(['/usr/bin/python3','-u','scripts/usb-lab/provider.py',tmp+'/serial'],
                            timeout=360, check=True)
-                    send('system_powerdown')
+                    with socket.socket(socket.AF_UNIX) as sock:
+                        sock.connect(mon)
+                        send('system_powerdown')
                     p.wait(timeout=25)
                     break
                 keys('/sondas')

@@ -9,8 +9,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 if __package__:
+    from .repair import file_mount
     from .investigation import probe
 else:
+    from repair import file_mount
     from investigation import probe
 
 CATALOG = {
@@ -63,7 +65,7 @@ def snapshot(root, action):
     path = root / "etc" / FILES[action]
     st = path.lstat()
     parent = path.parent.stat()
-    if (path.resolve(strict=True) != path or path.is_mount() or not stat.S_ISREG(st.st_mode)
+    if (path.resolve(strict=True) != path or file_mount(path) or not stat.S_ISREG(st.st_mode)
             or st.st_nlink != 1 or st.st_size > 65500 or st.st_uid or parent.st_uid
             or st.st_mode & 0o7022 or parent.st_mode & 0o022 or os.listxattr(path)):
         return None

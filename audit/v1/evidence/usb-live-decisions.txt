@@ -1,0 +1,25 @@
+UEFI Live {'uefi_live': True, 'particoes_efi': 1} {'nameserver': False, 'localhost': False}
+MODULES 66b9be5b7fa885d33eda05f2d64655d309483008f38e398bbc917280dffe3f49 0dcb0ddca65573e150716c36d170995d823bc762a1db5e1d6e6c0ff6d530c5d6
+Codex autenticado no host, nova consulta
+OBS {} DECISION resolver nenhum
+Codex autenticado no host, nova consulta
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+UEFI Live {'uefi_live': True, 'particoes_efi': 1} {'nameserver': False, 'localhost': False}
+MODULES 66b9be5b7fa885d33eda05f2d64655d309483008f38e398bbc917280dffe3f49 0dcb0ddca65573e150716c36d170995d823bc762a1db5e1d6e6c0ff6d530c5d6
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+UEFI Live {'uefi_live': True, 'particoes_efi': 1} {'nameserver': False, 'localhost': False}
+MODULES 66b9be5b7fa885d33eda05f2d64655d309483008f38e398bbc917280dffe3f49 0dcb0ddca65573e150716c36d170995d823bc762a1db5e1d6e6c0ff6d530c5d6
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+UEFI Live {'uefi_live': True, 'particoes_efi': 1} {'nameserver': False, 'localhost': False}
+MODULES 66b9be5b7fa885d33eda05f2d64655d309483008f38e398bbc917280dffe3f49 0dcb0ddca65573e150716c36d170995d823bc762a1db5e1d6e6c0ff6d530c5d6
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+UEFI Live {'uefi_live': True, 'particoes_efi': 1} {'nameserver': False, 'localhost': False}
+MODULES 66b9be5b7fa885d33eda05f2d64655d309483008f38e398bbc917280dffe3f49 0dcb0ddca65573e150716c36d170995d823bc762a1db5e1d6e6c0ff6d530c5d6
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost
+PASS manual undo
+OBS {} DECISION resolver nenhum
+OBS {'resolver': {'nameserver': False, 'localhost': False}} DECISION hipotese live_localhost

@@ -151,3 +151,20 @@ class Proposals(unittest.TestCase):
         self.assertIn("rolled_back", log)
         self.assertIn(case.identifier, log)
         self.assertEqual(self.path.read_bytes(), b"# original\n")
+
+    def test_overlay_device_difference_is_not_a_mount(self):
+        with patch.object(Path, "is_mount", return_value=True):
+            self.assertFalse(repair.file_mount(self.path))
+            self.assertTrue(self.execute(lambda p: p.split()[-2], Mock()))
+
+    def test_distinct_mount_ids_block_before_approval(self):
+        confirm = Mock()
+        with patch.object(repair, "mount_id", side_effect=[101, 102]):
+            with self.assertRaisesRegex(ValueError, "montagem recusada"):
+                self.execute(confirm, Mock())
+        confirm.assert_not_called()
+
+    def test_mount_info_missing_fails_closed(self):
+        with patch.object(Path, "read_text", return_value="pos: 0"):
+            with self.assertRaisesRegex(ValueError, "montagem indisponível"):
+                repair.file_mount(self.path)

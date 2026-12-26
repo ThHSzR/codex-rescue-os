@@ -25,6 +25,22 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def mount_id(path):
+    # OverlayFS may report different st_dev values inside a single mount.
+    fd = os.open(path, os.O_PATH | os.O_NOFOLLOW)
+    try:
+        for line in Path(f"/proc/self/fdinfo/{fd}").read_text().splitlines():
+            if line.startswith("mnt_id:"):
+                return int(line.split()[1])
+        raise ValueError("Identificador de montagem indisponível.")
+    finally:
+        os.close(fd)
+
+
+def file_mount(path):
+    return mount_id(path) != mount_id(path.parent)
+
+
 def read_file(path):
     st = path.lstat()
     require(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and st.st_size <= 65536,
@@ -111,7 +127,7 @@ def functional(action):
 def transaction(root, store, action, address="", undo="", confirm=input, expected="", check=None):
     require(action in FILES, "Ação não permitida.")
     path = root / "etc" / FILES[action]
-    require(path.resolve(strict=True) == path and not path.is_mount(), "Link ou montagem recusada.")
+    require(path.resolve(strict=True) == path and not file_mount(path), "Link ou montagem recusada.")
     parent = path.parent.stat()
     require(parent.st_uid == os.geteuid() and not parent.st_mode & 0o022,
             "Diretório de configuração não confiável.")
@@ -120,7 +136,7 @@ def transaction(root, store, action, address="", undo="", confirm=input, expecte
     if expected:
         require(not undo and expected == f"{st.st_dev}:{st.st_ino}:{digest(before)}",
                 "O arquivo mudou desde a proposta. Reinicie o diagnóstico.")
-    identity = [str(path), st.st_dev, st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)]
+    identity = [str(path), parent.st_dev, st.st_uid, st.st_gid, stat.S_IMODE(st.st_mode)]
     store.mkdir(mode=0o700, parents=True, exist_ok=True)
     require(store.resolve() == store and store.stat().st_uid == os.geteuid()
             and not store.stat().st_mode & 0o077, "Cofre de checkpoints inseguro.")

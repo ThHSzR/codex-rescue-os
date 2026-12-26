@@ -21,3 +21,6 @@
 {"data":"2026-12-26","evento":"proposta_codex","dados":"sintéticos","proposta":"linux_localhost","testes":40,"modulos_usb":"cmp_ok"}
 {"data":"2026-12-26","evento":"proposta_usb","uefi":"timeout_udisks_antes_da_vm","testes_releitura":14}
 {"data":"2026-12-26","evento":"lab_usb_uefi","resultado":"chat_automatico","encerramento":143,"reparo":"nao_executado_nesta_tentativa"}
+{"data":"2026-12-26","evento":"lab_usb_auxiliar","resultado":"sr0_indisponivel","persistencia_detectada":true}
+{"data":"2026-12-26","evento":"lab_usb_live","boot":"uefi","alvo":"etc_em_ram","provedor":"codex_host_cache","aprovacao":"simulada","aplicar":"verified","desfazer":"verified","falha_nss":"rolled_back","hash_original":true,"controlador":"timeout"}
+{"data":"2026-12-26","evento":"overlay_mnt_id","testes":43,"copy_up":"passou","bind_bloqueado":true,"atualizado_usb":false}

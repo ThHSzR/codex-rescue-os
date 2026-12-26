@@ -92,7 +92,7 @@ def ask(binary, env, cwd, info, history, question, *, schema=None, timeout=120):
         return re.sub(r"[\x00-\x09\x0b-\x1f\x7f-\x9f]", "", out.read_text())[:6000]
 
 
-REPAIR_HASH = "9eea741b2bca63c961d6e3d9f15cc7c960620fd3af676dc07ca9818622f4ac6e"
+REPAIR_HASH = "87d8f2f2f4fe9a534cf5f29bb4e4577fad43174171485beee54aabbe9e9f3b6b"
 
 
 def recommendations(network, root=Path("/etc")):

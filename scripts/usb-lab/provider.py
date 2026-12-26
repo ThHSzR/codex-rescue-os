@@ -29,6 +29,8 @@ while line:=stream.readline(8192):
         print('OBS',obs,'DECISION',json.loads(cache[key])['acao'],json.loads(cache[key])['reparo'])
         s.sendall(cache[key]+b'\n')
     else:
+        if line.startswith((b'Traceback', b'  File ', b'AssertionError', b'TimeoutError', b'OSError', b'PermissionError', b'ModuleNotFoundError')):
+            print('Falha no convidado', line.decode(errors='replace').strip()[:140])
         if b'PASS ' in line or b'MODULES ' in line or b'UEFI Live' in line:
             print(line.decode(errors='replace').strip())
         if line.startswith(b'PASS automatic rollback and audit '): break

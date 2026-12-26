@@ -2,12 +2,13 @@ import sys, os, subprocess as sp, json, tty, pty, re, select, hashlib
 from pathlib import Path
 if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):
     raise RuntimeError('Verificações obrigatórias')
+sys.path.insert(0, "/usr/lib/rescue-os")
 sys.path.insert(0,str(Path.home()/".rescue"))
-import orchestrator as chat, planner
+import orchestrator as chat, planner, repair
 assert Path('/sys/class/dmi/id/product_name').read_text().strip()=='RESCUE-LAB-OVERLAY'
 assert os.getuid()!=0 and Path('/run/live/medium').is_mount()
 path=Path('/etc/hosts')
-assert not path.is_mount() and not path.is_symlink()
+assert not repair.file_mount(path) and not path.is_symlink()
 before=b'# disposable lab\n'
 def write(dest,data):
     sp.run(['sudo','tee',dest],input=data,stdout=sp.DEVNULL,check=True)
@@ -29,7 +30,7 @@ def wait(pattern):
     buf=b''
     while not (match:=re.search(pattern,buf)):
         if not select.select([fd],[],[],150)[0]: raise TimeoutError(pattern)
-        data=os.read(fd,4096)
+        data=os.read(fd,1)
         if not data: raise EOFError
         buf+=data
 
@@ -50,6 +51,7 @@ key=wait(rb'Checkpoint ([a-f0-9]{16})').group(1)
 wait(b'IPv4 verificados')
 assert path.read_bytes()==before+b'127.0.0.1 localhost\n'
 sp.run(['getent','ahostsv4','localhost'],check=True)
+wait(b'Voc.* > ')
 send(b'/desfazer live localhost '+key)
 approve()
 wait(b'Teste o servi')
@@ -59,12 +61,14 @@ nss=Path('/etc/nsswitch.conf')
 old=nss.read_bytes()
 try:
     write(nss,re.sub(rb'(?m)^hosts:.*$',b'hosts: dns',old))
+    wait(b'Voc.* > ')
     send(b'localhost ausente no Live')
     wait(b'Validade de 5 minutos')
     send(b'/aplicar')
     approve()
     wait(b'restaurado e conferido')
     assert path.read_bytes()==before
+    wait(b'Voc.* > ')
     send(b'/sair')
     os.waitpid(pid,0)
     log=chat.LOG.read_text()
