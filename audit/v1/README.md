@@ -24,6 +24,7 @@ Registros de 24 a 26 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 12 | Por que a primeira tentativa exigiu uma cópia em RAM? | [Falhas e adaptação do ensaio](12-laboratorio-usb.md) |
 | 13 | Como foi instalada a correção? | [Identificação de montagem e releitura](13-kingston-overlay.md) |
 | 14 | A repetição funcionou sobre a montagem original? | [Teclado, interface e reversão](14-teclado.md) |
+| 15 | O Codex autentica e atende dentro do próprio Live? | [Ensaio online](15-login-live.md) |
 
 ## Como conferir
 

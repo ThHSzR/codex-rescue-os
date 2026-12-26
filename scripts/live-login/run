@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+grep -qw boot=live /proc/cmdline
+grep -qx RESCUE-LOGIN /sys/class/dmi/id/product_name
+test -d /sys/firmware/efi
+test "$(tty)" = /dev/tty1
+sudo chmod 600 /dev/ttyS0
+sudo chown user /dev/ttyS0
+stty raw -echo 115200 </dev/ttyS0
+python3 -u /mnt/events.py </dev/null >/dev/ttyS0 2>/dev/null &
+exec /usr/bin/python3 "$HOME/.rescue-menu.py"
