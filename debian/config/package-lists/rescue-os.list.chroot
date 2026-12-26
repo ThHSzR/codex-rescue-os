@@ -24,3 +24,8 @@ vim-tiny
 systemd-sysv
 sudo
 ### Intentionally excluded: desktop environment, automatic remote AI credentials, and auto-started SSH.
+
+kbd
+console-setup
+keyboard-configuration
+xkb-data
