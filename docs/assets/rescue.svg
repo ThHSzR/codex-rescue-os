@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+<title id="title">Codex Rescue OS — V1</title>
+<desc id="desc">Robô do console com olhos amarelos e um pulso verde sobre um painel azul-escuro.</desc>
+<defs>
+  <linearGradient id="night" x2="1" y2=".3"><stop stop-color="#11314a"/><stop offset=".65" stop-color="#081928"/><stop offset="1" stop-color="#06131e"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#71ccea" opacity=".19"/></pattern>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1a4752" stroke-width="1.5"/></pattern>
+</defs>
+<rect width="1200" height="300" rx="22" fill="url(#night)"/>
+<rect width="1200" height="300" rx="22" fill="url(#dots)"/>
+<g font-family="DejaVu Sans Mono, monospace" font-weight="bold">
+<path d="M48 42H1152M48 256H1152" stroke="#346075"/>
+<path d="M48 42H140M1060 256H1152" stroke="#48e4f6" stroke-width="4"/>
+<g transform="translate(56,75)" fill="#52e2f5">
+  <path d="M78 8h8v30h-8z"/><path fill="#70ffb6" d="M74 0h16v16H74z"/>
+  <path d="M26 30h112v8h10v92h-10v10H26v-10H16V38h10zM0 60h10v46H0zm154 0h10v46h-10z"/>
+  <path fill="#14354d" d="M26 40h112v90H26z"/>
+  <path fill="#061420" d="M34 50h96v54H34z"/>
+  <path fill="#ffda75" d="M51 64h13v25H51zm49 0h13v25h-13z"/>
+  <path fill="#70ffb6" d="M67 113h30v6H67z"/>
+  <path fill="#2e93b5" d="M33 140h98v6H33z"/>
+</g>
+<text x="265" y="91" font-size="17" fill="#60e2f4" letter-spacing="4">DEBIAN LIVE  /  AMD64</text>
+<text x="259" y="164" font-family="DejaVu Sans, sans-serif" font-size="66" letter-spacing="-2" fill="#f1f8ff">Codex <tspan fill="#65e4f6">Rescue OS</tspan></text>
+<text x="265" y="211" font-size="21" fill="#c3dbea">Diagnóstico e recuperação portátil</text>
+<rect x="900" y="83" width="250" height="128" rx="8" fill="url(#grid)"/>
+<path d="M899 151h44l13-16 15 41 22-75 21 98 19-48h40l10-10 10 10h54" stroke="#70ffb6" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<circle cx="1147" cy="151" r="6" fill="#70ffb6"/>
+<text x="1148" y="70" text-anchor="end" font-size="15" fill="#ffda75" letter-spacing="2">LAB  /  V1</text>
+</g>
+</svg>

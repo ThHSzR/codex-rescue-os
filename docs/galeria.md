@@ -1,0 +1,40 @@
+[Início](../README.md) · [Operação](v1.md) · [Auditoria](../audit/v1/README.md)
+
+# Galeria do console
+
+As capturas vêm de sessões QEMU/KVM. Os links abrem os arquivos originais da auditoria. As telas da [etapa 14](../audit/v1/14-teclado.md) mostram a interface atual. As demais ilustram a evolução do projeto.
+
+## 01 · Abertura e navegação
+
+[![Tela inicial com o desenho do robô, o pulso verde e os atalhos](../audit/v1/evidence/ui-console.png)](../audit/v1/evidence/ui-console.png)
+
+O chat abre no primeiro console local. Para começar sem internet, use `/local`. Para consultar os discos sem entrar em uma conversa, digite `menu` e escolha **2**.
+
+[![Menu de ferramentas com diagnóstico, discos, rede, auditoria, conversa, teclado e terminal](../audit/v1/evidence/ui-tools.png)](../audit/v1/evidence/ui-tools.png)
+
+O cabeçalho permite verificar firmware, arquitetura, kernel e detecção da persistência antes de investigar a máquina. A opção **0** abre o terminal. Execute `rescue-menu` para voltar na sessão local iniciada pelo perfil.
+
+## 02 · Teclado
+
+[![Seletor com ABNT2, US, US Internacional e Português de Portugal](../audit/v1/evidence/ui-keyboard.png)](../audit/v1/evidence/ui-keyboard.png)
+
+Digite `teclado` ou escolha **6**. O campo de teste permite conferir as teclas sem enviar o texto para o agente. Na VM, a troca de layout ficou no overlay descartável.
+
+| ABNT2 no início da sessão | US após a troca |
+|---|---|
+| [![Teste com ç e Ç](../audit/v1/evidence/ui-br-keys.png)](../audit/v1/evidence/ui-br-keys.png) | [![Teste com ponto e vírgula](../audit/v1/evidence/ui-us-keys.png)](../audit/v1/evidence/ui-us-keys.png) |
+| A tecla física gerou `ç`. | A mesma tecla gerou `;`. |
+
+## 03 · Uso sem rede
+
+[![Diagnóstico por regras relatando ausência de rota IPv4](../audit/v1/evidence/chat-uefi-offline.png)](../audit/v1/evidence/chat-uefi-offline.png)
+
+Registro histórico da [integração do chat](../audit/v1/08-chat.md). A VM estava sem placa de rede. A indicação de ausência de rota padrão IPv4 era esperada. A [investigação detalhada](../audit/v1/evidence/chat-uefi-investigation.png) também mostra por que a consulta DNS não foi executada.
+
+## 04 · Como reconhecer uma reversão
+
+[![Eventos de aplicação, restauração e reversão automática, seguidos do hash do arquivo](../audit/v1/evidence/usb-repair-results.png)](../audit/v1/evidence/usb-repair-results.png)
+
+A captura é da [etapa 12](../audit/v1/12-laboratorio-usb.md), com cópia de `/etc` em RAM. Os dois eventos `verified` correspondem à aplicação e ao desfazer. O evento `rolled_back` identifica a reversão automática após falha. A última linha permite comparar o conteúdo com a referência.
+
+Na [repetição da etapa 14](../audit/v1/evidence/ui-overlay-live.txt), o controlador exigiu o OverlayFS original e confirmou o hash restaurado. O registro serial é a evidência dessa repetição.

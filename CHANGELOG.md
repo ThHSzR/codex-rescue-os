@@ -17,3 +17,4 @@
 - Atualização do Kingston com detecção por mnt_id e verificação do OverlayFS original nos dois cenários de localhost.
 - ABNT2 por padrão no console local, quatro layouts com teste e preferência persistente, arte ASCII e atalhos sem barra.
 - Reteste em UEFI no OverlayFS original com reparo de localhost e reversões manual e automática.
+- Apresentação da V1 com capa vetorial, galeria de capturas originais, diagrama da arquitetura, referência de comandos, protocolo comparativo e índice das 14 etapas de auditoria.

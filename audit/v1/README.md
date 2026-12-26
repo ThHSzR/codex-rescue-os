@@ -1,33 +1,36 @@
-# Auditoria V1 — Codex Rescue OS
+[Início](../../README.md) · [Galeria](../../docs/galeria.md) · [Protocolo do TCC](../../docs/experiments/protocol.md)
 
-Registro reproduzível da origem, preflight, construção, verificações e limites observados para a V1. Data: 24/12/2026; fuso: `America/Sao_Paulo`.
+# Auditoria V1
 
-## Documentos
+Registros de 24 a 26 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa descreve a revisão testada naquele momento. Use a repetição mais recente para avaliar uma correção.
 
-- [`01-origem-e-integridade.md`](01-origem-e-integridade.md) — base Debian e checksums.
-- [`02-preflight-host.md`](02-preflight-host.md) — ferramentas e identidade de mídia, estado de privilégio e preservação do host.
-- [`03-build-v1.md`](03-build-v1.md) — processo e artefatos.
-- [`04-validacao.md`](04-validacao.md) — resultados, evidências e validações pendentes.
-- [`05-boot-usb-virtual.md`](05-boot-usb-virtual.md) — boot BIOS/UEFI do layout instalado em imagem equivalente e overlay descartável.
-- [`eventos.jsonl`](eventos.jsonl) — cronologia curta de eventos observados.
-- [`SHA256SUMS`](SHA256SUMS) — hashes dos arquivos de auditoria, entrada e evidência.
+**Leitura rápida** · [Boot pelo USB real](06-kingston-real.md) · [Proposta da IA](11-propostas.md) · [Correção do OverlayFS](13-kingston-overlay.md) · [Resultado final do ensaio](14-teclado.md)
 
-`inputs/` contém o SHA512SUMS oficial usado na checagem local e o manifesto de pacotes da imagem base. `evidence/` contém o log do build e capturas do console. As capturas não registram comandos nem dados pessoais além do terminal da VM.
+## Índice das evidências
 
-## Critério de registro
+| Etapa | Pergunta | Fonte |
+|---|---|---|
+| 01 | Como foi conferida a base Debian? | [Origem e integridade](01-origem-e-integridade.md) |
+| 02 | Como distinguir o USB dos discos internos? | [Inventário inicial](02-preflight-host.md) |
+| 03 | Como se construiu a imagem híbrida? | [Build da V1](03-build-v1.md) |
+| 04 | O que passou nos testes iniciais? | [Primeira validação](04-validacao.md) |
+| 05 | O layout virtual equivalente inicia? | [USB virtual](05-boot-usb-virtual.md) |
+| 06 | A VM consegue iniciar pelo Kingston físico? | [BIOS, UEFI e errata da etapa 05](06-kingston-real.md) |
+| 07 | Como o console entra no menu? | [Perfil persistente](07-menu.md) |
+| 08 | Como o chat se comporta sem internet? | [Integração e modo offline](08-chat.md) |
+| 09 | Como se limita a execução? | [Investigação e reparos](09-autonomia.md) |
+| 10 | Como o agente escolhe a próxima sonda? | [Planejamento iterativo](10-planejamento.md) |
+| 11 | O que vincula uma sugestão ao arquivo? | [Propostas e autorização](11-propostas.md) |
+| 12 | Por que a primeira tentativa exigiu uma cópia em RAM? | [Falhas e adaptação do ensaio](12-laboratorio-usb.md) |
+| 13 | Como foi instalada a correção? | [Identificação de montagem e releitura](13-kingston-overlay.md) |
+| 14 | A repetição funcionou sobre a montagem original? | [Teclado, interface e reversão](14-teclado.md) |
 
-`PASSOU` significa que o comando ou comportamento foi observado com sucesso. `NÃO EXECUTADO` identifica uma etapa sem execução real. Fatos observados e limites ficam separados de intenções e trabalho futuro. O material não declara resultado experimental acadêmico. Os dados físicos do pendrive foram consultados em leitura; nenhum comando de escrita foi direcionado a ele.
+## Como conferir
 
-[Boot direto do Kingston em VM](06-kingston-real.md) — 25/12/2026.
+Na raiz do repositório execute `(cd audit/v1 && sha256sum -c SHA256SUMS)`. O [manifesto](SHA256SUMS) cobre os arquivos publicados desta pasta, exceto ele próprio. A conferência de integridade não comprova a validade científica dos ensaios.
 
-[Menu automático no Kingston](07-menu.md)
+- [Eventos JSONL](eventos.jsonl) registram a sequência resumida.
+- [Entradas](inputs/) incluem o manifesto de pacotes e checksums da fonte.
+- [Evidências](evidence/) contêm capturas e resultados de teste. O [extrato serial da etapa 14](evidence/ui-overlay-live.txt) registra os identificadores de decisão e a verificação do hash final.
 
-[Integração do chat e testes](08-chat.md)
-
-[Investigação e reparos](09-autonomia.md)
-
-[Planejamento pelo Codex](10-planejamento.md)
-- [11 — Propostas de reparo](11-propostas.md)
-- [12 — Laboratório de reversão no Kingston](12-laboratorio-usb.md)
-- [13 — Correção no Kingston e teste do OverlayFS original](13-kingston-overlay.md)
-- [14 — Console ABNT2 e arte ASCII](14-teclado.md)
+A instalação e a manutenção da persistência envolveram gravações autorizadas no Kingston. Nos ensaios de boot direto em QEMU, o dispositivo foi aberto para leitura e as escritas ficaram em uma camada descartável. O inventário inicial, a gravação da mídia e a inicialização da VM são operações distintas.

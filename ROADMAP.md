@@ -1,9 +1,30 @@
-# Etapas e critérios de saída
+[Início](README.md) · [Requisitos](docs/requirements.md) · [Diário](docs/development-log/)
 
-- [x] Criar auditoria de consulta e testes simulados.
-- [ ] Identificar o Kingston e medir leitura em duas portas sem escrever.
-- [ ] Gerar ISO mínima com live-build e registrar versões, tamanho e SHA-256.
-- [ ] Inicializar em QEMU com UEFI e discos descartáveis. Conferir ausência de gravações.
-- [ ] Testar persistência seletiva, modo limpo e reconexão SSH por chave.
-- [ ] Implementar rescuectl, aprovação de reparos e validação após reinício.
-- [ ] Homologar em hardware após backup e autorização de gravação no Kingston.
+# Roteiro do Codex Rescue OS
+
+## V1 · Demonstrado em laboratório
+
+- [x] Construir uma [imagem Debian Live personalizada](audit/v1/03-build-v1.md) a partir da base oficial.
+- [x] Iniciar pelo [Kingston físico em QEMU/KVM](audit/v1/06-kingston-real.md) em BIOS e UEFI e observar um marcador entre sessões com overlay compartilhado.
+- [x] Abrir o [console com ABNT2](audit/v1/14-teclado.md) e oferecer [diagnóstico offline](audit/v1/08-chat.md).
+- [x] Investigar por [sondas iterativas](audit/v1/10-planejamento.md) e conferir [propostas vinculadas a evidências](audit/v1/11-propostas.md).
+- [x] Demonstrar reparo de localhost, desfazer e reversão automática no [OverlayFS original do convidado](audit/v1/evidence/ui-overlay-live.txt).
+
+## Próxima validação
+
+| Prioridade | Trabalho | Como encerrar |
+|---|---|---|
+| 1 | Partida direta em hardware | Registrar firmware, chegada ao chat, layout físico e retenção da preferência após reinício |
+| 2 | Persistência e modo limpo | Comparar marcadores e arquivos sensíveis antes e depois de cada modo |
+| 3 | Login no próprio Live | Demonstrar entrada, uso e encerramento sem credenciais remanescentes |
+| 4 | Reparos em Linux offline descartável | Reiniciar o alvo, verificar o serviço e comparar hashes de controle |
+| 5 | Acesso remoto | Testar SSH por chave em rede isolada, recusa de senha, queda e reconexão |
+| 6 | Desempenho | Medir duas portas USB, RAM em repouso e tempo de partida com o [mesmo protocolo](docs/decisions/001.md) |
+
+## Avaliação acadêmica
+
+Congelar uma revisão, reservar casos inéditos e aplicar o [protocolo comparativo](docs/experiments/protocol.md). Relatar também falhas, interrupções e resultados inconclusivos.
+
+## Extensões em estudo
+
+Outros provedores, MCP, interface gráfica, diagnóstico ampliado de Windows, PXE/iPXE, KVM sobre IP e gestão de múltiplas máquinas permanecem fora do conjunto demonstrado na V1.

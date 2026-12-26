@@ -1,6 +1,6 @@
 # Primeiro teste no Ubuntu
 
-Este roteiro executa o inventário no sistema já instalado. A geração da ISO e a gravação no pendrive pertencem a etapas futuras.
+Este roteiro executa o inventário no sistema já instalado. Para a construção da imagem e a operação do Kingston, consulte o [guia da V1](v1.md).
 
 1. Use uma sessão local do Ubuntu com acesso ao repositório privado. Abra um terminal na raiz do clone.
 2. Confira as dependências com `command -v bash make lsblk lsusb`. No Ubuntu, os respectivos pacotes são bash, make, util-linux e usbutils. Sem lsusb, o inventário de discos continua disponível.
