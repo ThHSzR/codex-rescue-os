@@ -22,3 +22,9 @@ PYTHONPATH=src RESCUE_UEFI_ONLY=1 RESCUE_REPAIR_LAB=1 systemd-run --user --scope
 A base do QEMU é o descritor de leitura do dispositivo físico aberto pelo UDisks. O overlay qcow2 temporário recebe as escritas da VM. A VM usa 1 vCPU, 2 GiB e nenhuma placa de rede. O endereço de documentação 192.0.2.1/32 na interface lo do convidado permite o ensaio IPv4 isolado. Não há cópia nem remontagem de /etc. O controlador exige que o tipo seja overlay e os IDs de montagem de /, /etc e /etc/hosts coincidam no início e no fim.
 
 O chat instalado é exercitado em pseudoterminal após o boot. O login é simulado e o provedor autenticado roda no Note. O contexto enviado é dirigido à sonda resolver. Decisões idênticas são reutilizadas no segundo cenário. O operador de laboratório fornece os códigos no convidado. O teste não mede acurácia da IA, login no Live ou reparo em um sistema instalado.
+
+## Resultado do boot após a instalação
+
+FALHOU a abertura de leitura. Em duas tentativas, o agente Polkit esteve ativo e UDisks OpenForBackup retornou `g-io-error-quark: Timeout was reached (24)` após 300 segundos em cada uma. O processo não recebeu o descritor do Kingston. A conta do executor não possui acesso de leitura direta ao dispositivo de bloco.
+
+NÃO EXECUTADO — boot do Kingston atualizado, diagnóstico, aplicação, desfazer e reversão automática no /etc original da VM. Os resultados anteriores da etapa 12 não valem para esta revisão. O próximo ensaio começa na autorização local de leitura com o comando acima, sem nova instalação.
