@@ -21,3 +21,5 @@ Registro reproduzível da origem, preflight, construção, verificações e limi
 [Boot direto do Kingston em VM](06-kingston-real.md) — 25/12/2026.
 
 [Menu automático no Kingston](07-menu.md)
+
+[Integração do chat e testes](08-chat.md)

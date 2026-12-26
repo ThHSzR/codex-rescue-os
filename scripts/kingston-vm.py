@@ -15,7 +15,7 @@ assert not sp.check_output(['lsblk','-nro','MOUNTPOINTS',dev]).strip()
 with tempfile.TemporaryDirectory(dir='work') as tmp:
     overlay=tmp+'/usb.qcow2'
     sp.run(['qemu-img','create','-u','-f','qcow2','-F','raw','-b','/dev/fdset/1',overlay,str(os.lseek(fd,0,2))],check=True)
-    for mode in ('uefi','bios'):
+    for mode in (('bios',) if os.getenv('RESCUE_BIOS_ONLY') == '1' else ('uefi','bios')):
         mon=tmp+'/'+mode
         args=['qemu-system-x86_64','-enable-kvm','-m','2048','-smp','1','-nic','none','-display','none','-monitor','unix:'+mon+',server=on,wait=off','-add-fd',f'fd={fd},set=1','-device','qemu-xhci','-blockdev','driver=host_device,filename=/dev/fdset/1,node-name=physical,read-only=on','-blockdev','driver=raw,file=physical,node-name=base,read-only=on','-blockdev','driver=qcow2,node-name=stick,backing=base,file.driver=file,file.filename='+overlay,'-device','usb-storage,drive=stick,bootindex=1']
         if mode=='uefi':

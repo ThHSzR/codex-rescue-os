@@ -11,3 +11,4 @@
 {"data":"2026-12-24","evento":"correcao_evidencia_uefi","resultado":"corrigido","detalhe":"captura UEFI anterior mostrava editor GRUB e era falso positivo; novo smoke aguarda menu e valida presença de console; nova captura válida em 05-boot-usb-virtual.md"}
 {"data": "2026-12-25", "evento": "kingston_direto_qemu", "resultado": "passou", "detalhe": "UEFI e BIOS, marcador no overlay. Falha no Note relatada pelo usu\u00e1rio, causa pendente."}
 {"data": "2026-12-25", "evento": "menu_tty1", "resultado": "passou_uefi_bios_qemu_usb_real"}
+{"data":"2026-12-25","evento":"chat_codex","resultado":"parcial","detalhe":"Codex autenticado no host com entrada sintetica. Boot UEFI do Kingston com chat, CLI 0.180.0 e regras offline. Login online no Live nao testado."}
