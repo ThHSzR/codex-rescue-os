@@ -32,3 +32,4 @@
 {"data":"2026-12-26","evento":"conversa_live","login":"confirmado_pelo_operador","provedor":"codex_no_convidado","transporte":"nat","observacao":true,"hipotese":true,"resultado":"completed","transcricao":false}
 {"data":"2026-12-26","evento":"qr_dispositivo","png":"zbar_ok","matriz_terminal":"zbar_ok","testes":51}
 {"data":"2026-12-26","evento":"qr_kingston","modulos":2,"releitura":"cmp_sha256_ok","origem":"1ce458c"}
+{"data":"2026-12-27","evento":"qr_previa_live","primeira_leitura":"falhou","reteste_qr":"url_ok","reteste_login":"url_ok","mesma_vm":true}

@@ -14,9 +14,9 @@ b10d8414f2e3533549b7e9103828c39cdae2d934a5f42f1245a1d12e5e265427  ./13-kingston-
 5a00b2ff3440ad449e023b6d5aba630188b9ae4af2dd15f8fd72f9277af22d1b  ./14-teclado.md
 11d30629a7625fd9d4ea702e70db93af5ed501a501a7659b18ea4e327ae3be1d  ./15-login-live.md
 50b6aab914bf0fdeaa70ba43a45d3f14ad2e5c501f6ba5f71c4b96c2aa737116  ./16-login-qr.md
-578caeb396d40d8d8473cf2522d5a32bbee9e46d6a3d90ca5ea20b7a0b0775ce  ./17-qr-kingston.md
+3d5b93f4373fe98d62dcd6c79b90e9c755d8ffc7b241432290fecb9d3c8108e4  ./17-qr-kingston.md
 ed95e2ca99a007884f76de2d6b5a28ae01f1e91f39c627ee79bf5aa6301c2679  ./README.md
-09b7f3f11a103fa05dcc265e68d0c60740595fd10be012fbfededc70d8a33c09  ./eventos.jsonl
+5fdfcacc436044e7b3d4d0f9ed210f7d0576d9911bbd82d513dca238de9a0cfc  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png

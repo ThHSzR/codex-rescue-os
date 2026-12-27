@@ -22,3 +22,4 @@
 - Login real por dispositivo e primeira consulta concluída pelo binário do Kingston no convidado UEFI.
 - QR local da página oficial de autorização em /login e prévia com qr. O código de uso único permanece separado.
 - Instalação do QR no Kingston, conferência por SHA-256 e opção RESCUE_CHECK_QR para testar a prévia pública antes do login.
+- Releitura do QR público na mesma VM e novas tentativas limitadas antes da autenticação.

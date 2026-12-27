@@ -23,3 +23,9 @@ Após verificar binário e TLS, o roteiro digita qr no console do Live. O QEMU e
 FALHOU — mesmo com a matriz ideal aprovada na etapa 16, o ZBar não reconheceu a prévia no console real do convidado. O operador confirmou que o desenho apareceu, mas o celular não conseguiu lê-lo. O processo de autorização chegou a iniciar. Não houve comprovação de login nessa tentativa. A causa exata da falha de leitura não foi isolada.
 
 A VM de teste foi encerrada antes de atualizar o módulo visual. A segunda revisão usa duas células com fundo preto ou cinza claro por módulo, sem caracteres gráficos quando há pelo menos 77 × 42 células. Em /login, a tela permanece visível até Enter, que limpa o desenho antes de solicitar o código. O modo compacto permanece disponível para terminais menores. Atualizamos só console_ui.py na segunda gravação e repetimos a conferência dos dois arquivos. O manifesto qr-kingston.sha256 corresponde à versão final. As 53 verificações Python passaram, incluindo reconstrução da matriz grande e espera antes de iniciar a autenticação.
+
+## Retomada em 27/12/2026
+
+O segundo boot pelo Kingston, já com a revisão 6a234d4, registrou AUTH_TLS_OK, PUBLIC_QR_FAILED e DEVICE_LOGIN_STARTED. A sessão permaneceu disponível durante a interrupção. Em vez de reiniciar ou reinstalar, repetimos a leitura no mesmo console após o vencimento do login anterior.
+
+PASSOU — enviamos pelo teclado virtual primeiro qr e depois /login, sem pressionar o Enter adicional que gera o código. O ZBar reconheceu em ambas as prévias exatamente https://auth.openai.com/codex/device no framebuffer de 1280 × 800. A leitura foi feita em diretório temporário em memória e a imagem não foi publicada. A falha inicial não teve causa confirmada. O roteiro passou a permitir três tentativas antes de /login para tolerar atrasos da interface, removendo o quadro após cada tentativa. Essa alteração do roteiro não foi objeto de outro boot.
