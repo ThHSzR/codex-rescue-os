@@ -21,8 +21,9 @@ f1e7e85c434738197574708c252943b1a7c756d9a9979515d568a637d860b090  ./19-loading.m
 194eae8e2319981cde3637a2029d404b68f2d723be3ee88e6224dc1dd6b4a7b7  ./21-lazarus.md
 a118b2533d9a5b44d04972b0cf10ea3e7a618913a0141abc06ffb59c4977b80e  ./22-firmware.md
 e43bc4d55392ffc7f7a3a6dd59981adfb8db8b5814236164016f2c240ddccea9  ./23-secure-boot.md
-49e28f3c8999477629cf596faab8383dc7b3b1c37c481a0e4f4424fd8bcf50c0  ./README.md
-597e08cfc5b5d4f7063aaf71ecaa012db7e920ff8f1b7fedca477da29da4ddc3  ./eventos.jsonl
+7a6b40819e67d41e01d1528dcbaf266926a639791939d0fe4b10a765fc640c0a  ./24-direct.md
+9c474538fd358a38de4556cccc55715ad92ba2f37d0e2c15f81164baf03f6150  ./README.md
+4fa1226ff3222310283a62adafd3cd99b8cbac00a9bcd5acab44536f529e5fc6  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -34,6 +35,10 @@ f8dca982198c92e886cac7aece0391c7e02edfb993da5fda972012ea03321e74  ./evidence/cha
 df4e9debe5765233e2a466a3c84335435034bd7ca7f9fe2129e1d4cb5289b5ba  ./evidence/chat-uefi-offline.png
 17a09e73d3faf2498fe40349d6227b693535b62ca971d5e138d557bbddd35ad8  ./evidence/console-chat.png
 e5615d37ba2d21bfdf3f471f2f6a5909cb60159cc1f5c5dd8938a531f822eebe  ./evidence/console-start.png
+fde9e02201c416929a5f0c5c738402fcb03f3baa43de84e69af4dd6b8d5ae832  ./evidence/direct-bios-console-tools.png
+cf49fbc403ba9b4404638e9547c9a1492f57295951fa3d55306c0366fd146330  ./evidence/direct-bios-local-diagnosis.png
+7326fc98cc739fc60927b69e024b32aee1c2a7e4196d83f7a2a31e5cbf03615d  ./evidence/direct-uefi-console-tools.png
+85db3829ad8976ac0d101b24e86c71b93f32206abcbf19cd6d43bcac20cbdd04  ./evidence/direct-uefi-local-diagnosis.png
 e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/install-usb.log
 420f699c0324d5871caa3b74a7fb61d545f6a839d69d6bc1399e62938b2f7683  ./evidence/keyboard-tests.txt
 13ef034268f8828057468f6847d198afb5ad0644221044814a5929a6a64d53ac  ./evidence/kingston-loading-chat.png
@@ -68,6 +73,12 @@ efa9f497171c6a737f0e8de9a432142d1d21f87521ad089b1b33824354c56cd2  ./evidence/ovm
 493da7dbf9ed3725fd7166eb44dd24469a23a070d97f093bd573f19bfd662766  ./evidence/ovmf-menu.png
 1742a743daece74a7b53f1c229e20e5e09d9baef0b907bc0ce9e66a384e1c9bb  ./evidence/persistence-session-1.png
 b627bfb36eca79517bc9c455be696a6c10996d21cdbb2d91a7ab6da56761c6b5  ./evidence/persistence-session-2.png
+b6e20d7044b555394f71fac87d3273618ff8a497961be11d6072b2ead7c172db  ./evidence/phoenix-chat.png
+6ef20a1b3821da58eba29c40f938937d0953bd4d07647ce5571677a4f4cfeab8  ./evidence/phoenix-console.png
+72dcfc1d1dc6a3330b0d4d3ca5c05b3ca319717b7089b42eef634d879f4d6285  ./evidence/phoenix-keyboard.png
+5cdabbe0e887ee5e6f6a43708c73d5b9cd5ff79bf7bbe41a26bee580872dd8cc  ./evidence/phoenix-loading.png
+0516e910f072c66fae5925483d59ebbf74ac3d49d459cdff792dfc7b9ae3c607  ./evidence/phoenix-qr.png
+67bedb09f4323b42f7acba220d5f2e881e78d83b4d93fd650addaacccb182f0d  ./evidence/phoenix-start.png
 47a58e7191dbb64005c0c8c8a5ebf226840e4721240181b18b0e8560bcc40d6e  ./evidence/planner-codex.txt
 c62338b191306807115209c1b4ac66550a50b117b87b590b87a68471baf94940  ./evidence/planner-interrupted.txt
 d3bda28d91325e17b77ed6c198ad504474f37cc2ebc2cfd7af0f30d2e223d468  ./evidence/planner-tests.txt
@@ -88,6 +99,7 @@ f9da223a7591c1303d3307adf9bd461e041bd2152bc0796fbef7bebaf960c4c6  ./evidence/rea
 493da7dbf9ed3725fd7166eb44dd24469a23a070d97f093bd573f19bfd662766  ./evidence/real-uefi-menu.png
 cd07305cd5f8efd789733f57ff05c9117f3650d652dd142498bcd665d72a13fd  ./evidence/repair-tests.txt
 1509c7ae4aa1dccc36e768bceef7c0a8ff51e5898f9570b636d02eb03ae21c7e  ./evidence/secure-before.png
+63e7ac06113bc2e5f1f038fd4e841fcb0dcddae36e86ed655803c73970954dac  ./evidence/secure-direct.png
 0fabfba7c8db9c76b9641849679dee8367381862ff2e52950a1a3ed3df8a7205  ./evidence/uefi-smoke.png
 572ca13d8d9d4522247765edc92b1558e6a59d6eff16b949b8ef25051321d80f  ./evidence/ui-br-keys.png
 2503a7b35e0966c191e3352a9aed16366561bfc109f5a7705584666357b87b10  ./evidence/ui-console.png

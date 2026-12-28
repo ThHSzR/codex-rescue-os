@@ -1,31 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
-<title id="title">Lazarus OS — V1</title>
-<desc id="desc">Robô do console com olhos amarelos e um pulso verde sobre um painel azul-escuro.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title desc">
+<title id="title">Lazarus OS</title>
+<desc id="desc">Uma fênix de asas vermelhas e douradas se ergue diante de um círculo de brasas.</desc>
 <defs>
-  <linearGradient id="night" x2="1" y2=".3"><stop stop-color="#11314a"/><stop offset=".65" stop-color="#081928"/><stop offset="1" stop-color="#06131e"/></linearGradient>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#71ccea" opacity=".19"/></pattern>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1a4752" stroke-width="1.5"/></pattern>
+ <radialGradient id="halo" cx="19%" cy="47%" r="55%"><stop stop-color="#4a1511"/><stop offset=".6" stop-color="#180e13"/><stop offset="1" stop-color="#0b0b10"/></radialGradient>
+ <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#ffbd49"/><stop offset=".46" stop-color="#ff4a22"/><stop offset="1" stop-color="#a50d30"/></linearGradient>
+ <linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#fff0a9"/><stop offset=".55" stop-color="#ff9919"/><stop offset="1" stop-color="#fa3317"/></linearGradient>
+ <g id="wing" fill="url(#fire)">
+  <path d="M-5 39 -42 -30 -158 -121 -113 -48 -69 -22 -123 -45 -90 -3 -56 8 -94 2 -66 29 -39 32 -68 39 -46 50 -21 49 -42 85Z"/>
+  <path fill="#ffcf68" d="M-158 -121 -42 -30 -61 -37Z"/>
+  <path fill="#aa1525" d="M-106 -65 -50 -23 -19 35 -56 -11Z"/>
+  <path fill="#ff6b20" d="M-59 55 -36 54 -76 76Z"/>
+ </g>
 </defs>
-<rect width="1200" height="300" rx="22" fill="url(#night)"/>
-<rect width="1200" height="300" rx="22" fill="url(#dots)"/>
-<g font-family="DejaVu Sans Mono, monospace" font-weight="bold">
-<path d="M48 42H1152M48 256H1152" stroke="#346075"/>
-<path d="M48 42H140M1060 256H1152" stroke="#48e4f6" stroke-width="4"/>
-<g transform="translate(56,75)" fill="#52e2f5">
-  <path d="M78 8h8v30h-8z"/><path fill="#70ffb6" d="M74 0h16v16H74z"/>
-  <path d="M26 30h112v8h10v92h-10v10H26v-10H16V38h10zM0 60h10v46H0zm154 0h10v46h-10z"/>
-  <path fill="#14354d" d="M26 40h112v90H26z"/>
-  <path fill="#061420" d="M34 50h96v54H34z"/>
-  <path fill="#ffda75" d="M51 64h13v25H51zm49 0h13v25h-13z"/>
-  <path fill="#70ffb6" d="M67 113h30v6H67z"/>
-  <path fill="#2e93b5" d="M33 140h98v6H33z"/>
+<path fill="url(#halo)" d="M0 0H1200V360H0Z"/>
+<g transform="translate(216 160)">
+ <g fill="none" stroke="#94372a"><circle r="119"/><circle r="127" stroke-dasharray="1 7" stroke-width="4"/></g>
+ <use xlink:href="#wing"/><use xlink:href="#wing" transform="scale(-1 1)"/>
+ <path fill="url(#gold)" d="M-17 4 -10 -38 -30 -67 4 -52 28 -49 40 -30 17 -34 4 -13 20 23 -5 73 -21 140 -22 86 -6 45Z"/>
+ <path fill="#1e1014" d="M3 -46 20 -43 13 -39Z"/>
+ <path fill="#ed3821" d="M14 50 31 80 26 118 6 72Z"/>
+ <path fill="#ffab37" d="M-5 91 6 119 -8 159Z"/>
 </g>
-<text x="265" y="91" font-size="17" fill="#60e2f4" letter-spacing="4">DEBIAN LIVE  /  AMD64</text>
-<text x="259" y="164" font-family="DejaVu Sans, sans-serif" font-size="66" letter-spacing="-2" fill="#f1f8ff">Lazarus <tspan fill="#65e4f6">OS</tspan></text>
-<text x="265" y="211" font-size="21" fill="#c3dbea">Diagnóstico e recuperação portátil</text>
-<rect x="900" y="83" width="250" height="128" rx="8" fill="url(#grid)"/>
-<path d="M899 151h44l13-16 15 41 22-75 21 98 19-48h40l10-10 10 10h54" stroke="#70ffb6" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<circle cx="1147" cy="151" r="6" fill="#70ffb6"/>
-<text x="1148" y="70" text-anchor="end" font-size="15" fill="#ffda75" letter-spacing="2">LAB  /  V1</text>
+<g font-family="DejaVu Sans, sans-serif" font-weight="bold">
+ <text x="431" y="102" fill="#ff9d47" font-size="18" letter-spacing="5">SISTEMA DE RECUPERAÇÃO</text>
+ <text x="424" y="207" fill="#fff6ea" font-size="91" letter-spacing="2">LAZARUS<tspan fill="#ff612e"> OS</tspan></text>
+ <path stroke="#6e3129" d="M432 237H1128"/><path stroke="#ff652c" stroke-width="4" d="M432 237H508"/>
+ <text x="432" y="277" font-size="20" fill="#e0d6cf" font-weight="normal">Diagnóstico local   ·   Reparo autorizado   ·   Auditoria</text>
 </g>
 </svg>

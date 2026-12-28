@@ -26,13 +26,27 @@ def assistant():
         input("Enter para abrir ferramentas ")
 
 
+def secure_status(folder=Path("/sys/firmware/efi/efivars")):
+    guid = "-8be4df61-93ca-11d2-aa0d-00e098032b8c"
+    try:
+        flags = tuple((folder / (key + guid)).read_bytes()[4:]
+                      for key in ("SecureBoot", "SetupMode"))
+    except OSError:
+        return "indeterminado"
+    if flags == (bytes([1]), bytes([0])):
+        return "ativo"
+    return "inativo" if flags in ((bytes(1), bytes(1)), (bytes(1), bytes([1]))) else "indeterminado"
+
+
 def menu():
     while True:
         mode = "UEFI" if Path("/sys/firmware/efi").exists() else "BIOS"
         persist = any(Path("/run/live/persistence").glob("*/persistence.conf"))
         ui.header("Ferramentas")
         print(f"  Debian Live   {platform.machine()}   {mode}   Kernel {platform.release()}")
-        print("  Persistência", "detectada" if persist else "não confirmada", "\n")
+        state = secure_status() if mode == "UEFI" else "não aplicável"
+        print("  Persistência", "detectada" if persist else "não confirmada",
+              "  |  Secure Boot", ui.paint(state, 32 if state == "ativo" else 33), "\n")
         for left, right in (("1 Diagnóstico local", "2 Discos e partições"),
                             ("3 Rede e rotas", "4 Validar auditoria"),
                             ("5 Conversar com Codex", "6 Teclado"),

@@ -6,12 +6,12 @@
 
 O **Lazarus OS** inicia um Linux pelo USB para investigar uma máquina mesmo quando o sistema instalado não consegue dar boot. O operador descreve o sintoma em português, acompanha as verificações e decide se autoriza uma mudança. A V1 também opera sem conta e sem internet, com inventário local, regras de diagnóstico e ferramentas de terminal.
 
-**V1 experimental · Debian Live 13.8.0 Standard · amd64 · console PT-BR / ABNT2.** [BIOS Legacy e UEFI validados em QEMU/KVM](audit/v1/22-firmware.md) pelo mesmo Kingston DataTraveler 2.0 de 16 GB físico. A [etapa 21](audit/v1/21-lazarus.md) documenta a migração para Lazarus OS. Os menus de boot conservam o rótulo histórico. A nova marca aparece a partir do carregamento do Live. Codex é o agente de IA.
+**V1 experimental · Debian Live 13.8.0 Standard · amd64 · console PT-BR / ABNT2.** [BIOS Legacy e UEFI validados em QEMU/KVM](audit/v1/22-firmware.md) pelo mesmo Kingston DataTraveler 2.0 de 16 GB físico. A [etapa 21](audit/v1/21-lazarus.md) documenta a migração para Lazarus OS. O Kingston abre o chat sem seleção no carregador. [Boot direto e Secure Boot](audit/v1/24-direct.md). Codex é o agente de IA.
 
 > [!IMPORTANT]
 > **Para usar o Kingston preparado**, inicie pela entrada normal do USB e digite `/local`. **Para conhecer o projeto sem gravar um pendrive**, siga o [ensaio local](#11-laboratório-local). O Git contém os fontes, os testes e as evidências. A ISO, o executável do Codex, os backups e as credenciais ficam fora do repositório. Gravar apenas a ISO base não reproduz a sessão completa das fotos.
 
-[![Console de diagnóstico aberto automaticamente no Kingston físico em QEMU](audit/v1/evidence/lazarus-chat.png)](audit/v1/evidence/lazarus-chat.png)
+[![Console de diagnóstico aberto automaticamente no Kingston físico em QEMU](audit/v1/evidence/phoenix-chat.png)](audit/v1/evidence/phoenix-chat.png)
 
 *O prompt `Você >` já aceita comandos locais. O login do Codex é opcional e feito no próprio Live. [Ver todas as telas](docs/galeria.md) · [Guia da V1](docs/v1.md) · [Política de segurança](SECURITY.md).*
 
@@ -121,16 +121,16 @@ A entrada EFI está **dentro** da faixa descrita pela primeira partição. Somar
 
 ### Do firmware até o prompt
 
-1. O firmware entrega o controle ao carregador selecionado. A imagem híbrida tem caminhos para UEFI e BIOS. A tela original do GRUB foi preservada na atualização do Kingston.
-2. Depois de Enter, o carregador lê o kernel e o `initramfs`. Antes de haver console utilizável pode aparecer o fundo anterior, uma tela preta ou uma transição de vídeo.
+1. Escolha o Kingston no firmware da máquina. No USB, o GRUB em UEFI usa a entrada zero com menu oculto e tempo zero. Em Legacy, o ISOLINUX chama diretamente o rótulo `live-amd64`.
+2. Aguarde a leitura do kernel e do initramfs, sem pressionar Enter. Pode ocorrer uma transição preta antes da primeira tela da fênix.
 3. Na entrada normal, `boot=live` e `splash` habilitam a arte em `/dev/tty1`. O script escreve uma linha ao iniciar, após `init-top`, após `init-premount` e depois de `mountroot`. Os segmentos mostram etapas reais. Não há espera artificial nem previsão de tempo restante.
 4. O Live lê `filesystem.module`, monta a base `filesystem.squashfs` e o módulo `rescue-os.squashfs`. A configuração `/ union` de `persistence.conf` permite sobrepor as alterações da partição persistente.
-5. O serviço `rescue-welcome.service` mostra o mascote durante a inicialização do systemd. A configuração do primeiro console verifica se o gerador do Live permitiu o login automático de `user`. Se não houver essa autorização, a rotina recorre ao login convencional.
+5. O serviço `rescue-welcome.service` mostra a fênix durante a inicialização do systemd. A configuração do primeiro console verifica se o gerador do Live permitiu o login automático de `user`. Se não houver essa autorização, a rotina recorre ao login convencional.
 6. O [perfil de entrada](scripts/menu-login.sh) verifica tty1, usuário sem privilégios de root e ausência de sessão SSH. O menu tenta aplicar o teclado e abre o chat. Se o executável necessário estiver ausente, a interface pode cair no menu local.
 
 | Carregamento inicial | Sistema Live montado |
 |---|---|
-| [![Primeiras etapas](audit/v1/evidence/lazarus-start.png)](audit/v1/evidence/lazarus-start.png) | [![Indicadores de montagem concluída](audit/v1/evidence/lazarus-loading.png)](audit/v1/evidence/lazarus-loading.png) |
+| [![Primeiras etapas](audit/v1/evidence/phoenix-start.png)](audit/v1/evidence/phoenix-start.png) | [![Indicadores de montagem concluída](audit/v1/evidence/phoenix-loading.png)](audit/v1/evidence/phoenix-loading.png) |
 
 **Leitura da etapa 20** · Após Enter, a captura ainda mostrava o GRUB aos 0,153 s. Houve tela preta aos 10,533 s e um quadro distorcido aos 11,533 s. A arte ficou legível aos 12,637 s, a montagem aparecia concluída aos 23,092 s e o chat estava aberto aos 42,993 s. Esses valores são instantes de captura de uma execução limitada a 50% de CPU. Não representam duração de cada etapa, média ou garantia de desempenho.
 
@@ -142,7 +142,7 @@ A entrada EFI está **dentro** da faixa descrita pela primeira partição. Somar
 
 - Confirme que você tem autorização para examinar a máquina. Identifique o disco do cliente e o USB de resgate antes de qualquer montagem.
 - Para uma coleta sem provedor remoto, deixe a rede desconectada. Para autenticar o Codex, prefira uma conexão cabeada com DHCP disponível e separe um celular ou navegador confiável.
-- Use o seletor temporário de boot. Para UEFI, escolha a entrada UEFI do Kingston. Para BIOS Legacy, escolha a entrada USB convencional quando o firmware a oferecer. Selecione a primeira opção Live do menu, que ainda tem o nome antigo. Não escolha o instalador. A validação não cobre Secure Boot.
+- Use o seletor temporário de boot. Para Secure Boot, escolha a entrada UEFI do Kingston. Para Legacy, escolha a entrada USB convencional. Aguarde o chat. O teste cobre o perfil OVMF com chaves Microsoft da [etapa 23](audit/v1/23-secure-boot.md). A política de confiança de outras máquinas pode variar.
 - Se o dispositivo estiver em uma VM, confira se a lista de discos do convidado contém somente as mídias previstas no ensaio.
 
 ### Um primeiro atendimento sem escrita no sistema do cliente
@@ -202,7 +202,7 @@ menu
 
 | Ferramentas no Kingston | Seletor de teclado |
 |---|---|
-| [![Menu do ensaio físico](audit/v1/evidence/lazarus-menu.png)](audit/v1/evidence/lazarus-menu.png) | [![Teclados do Lazarus OS](audit/v1/evidence/lazarus-keyboard.png)](audit/v1/evidence/lazarus-keyboard.png) |
+| [![Menu do ensaio físico](audit/v1/evidence/direct-uefi-console-tools.png)](audit/v1/evidence/direct-uefi-console-tools.png) | [![Teclados do Lazarus OS](audit/v1/evidence/phoenix-keyboard.png)](audit/v1/evidence/phoenix-keyboard.png) |
 
 O teclado brasileiro é o padrão quando não existe preferência válida. A escolha fica em `~/.config/rescue-os/keyboard`. O programa usa o mapa do console Linux no Live e exige tty1 para aplicá-lo. A mudança alcança os consoles virtuais locais. Firmware, GRUB, cliente SSH e teclado do Linux instalado têm configurações próprias. Se aparecer “Teclado não confirmado”, teste `ç`, `Ç`, `/` e `?` antes de digitar caminhos ou códigos.
 
@@ -523,7 +523,8 @@ Para o teste adicional de OverlayFS, leia [test-overlay.sh](scripts/test-overlay
 |---|---|
 | `work/debian-live-13.8.0-amd64-standard.iso` | Entrada Debian Standard utilizada no laboratório, 2.024.095.744 bytes. |
 | `outputs/rescue-os-debian-13.8.0-amd64.iso` | Imagem personalizada com CLI. A revisão usada como base do carregamento tinha 2.022.440.960 bytes. |
-| `outputs/lazarus-os-loading.iso` | Cópia experimental com a interface antecipada do initramfs e manifestos internos atualizados. |
+| `outputs/lazarus-phoenix.iso` | Cópia experimental com a interface antecipada do initramfs e manifestos internos atualizados. |
+| `outputs/lazarus-direct.iso` | ISO de referência com a fênix e boot direto nos dois modos. O chat ainda exige a persistência configurada. |
 | Kingston preparado | Conteúdo inicializável, tabela de partições ajustada e persistência ext4 com o perfil e os componentes do chat. |
 
 **Antes de construir**, use uma árvore de trabalho limpa, com espaço para a entrada, saída e intermediários. O construtor local reutiliza `work/local-live-stage` e remove uma saída anterior de mesmo nome. Preserve fora desse diretório qualquer imagem de referência necessária para a etapa de carregamento.
@@ -565,17 +566,20 @@ A alternativa [build-live.sh](scripts/build-live.sh) usa `live-build` e as árvo
 > [!CAUTION]
 > O [gerador de carregamento](scripts/console/loading.py) conhece uma revisão binária específica. Um novo build da etapa B pode mudar código, datas, compressão e posições. Mesmo com o mesmo nome de arquivo, **confira o SHA-256 antes de prosseguir**. Não substitua o hash esperado para forçar a aceitação de uma ISO diferente.
 
-| Arquivo no ensaio 19 | SHA-256 |
+| Artefatos das etapas 19 a 24 | SHA-256 |
 |---|---|
 | Base personalizada aceita | `1ec64e011196808fd7422403830125fdf3927e1b3c6e11210680937a69477621` |
 | Saída histórica com carregamento | `d3077151ee34dbeffe4f03bede75bc0cee3146d365400a3f2dac3be21f4f129b` |
-| Saída atual do Lazarus OS | `b4935e132171f768550f8a82afc3b54d1dee73e02bd1f4282f31338886b35c01` |
+| Etapa 21 | `b4935e132171f768550f8a82afc3b54d1dee73e02bd1f4282f31338886b35c01` |
+| Fênix intermediária | `f3dc9a15307ed0b9d61b011f469cf15d905bccce7a90081581c3baf4bebe2370` |
+| Boot direto | `4862fae15387f55358ec78cc511cb766ea00440b1cfca6a816c8524efceb2066` |
 
 Com a entrada exata e um nome de saída ainda inexistente, execute na raiz do clone.
 
 ```bash
-python3 scripts/console/loading.py outputs/rescue-os-debian-13.8.0-amd64.iso outputs/lazarus-os-loading.iso
-sha256sum outputs/lazarus-os-loading.iso
+python3 scripts/console/loading.py outputs/rescue-os-debian-13.8.0-amd64.iso outputs/lazarus-phoenix.iso
+python3 scripts/console/direct.py
+sha256sum outputs/lazarus-direct.iso
 ```
 
 O gerador preserva os dois primeiros arquivos CPIO, altera o registro `init` no arquivo principal, verifica a sintaxe com `dash` e recomprime com uma thread. O nível 5 excedeu o espaço reservado em 2.860.029 bytes. O nível 15 coube. A conferência final admite mudança no initramfs e nos manifestos internos MD5 e SHA-256. A segunda geração da [etapa 19](audit/v1/19-loading.md) foi idêntica à primeira com aquela entrada. Isso não demonstra reprodução binária de toda a distribuição a partir de qualquer clone.
@@ -606,8 +610,8 @@ ls -l /dev/disk/by-id/usb-*
 | Mídia destinada a ser apagada | [install-usb.sh](scripts/install-usb.sh) | Exige root, ISO e arquivo de hash. Confere identidade e capacidade, desmonta partições, grava a imagem inteira, compara, acrescenta a entrada 3, cria ext4 e escreve `/ union`. |
 | Instalação histórica interrompida antes da partição 3 | [finish-usb-persistence.sh](scripts/finish-usb-persistence.sh) | Exige correspondência com a ISO e com as duas entradas originais. É uma recuperação daquele estado específico. Não é uma atualização rotineira. |
 | Perfil do usuário Live já criado | [install-menu.sh](scripts/install-menu.sh) | Atua no diretório persistente do usuário. Verifica o executável, copia a interface e módulos e acrescenta o bloco de entrada ao perfil se ausente. |
-| Mascote e entrada no tty1 | [console/install.py](scripts/console/install.py) | Instala arquivos em `rw/etc` e o vínculo do serviço. Recusa caminhos incompatíveis e conteúdo divergente. |
-| Carregamento inicial na revisão física de referência | [console/kingston_loading.py](scripts/console/kingston_loading.py) | Confere identidade, layout, imagens, backup e os três intervalos permitidos. Usa a primeira partição em modo exclusivo para gravar. |
+| Fênix e entrada no tty1 | [console/install.py](scripts/console/install.py) | Instala arquivos em `rw/etc` e o vínculo do serviço. Recusa caminhos incompatíveis e conteúdo divergente. |
+| Carregamento inicial na revisão física de referência | [console/kingston_loading.py](scripts/console/kingston_loading.py) | Confere identidade, layout, imagens, backup e os seis intervalos permitidos. Usa a primeira partição em modo exclusivo para gravar. |
 
 Os instaladores integrais também registram informações em `audit/v1/evidence/install-usb.log`. Trabalhe em cópia separada. Uma execução local pode alterar um arquivo rastreado e introduzir inventário privado. Revise o diff e preserve as evidências históricas.
 
@@ -634,7 +638,11 @@ O caminho de manutenção específico segue `backup` → `install` → `verify`.
 
 A EFI do Kingston já diferia da ISO em seis setores **antes** desta intervenção. A comparação da EFI física antes e depois da instalação confirmou o mesmo SHA-256. A contagem de setores escritos da partição 3 permaneceu em 2.056. Não houve cálculo de hash de todos os dados pessoais persistentes. Consulte [procedimento, hashes e limites da verificação](audit/v1/20-loading-kingston.md).
 
-### Atualização de identidade da etapa 21
+### Boot direto da etapa 24
+
+O [segundo gerador](scripts/console/direct.py) usa a ISO intermediária, ajusta três arquivos de configuração na cópia e atualiza as linhas correspondentes nos manifestos. Requer `grub-script-check`. A mídia da etapa 21 usa `--from-stage21` nos dois migradores. Confira [pré-requisitos, hashes, backup e retorno](audit/v1/24-direct.md) antes de qualquer alteração. O carregador do computador de preparação fica fora desse processo.
+
+### Histórico da etapa 21
 
 Para uma unidade com o carregamento da etapa 20, a opção `--from-stage20` escolhe a ISO anterior como origem e separa o backup em `work/lazarus-backup`. Sem a opção, a ferramenta espera a imagem base original e usa `work/lazarus-base-backup`. Confira a revisão antes de escolher. O [migrador do console](scripts/console/migrate.py) atende à transição da etapa 20 e exige os arquivos anteriores conhecidos. Consulte a [sequência de instalação e retorno](audit/v1/21-lazarus.md).
 
@@ -682,11 +690,11 @@ O ensaio usou uma vCPU, 2 GiB de RAM e OVMF. O controlador envia Enter, coleta m
 
 ### Como distinguir BIOS Legacy e UEFI
 
-Use o [roteiro da etapa 22](audit/v1/22-firmware.md). Combine `RESCUE_FIRMWARE_TEST=1` e `RESCUE_CONSOLE_TEST=1` com somente um seletor por processo, `RESCUE_BIOS_ONLY=1` ou `RESCUE_UEFI_ONLY=1`. A coleta separa as capturas em pastas próprias e acrescenta o diagnóstico da opção 1. O firmware é reconhecido no convidado, além de ser configurado no QEMU.
+Use o [roteiro da etapa 22](audit/v1/22-firmware.md). Combine `RESCUE_FIRMWARE_TEST=1` e `RESCUE_CONSOLE_TEST=1` com somente um seletor por processo, `RESCUE_BIOS_ONLY=1` ou `RESCUE_UEFI_ONLY=1`. A coleta separa as capturas em pastas próprias e acrescenta o diagnóstico da opção 1. O firmware é reconhecido no convidado, além de ser configurado no QEMU. Acrescente `RESCUE_SECURE_BOOT=1 RESCUE_BRAND_TEST=1` ao ensaio UEFI para ler as variáveis EFI e conferir a interface. O modo firmware atual não envia Enter durante o boot.
 
 | Legacy com SeaBIOS | UEFI com OVMF |
 |---|---|
-| [![Convidado com BIOS](audit/v1/evidence/legacy-console-tools.png)](audit/v1/evidence/legacy-local-diagnosis.png) | [![Convidado com UEFI](audit/v1/evidence/ovmf-console-tools.png)](audit/v1/evidence/ovmf-local-diagnosis.png) |
+| [![Convidado com BIOS](audit/v1/evidence/direct-bios-console-tools.png)](audit/v1/evidence/direct-bios-local-diagnosis.png) | [![Convidado com UEFI](audit/v1/evidence/direct-uefi-console-tools.png)](audit/v1/evidence/direct-uefi-local-diagnosis.png) |
 
 Clique na imagem de cada menu para abrir o diagnóstico do mesmo boot. A entrada do USB no firmware depende da máquina. Um computador exclusivamente UEFI pode não oferecer modo Legacy.
 
@@ -770,6 +778,8 @@ Os cenários propostos incluem falhas de boot Linux, GRUB e UEFI, sistemas de ar
 | 17–20 | [Leitura no console](audit/v1/17-qr-kingston.md) · [Entrada automática](audit/v1/18-console.md) · [Carregamento](audit/v1/19-loading.md) · [Instalação e prova no Kingston](audit/v1/20-loading-kingston.md) |
 | 21 | [Lazarus OS no GitHub, initramfs, console e Kingston](audit/v1/21-lazarus.md) |
 | 22 | [BIOS Legacy e UEFI pelo Kingston físico, com diagnóstico e verificação de escrita](audit/v1/22-firmware.md) |
+| 23 | [Secure Boot no Live](audit/v1/23-secure-boot.md) |
+| 24 | [Fênix e boot direto nos dois firmwares](audit/v1/24-direct.md) |
 
 ### Onde continuar no repositório
 

@@ -42,4 +42,18 @@ class Lazarus(unittest.TestCase):
             for a,b in zip(before,usb.REGIONS,strict=True):
                 self.assertEqual(a[:2],b[:2])
                 self.assertEqual(a[3],b[3])
-                self.assertNotEqual(a[2],b[2])
+                if a[0] in (1419730944, 1545981952, 2021175296):
+                    self.assertNotEqual(a[2],b[2])
+                else:
+                    self.assertEqual(a[2],b[2])
+                self.assertNotEqual(b[2],b[3])
+
+    def test_secure_boot_requires_both_flags(self):
+        from rescue_os.menu import secure_status
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(secure_status(root), 'indeterminado')
+            for a,b,state in [(1,0,'ativo'),(0,1,'inativo'),(0,0,'inativo'),(1,1,'indeterminado')]:
+                for key,value in [('SecureBoot', a), ('SetupMode', b)]:
+                    (root/(key+'-8be4df61-93ca-11d2-aa0d-00e098032b8c')).write_bytes(bytes(4)+bytes([value]))
+                self.assertEqual(secure_status(root), state)

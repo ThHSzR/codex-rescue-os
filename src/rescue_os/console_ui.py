@@ -59,7 +59,7 @@ def apply(key, save=False):
     return True
 
 
-def paint(text, color=36):
+def paint(text, color=31):
     if not sys.stdout.isatty() or "NO_COLOR" in os.environ or os.getenv("TERM") == "dumb":
         return text
     return f"\033[1;{color}m{text}\033[0m"
@@ -76,18 +76,21 @@ def header(title):
         print("\033[2J\033[H", end="")
     width = shutil.get_terminal_size().columns
     if width >= 66:
-        bot = ("      .--.      ", "   .--'--'--.   ", "  [|  o  o  |]  ",
-               "   |   ++   |   ", "   '--------'   ")
+        phoenix = (r"  \__          __/  ",
+                   r"   \##-._/^^>.-#/   ",
+                   r"    \###/  /###/    ",
+                   r"      \##\/##/      ",
+                   r"        /_/\_       ")
         logo = ("#      ###  #####  ###  ####  #   #  ####",
                 "#     #   #    #  #   # #   # #   # #    ",
                 "#     #####   #   ##### ####  #   #  ### ",
                 "#     #   #  #    #   # #  #  #   #     #",
                 "##### #   # ##### #   # #   #  ###  #### ")
-        pulse = ("", "       /|", "   /| / |  /", "--- |/  | /---", "        |/")
-        for i, row in enumerate(bot):
-            print(" " + paint(row, 33 if i == 2 else 36) + paint(logo[i], 37) + paint(pulse[i] if width >= 74 else "", 32))
-    print("  " + paint("LAZARUS OS", 36) + paint("  //  ", 33) + paint(title, 37) + ("    " if width >= 66 else "\n  ") + badge())
-    print(paint("  " + "-" * min(65, max(1, shutil.get_terminal_size().columns - 3)), 36))
+        for i, row in enumerate(phoenix):
+            mark = paint(row[:8], 31) + paint(row[8:12], 33) + paint(row[12:], 31)
+            print(mark + paint(logo[i].replace("#", "█"), 37 if i < 4 else 33))
+    print("  " + paint("LAZARUS OS", 33) + paint("  //  ", 33) + paint(title, 37) + ("    " if width >= 66 else "\n  ") + badge())
+    print(paint("  " + "-" * min(65, max(1, shutil.get_terminal_size().columns - 3)), 31))
 
 
 def keyboard():
@@ -95,7 +98,7 @@ def keyboard():
     print(paint("     ______________________________________\n"
                 "    / [_][_][_][_][_][_][_][_][_][_][_][_] /\n"
                 "   / [_][_][_][_][_][_][_][_][_][_][_][_] /\n"
-                "  /___[__]_[_______________]_[__]_[__]___/ ", 36))
+                "  /___[__]_[_______________]_[__]_[__]___/ ", 31))
     keys = list(LAYOUTS)
     for i, key in enumerate(keys, 1):
         print("  " + paint(f"[{i}]", 33), LAYOUTS[key][0], "<" if key == active else "")
@@ -178,7 +181,7 @@ def login_qr(preview=False):
                and "NO_COLOR" not in os.environ and width >= 42 and height >= 23)
     large = width >= 77 and height >= 42
     if visible:
-        print("\033[2J\033[H" + paint("  LAZARUS OS   /   Login", 36))
+        print("\033[2J\033[H" + paint("  LAZARUS OS   //   Login", 31))
         if large:
             for row in qr_background():
                 print("  " + row)

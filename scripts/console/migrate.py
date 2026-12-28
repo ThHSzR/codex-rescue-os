@@ -19,6 +19,15 @@ PREVIOUS = {
 }
 
 
+PROFILE = ['home/user/.profile']
+STAGE21 = {
+    'etc/rescue-welcome.ansi': '841a0b8f2e7a1e2df6be6e0a59c3af0391d545690b2d561a94623ca6fd7c8b3b',
+    'home/user/.rescue-menu.py': '6fdfbcb0180f98f125eb03cc76275405e0b2539854b0e9e4dd2ecd27685db87c',
+    'home/user/.rescue/console_ui.py': '7b0362af3ecb367b602656d68f0b48dff21020dcd387053b112930ff5b447171',
+    'home/user/.rescue/orchestrator.py': '840b0d24391647b69a902c045ffa45069df334ff1a535fe43e7b12e8b47920ec',
+}
+
+
 def require(ok, path):
     if not ok:
         raise ValueError(f'Unexpected file or device state: {path}')
@@ -58,6 +67,8 @@ def plan(root, mapping):
             module = 'menu.py' if path.name == '.rescue-menu.py' else path.name
             new = (ROOT/'src/rescue_os'/module).read_bytes()
         changes[path] = (old, new)
+    if not PROFILE:
+        return changes
     profile = root/'home/user/.profile'
     old = content(profile, root)
     marker, body = (ROOT/'scripts/menu-login.sh').read_bytes().split(b'\n', 1)
@@ -88,7 +99,7 @@ def main(mode):
                 require(file.read_bytes() == data, file)
     else:
         changes = {}
-        for key in [*PREVIOUS, 'home/user/.profile']:
+        for key in [*PREVIOUS, *PROFILE]:
             path = root/key
             changes[path] = tuple((BACKUP/(path.name+'.'+ext)).read_bytes()
                                   for ext in ('new','old'))
@@ -112,5 +123,10 @@ def main(mode):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--from-stage21']:
+        BACKUP = ROOT / 'work/phoenix-backup/console'
+        PREVIOUS = STAGE21
+        PROFILE = []
+        del sys.argv[1]
     require(sys.argv[1:] in (['install'], ['verify'], ['restore']), 'mode')
     main(sys.argv[1])

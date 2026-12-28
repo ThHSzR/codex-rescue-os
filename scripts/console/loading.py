@@ -14,7 +14,7 @@ ART = r"""
 rescue_stage() {
     [ "$rescue_ui" = yes ] || return 0
     {
-        printf '\033[1;36m       [\033[1;32m%-30s\033[1;36m]  \033[1;37m%s\033[0m\n' "$1" "$2"
+        printf '\033[1;31m       [\033[1;33m%-30s\033[1;31m]  \033[1;37m%s\033[0m\n' "$1" "$2"
     } 2>/dev/null >/dev/tty1 || :
 }
 rescue_ui=no
@@ -24,11 +24,15 @@ case " $(cat /proc/cmdline) " in
         if [ -c /dev/tty1 ]; then
             rescue_ui=yes
             {
-                printf '\033[2J\033[H\n\033[1;36m          .--.\n'
-                printf "       .--'--'--.        \033[1;37mL A Z A R U S   O S\033[1;36m\n"
-                printf '      [|  \033[1;33mo  o\033[1;36m  |]\n'
-                printf '       |   ++   |        \033[1;32m____/\\___/\\/\\________\033[1;36m\n'
-                printf "       '--------'\033[0m\n\n"
+                printf '\033[2J\033[H
+\033[1;31m       \\__             __/
+        \\##-._ \033[1;33m/^^>\033[1;31m _.-##/         \033[1;37mL A Z A R U S   O S
+\033[1;31m         \\####\033[1;33m/  /\033[1;31m####/           \033[1;33m===================
+\033[1;31m           \\##\033[1;33m\\/\033[1;31m##/             \033[1;37mRECOVERY  /  LIVE
+\033[1;33m             / /\\
+            /_/  \\_
+\033[0m
+'
             } 2>/dev/null >/dev/tty1 || :
             rescue_stage '=====>' 'Iniciando o ambiente Live'
         fi ;;

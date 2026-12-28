@@ -14,13 +14,21 @@ END = START+2022080512
 SAVE = Path('work/lazarus-base-backup')
 IMAGES = [
     ('outputs/rescue-os-debian-13.8.0-amd64.iso','1ec64e011196808fd7422403830125fdf3927e1b3c6e11210680937a69477621'),
-    ('outputs/lazarus-os-loading.iso','b4935e132171f768550f8a82afc3b54d1dee73e02bd1f4282f31338886b35c01'),
+    ('outputs/lazarus-direct.iso','4862fae15387f55358ec78cc511cb766ea00440b1cfca6a816c8524efceb2066'),
 ]
-REGIONS = [
-    (1419730944,114076087,'3f7479a243f5c01123186f83774c919260678c312ebdcf59fddb2c192ef2ce1e','69d69b3d9fc05737325e62a3859d2a48629d2c76b35708698f4ddc5ecc32ddbf'),
-    (1545981952,78531,'699809d03dad21f05a28ec79c00031c9940fd6f462d9e09219fe4c0ffacf3972','2fcf3abfd32d8bec7744187ad38fc2ee3545f65e710cbcd2d6c4831dfb012c7d'),
-    (2021175296,107235,'28b01994d10f085bdbeb929baa065804a44f28b27cdcc03f328a21915004b0f3','7b98c8b5943d199185a3bec1111b9d70a4c031ec8272a44050356f7d5d52a64c'),
-]
+REGIONS = sorted([
+    (1419730944,114076087,'3f7479a243f5c01123186f83774c919260678c312ebdcf59fddb2c192ef2ce1e','e44f14f18adeb8b0cebe7fe897f91400c2f6ae26e2ebc3cdfc98253bbaed260e'),
+    (1545981952,78531,'699809d03dad21f05a28ec79c00031c9940fd6f462d9e09219fe4c0ffacf3972','6b2b24877a191660bb534e58649ae3a50c30838ed440acb246b377641583a991'),
+    (2021175296,107235,'28b01994d10f085bdbeb929baa065804a44f28b27cdcc03f328a21915004b0f3','c4d361a36a256b9101ce42c9c191035f5e2ca533083de8896af52cd22121a863'),
+    (2021283840, 1811, '7481584dc142ecb2d6e3097f4156d8f84e19935d5c77bdbecceecbf4ba248fcf', '511fd1c3a36b7efa6f488621e23536383f546a8069cae43897e12b09c80e5755'),
+    (132476928, 57, 'd047433cc564cc9c96ef1cd66ca20cc6e228ab1a28042cec815dd91f814b0454', 'da742e1b04e7b1b40cd753388a3a1afaebc288257b0793ba1f4ad04653cc1ac4'),
+    (2021285888, 406, '914f8ad9746191c5d3d4ac2c7ef1234b95e64898979fa8ef4507613cda6c498c', '7fdb46ec518afeba2d18acd20e488ffc7623d7aac61343309f0a23adbad138a9'),
+])
+
+
+def _set_previous(previous):
+    sources = dict(zip((1419730944, 1545981952, 2021175296), previous, strict=True))
+    REGIONS[:] = [(pos,n,sources.get(pos,old),new) for pos,n,old,new in REGIONS]
 
 
 def from_stage20():
@@ -33,7 +41,19 @@ def from_stage20():
         '8621c8f835596100854c8e48ac6b6715000556c965c7ec85e3f73776defe2eb1',
         '5be6937495dd9b1b01706c105328622eaee74e7218c3b7172ca4e34a5a5ed974',
     )
-    REGIONS[:] = [(pos,n,old,new) for (pos,n,_,new),old in zip(REGIONS,previous,strict=True)]
+    _set_previous(previous)
+
+
+def from_stage21():
+    global SAVE
+    SAVE = Path('work/phoenix-backup')
+    IMAGES[0] = ('outputs/lazarus-os-loading.iso', 'b4935e132171f768550f8a82afc3b54d1dee73e02bd1f4282f31338886b35c01')
+    previous = (
+        '69d69b3d9fc05737325e62a3859d2a48629d2c76b35708698f4ddc5ecc32ddbf',
+        '2fcf3abfd32d8bec7744187ad38fc2ee3545f65e710cbcd2d6c4831dfb012c7d',
+        '7b98c8b5943d199185a3bec1111b9d70a4c031ec8272a44050356f7d5d52a64c',
+    )
+    _set_previous(previous)
 
 
 def require(ok, message):
@@ -154,10 +174,10 @@ def apply(version):
         require(os.fstat(fd).st_rdev==expected and identify()==disk, 'changed device')
         require(os.lseek(fd,0,2)==END-START, 'size')
         blocks = plan(fd,version)
-        print('Validated three regions and backup',flush=True)
+        print('Validated six regions and backup',flush=True)
         signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGINT,signal.SIGHUP,signal.SIGTERM})
         replace(fd,blocks)
-        print('All three regions read back OK',flush=True)
+        print('All six regions read back OK',flush=True)
     finally:
         os.close(fd)
 
@@ -166,6 +186,9 @@ if __name__=='__main__':
     os.environ['PATH']='/usr/sbin:/usr/bin:/sbin:/bin'
     if sys.argv[1:2] == ['--from-stage20']:
         from_stage20()
+        del sys.argv[1]
+    elif sys.argv[1:2] == ['--from-stage21']:
+        from_stage21()
         del sys.argv[1]
     require(len(sys.argv)==2,'mode')
     mode = sys.argv[1]

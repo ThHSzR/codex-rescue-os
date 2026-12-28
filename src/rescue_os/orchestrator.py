@@ -196,8 +196,8 @@ def chat():
                               ("/reparar  /desfazer", "Reparo manual e restauração"),
                               ("qr        /login", "Ver QR ou iniciar login pelo celular"),
                               ("teclado   menu", "Trocar layout ou abrir ferramentas")):
-                print("  " + ui.paint(f"{cmd:23}", 36) + hint)
-            print(ui.paint("\n  Login temporário. O Codex recebe relato, histórico e sondas.", 33))
+                print("  " + ui.paint(f"{cmd:23}", 33) + hint)
+            print(ui.paint("\n  Login temporário. O Codex recebe relato, histórico e sondas.", 37))
             print("  Não inclua senhas. Use /sair para fechar a sessão.")
         welcome()
         while True:

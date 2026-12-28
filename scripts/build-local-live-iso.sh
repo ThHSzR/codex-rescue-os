@@ -8,7 +8,7 @@ stage="$project_dir/work/local-live-stage"
 output_dir="$project_dir/outputs"
 output_iso="$output_dir/rescue-os-debian-13.8.0-amd64.iso"
 
-for tool in xorriso mksquashfs sha512sum; do
+for tool in grub-script-check xorriso mksquashfs sha512sum; do
   command -v "$tool" >/dev/null || { echo "ferramenta ausente: $tool" >&2; exit 2; }
 done
 [[ -s "$source_iso" && -s "$checksums" ]] || {
@@ -33,8 +33,14 @@ printf 'filesystem.squashfs\nrescue-os.squashfs\n' > "$stage/filesystem.module"
 xorriso -osirrox on -indev "$source_iso" \
   -extract /boot/grub/grub.cfg "$stage/grub.cfg" \
   -extract /isolinux/live.cfg "$stage/isolinux-live.cfg"
-sed -i 's/Live system (amd64)/Codex Rescue OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST keyboard-model=abnt2 keyboard-layouts=br quiet splash/' "$stage/grub.cfg"
+sed -i 's/Live system (amd64)/Lazarus OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST keyboard-model=abnt2 keyboard-layouts=br quiet splash/' "$stage/grub.cfg"
 sed -i 's/Live system (amd64)/Lazarus OS (amd64)/; s/boot=live components quiet splash/boot=live components persistence persistence-label=RESCUE-PERSIST keyboard-model=abnt2 keyboard-layouts=br quiet splash/' "$stage/isolinux-live.cfg"
+
+chmod u+w "$stage/grub.cfg"
+printf "\nset default=0\nset timeout_style=hidden\nset timeout=0\n" >> "$stage/grub.cfg"
+grub-script-check "$stage/grub.cfg"
+grep -qx "label live-amd64" "$stage/isolinux-live.cfg"
+printf "default live-amd64\nprompt 0\ninclude live.cfg\n" > "$stage/isolinux.cfg"
 
 rm -f "$output_iso"
 xorriso -indev "$source_iso" -outdev "$output_iso" \
@@ -43,6 +49,7 @@ xorriso -indev "$source_iso" -outdev "$output_iso" \
   -map "$stage/filesystem.module" /live/filesystem.module \
   -map "$stage/grub.cfg" /boot/grub/grub.cfg \
   -map "$stage/isolinux-live.cfg" /isolinux/live.cfg \
+  -map "$stage/isolinux.cfg" /isolinux/isolinux.cfg \
   -commit -end
 xorriso -indev "$output_iso" -report_el_torito plain -report_system_area plain
 sha256sum "$output_iso" > "$output_dir/rescue-os-debian-13.8.0-amd64.iso.sha256"
