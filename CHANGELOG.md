@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Instalado e validado o carregamento em UEFI no Kingston físico. [Auditoria de integridade](audit/v1/20-loading-kingston.md).
 - Tela de carregamento no initramfs em ISO de laboratório. [Ensaio UEFI](audit/v1/19-loading.md).
 - Validado o boot UEFI direto do Kingston em QEMU até o chat e o menu.
 - Console do Live com mascote e entrada automática no chat após a seleção de boot. [Ensaio e limites](audit/v1/18-console.md).
