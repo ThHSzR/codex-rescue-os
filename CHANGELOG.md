@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Secure Boot confirmado dentro do Live com OVMF e o Kingston físico. [Estado do kernel e variáveis EFI](audit/v1/23-secure-boot.md).
 - Boot do Lazarus OS confirmado pelo Kingston físico em BIOS Legacy e UEFI. [Ensaio independente por firmware](audit/v1/22-firmware.md).
 - Lazarus OS passa a identificar o sistema. O nome Codex identifica o agente. [Migração e verificação no Kingston](audit/v1/21-lazarus.md).
 - README reorganizado como manual da V1, com 16 seções, exemplos locais, limites de operação e referências às vinte etapas da auditoria.

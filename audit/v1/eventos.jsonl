@@ -39,3 +39,4 @@
 {"data":"2026-12-28","evento":"kingston_loading","uefi_usb_qemu":"ok","testes":63,"loading_s":12.637,"chat_s":42.993,"menu":"ok","efi_sha256_igual":true,"mbr_sha256_igual":true,"setores_escritos_persistencia_delta":0}
 {"data":"2026-12-28","evento":"lazarus_os","uefi_usb_qemu":"ok","loading_s":21.74,"chat_s":89.002,"menu":"ok","teclado":"ok","qr_publico":"url_ok","testes":67,"efi_mbr":"iguais"}
 {"data":"2026-12-28","evento":"boot_duplo_firmware","origem":"USB físico em QEMU/KVM","bios":"ok","uefi":"ok","diagnostico_local":"ok_ambos","acpi":[0,0],"delta_setores_escritos":0}
+{"data":"2026-12-28","evento":"secure_boot_antes","origem":"Kingston OVMF MS","SecureBoot":1,"SetupMode":0,"lockdown":"integrity","acpi":0,"delta_setores_escritos":0}

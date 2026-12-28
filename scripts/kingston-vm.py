@@ -26,9 +26,15 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                 raise ValueError('Select console test and exactly one firmware, without lab disk')
             if mode == 'bios':
                 args += ['-bios','/usr/share/seabios/bios-256k.bin']
+        secure = os.getenv('RESCUE_SECURE_BOOT') == '1'
+        if secure and (mode != 'uefi' or not firmware_test):
+            raise ValueError('Secure Boot needs UEFI firmware test')
         if mode=='uefi':
-            shutil.copyfile('/usr/share/OVMF/OVMF_VARS_4M.fd',tmp+'/vars')
-            args+=['-drive','if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd','-drive','if=pflash,format=raw,file='+tmp+'/vars']
+            suffix = '.ms' if secure else ''
+            if secure:
+                args += ['-machine','q35,smm=on','-global','driver=cfi.pflash01,property=secure,value=on']
+            shutil.copyfile(f'/usr/share/OVMF/OVMF_VARS_4M{suffix}.fd',tmp+'/vars')
+            args+=['-drive',f'if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M{suffix}.fd','-drive','if=pflash,format=raw,file='+tmp+'/vars']
         lab=os.getenv('RESCUE_REPAIR_LAB') == '1'
         if lab:
             if mode != 'uefi':
@@ -56,7 +62,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     sp.run(['convert',base+'.ppm',base+'.png'],check=True)
                     print(base,flush=True)
                 def keys(cmd):
-                    for c in cmd: send('sendkey '+('shift-'+c.lower() if c.isupper() else {'/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c)))
+                    for c in cmd: send('sendkey '+('shift-'+c.lower() if c.isupper() else {'*':'shift-8','/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c)))
                     send('sendkey ret')
                     time.sleep(2)
                 if firmware_test:
@@ -71,7 +77,8 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     print(dest, flush=True)
                     frame = Path(tmp)/'boot.ppm'
                     previous = None
-                    send('sendkey ret')
+                    if not firmware_test:
+                        send('sendkey ret')
                     start = time.monotonic()
                     while time.monotonic()-start < (115 if firmware_test else 100):
                         send('screendump '+str(frame))
@@ -97,6 +104,18 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                         time.sleep(4)
                         shot('local-diagnosis')
                         keys('')
+                    if secure:
+                        # Switch only the disposable guest to US before sending shell keys.
+                        keys('6')
+                        keys('2')
+                        keys('')
+                        keys('0')
+                        keys('clear')
+                        keys('cd /sys/firmware/efi/efivars')
+                        for variable in ('SecureBoot', 'SetupMode'):
+                            keys('od -An -tu1 -j4 '+variable+'-*')
+                        keys('cat /sys/kernel/security/lockdown')
+                        shot('secure-state')
                     send('system_powerdown')
                     try:
                         p.wait(timeout=25 if firmware_test else 15)

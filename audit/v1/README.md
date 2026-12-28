@@ -32,6 +32,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 20 | O carregamento funciona no Kingston físico? | [Instalação e boot UEFI](20-loading-kingston.md) |
 | 21 | Como o Lazarus OS foi aplicado no Kingston? | [Identidade e validação](21-lazarus.md) |
 | 22 | A mesma revisão do Kingston inicia em BIOS e UEFI? | [SeaBIOS e OVMF](22-firmware.md) |
+| 23 | Secure Boot permaneceu ativo no Linux? | [Variáveis EFI e lockdown](23-secure-boot.md) |
 
 ## Como conferir
 
