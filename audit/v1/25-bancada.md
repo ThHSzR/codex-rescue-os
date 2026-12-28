@@ -1,6 +1,6 @@
 # 25 · Bancada técnica e oficina de cópias
 
-28/12/2026 · [Issue 1](https://github.com/ThHSzR/lazarus-os/issues/1) em andamento. Hipótese experimental desta entrega — operador e planejador podem compartilhar verificações e propostas limitadas, mantendo autorização humana, validação independente e rastreabilidade.
+28/12/2026 · [Issue 1](https://github.com/ThHSzR/lazarus-os/issues/1) encerrada por revisão de escopo. Hipótese experimental desta entrega — operador e planejador podem compartilhar verificações e propostas limitadas, mantendo autorização humana, validação independente e rastreabilidade.
 
 ## Uso no Kingston
 
@@ -42,4 +42,4 @@ A etapa 24 é o pré-requisito da atualização incremental. Na cópia local, co
 
 ## Escopo em aberto
 
-Faltam testes de bancada dedicados, suporte específico de firmware por fabricante, módulo WinPE licenciado, integração completa de ferramentas opcionais, reparo generalizado de boot e volumes, retomada de imagem, quarentena, perfis de distribuição e comparação experimental de MTTR, custo e erros. A issue permanece aberta.
+Faltam testes de bancada dedicados, suporte específico de firmware por fabricante, recuperação offline de Windows por ferramentas Linux, integração completa de ferramentas opcionais, reparo generalizado de boot e volumes, retomada de imagem, quarentena, perfis de distribuição e comparação experimental de MTTR, custo e erros. A referência ao WinPE descreve a bancada a substituir. A integração com WinPE foi descartada.

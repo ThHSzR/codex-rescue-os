@@ -1,5 +1,7 @@
 # Lazarus OS
 
+O objetivo do Lazarus OS é substituir o WinPE personalizado na bancada técnica com um sistema independente baseado em Debian Live. O diagnóstico e a recuperação de instalações Windows devem rodar a partir do Linux, sem exigir WinPE.
+
 **Bancada técnica** · Digite `/bancada` no chat ou use a opção 7 do menu. [Sondas, relatório, oficina de cópias, BootNext e limites](audit/v1/25-bancada.md) · [Escopo da issue 1](https://github.com/ThHSzR/lazarus-os/issues/1)
 
 [Primeiro uso](#4-primeira-sessão) · [Comandos](#5-comandos-e-teclado) · [Código](src/rescue_os/) · [Construção](#12-construção-da-imagem) · [Auditoria V1](audit/v1/README.md) · [Protocolo do TCC](docs/experiments/protocol.md)

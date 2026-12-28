@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Escopo corrigido após a entrega da bancada. O Lazarus OS deve substituir o WinPE e funcionar de forma independente.
 - Bancada técnica no chat e menu, oficina em arquivos, BootNext local e relatório privado. [Testes e restrições](audit/v1/25-bancada.md).
 - O Kingston inicia sem Enter pelo GRUB em UEFI e pelo ISOLINUX em Legacy. A fênix aparece no carregamento e no console. [Reprodução e retorno](audit/v1/24-direct.md).
 - Secure Boot confirmado dentro do Live com OVMF e o Kingston físico. [Estado do kernel e variáveis EFI](audit/v1/23-secure-boot.md).

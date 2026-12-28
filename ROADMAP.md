@@ -2,6 +2,8 @@
 
 # Roteiro do Lazarus OS
 
+A bancada deve substituir o WinPE com ferramentas executadas no Lazarus OS. O Windows instalado é um possível alvo de recuperação offline.
+
 ## V1 · Demonstrado em laboratório
 
 - [x] Construir uma [imagem Debian Live personalizada](audit/v1/03-build-v1.md) a partir da base oficial.
