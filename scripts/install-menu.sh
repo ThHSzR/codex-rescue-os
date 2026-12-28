@@ -28,6 +28,9 @@ if ! grep -q '^# Codex Rescue OS - tty1' "$dir/.profile"; then
     printf '\n' >> "$dir/.profile"
     cat scripts/menu-login.sh >> "$dir/.profile"
 fi
+if [[ ! -e "$dir/.hushlogin" && ! -L "$dir/.hushlogin" ]]; then
+    (umask 077; set -C; : > "$dir/.hushlogin")
+fi
 bash -n "$dir/.profile"
 cmp src/rescue_os/menu.py "$dir/.rescue-menu.py"
 sync -f "$dir"

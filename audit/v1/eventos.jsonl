@@ -33,3 +33,4 @@
 {"data":"2026-12-26","evento":"qr_dispositivo","png":"zbar_ok","matriz_terminal":"zbar_ok","testes":51}
 {"data":"2026-12-26","evento":"qr_kingston","modulos":2,"releitura":"cmp_sha256_ok","origem":"1ce458c"}
 {"data":"2026-12-27","evento":"qr_previa_live","primeira_leitura":"falhou","reteste_qr":"url_ok","reteste_login":"url_ok","mesma_vm":true}
+{"data":"2026-12-28","evento":"console_live","testes":57,"uefi_iso":"chat_automatico","menu":"local_ok","kingston":"aguarda_autenticacao"}

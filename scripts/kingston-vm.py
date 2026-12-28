@@ -53,6 +53,30 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     time.sleep(2)
                 time.sleep(10)
                 shot('menu')
+                if os.getenv('RESCUE_CONSOLE_TEST') == '1':
+                    import hashlib
+                    dest = Path(tempfile.mkdtemp(prefix='console-', dir='work'))
+                    print(dest, flush=True)
+                    frame = Path(tmp)/'boot.ppm'
+                    previous = None
+                    send('sendkey ret')
+                    start = time.monotonic()
+                    while time.monotonic()-start < 100:
+                        send('screendump '+str(frame))
+                        digest = hashlib.sha256(frame.read_bytes()).digest()
+                        if digest != previous:
+                            elapsed = int((time.monotonic()-start)*1000)
+                            sp.run(['convert',frame,dest/f'{elapsed:06}.png'],check=True)
+                            previous = digest
+                        time.sleep(.6)
+                    keys('menu')
+                    shot('console-tools')
+                    send('system_powerdown')
+                    try:
+                        p.wait(timeout=15)
+                    except sp.TimeoutExpired:
+                        print('Timeout ACPI, encerrando VM descartável')
+                    continue
                 keys('')
                 time.sleep(115 if lab else 50)
                 shot('console')

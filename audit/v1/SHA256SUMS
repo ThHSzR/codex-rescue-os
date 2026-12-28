@@ -15,8 +15,9 @@ b10d8414f2e3533549b7e9103828c39cdae2d934a5f42f1245a1d12e5e265427  ./13-kingston-
 11d30629a7625fd9d4ea702e70db93af5ed501a501a7659b18ea4e327ae3be1d  ./15-login-live.md
 50b6aab914bf0fdeaa70ba43a45d3f14ad2e5c501f6ba5f71c4b96c2aa737116  ./16-login-qr.md
 3d5b93f4373fe98d62dcd6c79b90e9c755d8ffc7b241432290fecb9d3c8108e4  ./17-qr-kingston.md
-ed95e2ca99a007884f76de2d6b5a28ae01f1e91f39c627ee79bf5aa6301c2679  ./README.md
-5fdfcacc436044e7b3d4d0f9ed210f7d0576d9911bbd82d513dca238de9a0cfc  ./eventos.jsonl
+0667fefdf9f5a108f7b50e5284969e928f6938abb012d2dc4522fa9d0e7ff023  ./18-console.md
+39792422ffc077ac675b8fc6089b0ee15b24e28b6d9d68d8cdcbcaae474dab61  ./README.md
+0e543581ebe6ce5bf39cd44801559afde01be7814c9965bcb2f67bcef247518e  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -26,6 +27,8 @@ f8dca982198c92e886cac7aece0391c7e02edfb993da5fda972012ea03321e74  ./evidence/cha
 3df6f4114d3896e16c0078328b36537d9ebd6ba4a10fbb1c4c821ee9effe8cd7  ./evidence/chat-uefi-investigation.png
 064e1dbf78ea732ed59686b5b551601192e50123d1b7cf2261247ae0bc61012a  ./evidence/chat-uefi-menu-diagnostic.png
 df4e9debe5765233e2a466a3c84335435034bd7ca7f9fe2129e1d4cb5289b5ba  ./evidence/chat-uefi-offline.png
+17a09e73d3faf2498fe40349d6227b693535b62ca971d5e138d557bbddd35ad8  ./evidence/console-chat.png
+e5615d37ba2d21bfdf3f471f2f6a5909cb60159cc1f5c5dd8938a531f822eebe  ./evidence/console-start.png
 e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/install-usb.log
 420f699c0324d5871caa3b74a7fb61d545f6a839d69d6bc1399e62938b2f7683  ./evidence/keyboard-tests.txt
 e553be43cfb025ecc0dc8d2ebd01d1f27953d85f54e7739f56c6a690ed756c8d  ./evidence/kingston-mntid-tests.txt

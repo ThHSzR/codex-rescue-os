@@ -2,7 +2,7 @@
 
 # Auditoria V1
 
-Registros de 24 a 26 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa descreve a revisão testada naquele momento. Use a repetição mais recente para avaliar uma correção.
+Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa descreve a revisão testada naquele momento. Use a repetição mais recente para avaliar uma correção.
 
 **Leitura rápida** · [Boot pelo USB real](06-kingston-real.md) · [Proposta da IA](11-propostas.md) · [Correção do OverlayFS](13-kingston-overlay.md) · [Resultado final do ensaio](14-teclado.md)
 
@@ -27,6 +27,7 @@ Registros de 24 a 26 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 15 | O Codex autentica e atende dentro do próprio Live? | [Ensaio online](15-login-live.md) |
 | 16 | Como abrir a página oficial no celular? | [Login por QR](16-login-qr.md) |
 | 17 | A prévia é legível no console do Kingston? | [Ensaio de QR no Live](17-qr-kingston.md) |
+| 18 | Como o Live entra no chat após o GRUB? | [Console e mascote](18-console.md) |
 
 ## Como conferir
 

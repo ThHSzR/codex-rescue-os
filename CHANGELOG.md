@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Console do Live com mascote e entrada automática no chat após a seleção de boot. [Ensaio e limites](audit/v1/18-console.md).
 - Planejamento do ambiente Debian Live e protocolo experimental.
 - Auditoria inicial de armazenamento e USB com testes simulados.
 - Roteiro do Ubuntu, critérios de aceitação e registro dos limites do ambiente de teste.
