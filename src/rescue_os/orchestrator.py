@@ -11,9 +11,13 @@ from pathlib import Path
 import hashlib
 import stat
 if __package__:
+    from . import bench, workshop, nextboot
     from . import planner, console_ui as ui
     from .investigation import investigate
 else:
+    import bench
+    import workshop
+    import nextboot
     import planner
     import console_ui as ui
     from investigation import investigate
@@ -121,6 +125,16 @@ def prepare(case):
     if case.proposal not in planner.candidates(case.observations):
         raise ValueError("Proposta sem evidência")
     target, action = case.proposal.split("_")
+    if target=="uefi" and action=="proximo":
+        if not nextboot.live():
+            return None
+        print("Escolher BootNext localmente, uma vez. /aplicar para revisar ou /cancelar.")
+        return (target,action,nextboot.snapshot(),case.identifier,time.monotonic())
+    if target=="oficina":
+        stamp=workshop.inspect(action)
+        print("Proposta apenas na cópia",workshop.ROOT/workshop.TARGET[action],stamp)
+        print("/aplicar para revisar e autorizar. /cancelar para descartar.")
+        return (target,action,stamp,case.identifier,time.monotonic())
     root = planner.ROOTS[target]
     if target == "linux" and (not root.is_mount() or root.resolve() != root):
         return None
@@ -143,6 +157,10 @@ def apply_offer(offer):
         print("Proposta ausente ou expirada. Relate o problema novamente.")
         return
     target, action, stamp, identifier, _ = offer
+    if target=="oficina":
+        return workshop.commit(action,stamp)
+    if target=="uefi" and action=="proximo":
+        return nextboot.manual(stamp)
     if target == "live" and action == "dns":
         if (not planner.collect("links")["ipv4"] or not planner.collect("rotas")["ipv4"]
                 or planner.collect("dns").get("indisponivel") != "falha NSS ou timeout"):
@@ -194,6 +212,7 @@ def chat():
                               ("/sondas   /retomar", "Catálogo e retomada do caso"),
                               ("/aplicar  /cancelar", "Revisar ou descartar proposta"),
                               ("/reparar  /desfazer", "Reparo manual e restauração"),
+                              ("/bancada", "Ferramentas e relatório local"),
                               ("qr        /login", "Ver QR ou iniciar login pelo celular"),
                               ("teclado   menu", "Trocar layout ou abrir ferramentas")):
                 print("  " + ui.paint(f"{cmd:23}", 33) + hint)
@@ -236,6 +255,9 @@ def chat():
                     continue
                 if q == "/versao":
                     sp.run([str(CLI), "--version"], cwd=tmp, env=env, timeout=15)
+                    continue
+                if q == "/bancada":
+                    bench.panel()
                     continue
                 if q == "/sondas":
                     for name, description in planner.CATALOG.items():
@@ -304,7 +326,7 @@ def chat():
                              {"provider": provider, "ms": int((time.monotonic()-start)*1000)})
             except (EOFError, KeyboardInterrupt):
                 return
-            except (RuntimeError, OSError, sp.TimeoutExpired, ValueError) as error:
+            except (RuntimeError, OSError, sp.SubprocessError, ValueError) as error:
                 print(str(error) if isinstance(error, RuntimeError) else "Falha local ou tempo esgotado.")
                 print("Use /local ou /menu.")
                 try:

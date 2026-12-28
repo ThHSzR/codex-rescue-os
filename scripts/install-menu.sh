@@ -18,6 +18,10 @@ if ! printf '%s  %s\n' "$hash" "$target" | sha256sum -c --status -; then
     mv "$target.new" "$target"
 fi
 install -m 600 src/rescue_os/console_ui.py "$dir/.rescue/console_ui.py"
+install -m 600 src/rescue_os/workshop.py "$dir/.rescue/workshop.py"
+install -m 600 src/rescue_os/nextboot.py "$dir/.rescue/nextboot.py"
+install -m 600 src/rescue_os/recovery.py "$dir/.rescue/recovery.py"
+install -m 600 src/rescue_os/bench.py "$dir/.rescue/bench.py"
 install -m 600 src/rescue_os/planner.py "$dir/.rescue/planner.py"
 install -m 600 src/rescue_os/repair.py "$dir/.rescue/repair.py"
 install -m 600 src/rescue_os/investigation.py "$dir/.rescue/investigation.py"

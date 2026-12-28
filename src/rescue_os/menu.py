@@ -10,8 +10,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path.home() / ".rescue"))
 
 if __package__:
+    from . import bench
     from . import console_ui as ui
 else:
+    import bench
     import console_ui as ui
 
 LOG = Path.home() / ".local/state/rescue-os/audit.jsonl"
@@ -50,7 +52,7 @@ def menu():
         for left, right in (("1 Diagnóstico local", "2 Discos e partições"),
                             ("3 Rede e rotas", "4 Validar auditoria"),
                             ("5 Conversar com Codex", "6 Teclado"),
-                            ("0 Abrir terminal", "")):
+                            ("0 Abrir terminal", "7 Bancada técnica")):
             print("  " + ui.paint("[" + left[0] + "]", 33) + f" {left[2:]:26}" +
                   (ui.paint("[" + right[0] + "]", 33) + " " + right[2:] if right else ""))
         print()
@@ -59,6 +61,9 @@ def menu():
             print("Para voltar ao menu, digite rescue-menu")
             return
         try:
+            if choice == "7":
+                bench.panel()
+                continue
             if choice == "6":
                 ui.keyboard()
                 continue

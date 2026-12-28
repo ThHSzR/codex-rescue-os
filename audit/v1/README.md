@@ -34,6 +34,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 22 | A mesma revisão do Kingston inicia em BIOS e UEFI? | [SeaBIOS e OVMF](22-firmware.md) |
 | 23 | Secure Boot permaneceu ativo no Linux? | [Variáveis EFI e lockdown](23-secure-boot.md) |
 | 24 | O Kingston chega ao chat sem Enter? | [Fênix e boot direto](24-direct.md) |
+| 25 | Quais operações da bancada já funcionam? | [Bancada e oficina](25-bancada.md) |
 
 ## Como conferir
 

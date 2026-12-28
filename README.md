@@ -1,5 +1,7 @@
 # Lazarus OS
 
+**Bancada técnica** · Digite `/bancada` no chat ou use a opção 7 do menu. [Sondas, relatório, oficina de cópias, BootNext e limites](audit/v1/25-bancada.md) · [Escopo da issue 1](https://github.com/ThHSzR/lazarus-os/issues/1)
+
 [Primeiro uso](#4-primeira-sessão) · [Comandos](#5-comandos-e-teclado) · [Código](src/rescue_os/) · [Construção](#12-construção-da-imagem) · [Auditoria V1](audit/v1/README.md) · [Protocolo do TCC](docs/experiments/protocol.md)
 
 ![Lazarus OS — ambiente portátil de diagnóstico e recuperação](docs/assets/rescue.svg)
@@ -50,7 +52,7 @@ A primeira pergunta de um atendimento é **qual sistema está apresentando o pro
 
 O número `0.1.0` em [pyproject.toml](pyproject.toml) identifica o pacote Python. **V1** identifica o protótipo, **13.8.0** identifica a distribuição de origem e **01–22** identificam etapas da auditoria. Para repetir um resultado, anote também o commit e os hashes dos artefatos.
 
-A V1 não repara GRUB, EFI, tabelas de partição, firmware ou sistemas de arquivos. Também não oferece recuperação automática de Windows, serviço SSH previamente provisionado, PXE ou gestão de uma frota. O [roteiro](ROADMAP.md) separa evolução prevista de funcionalidade demonstrada.
+A oficina trabalha em cópias de configuração GRUB, GPT e ext. BootNext altera uma escolha UEFI no Live mediante autorização. Não há reparo geral de firmware ou discos físicos. Também não oferece recuperação automática de Windows, serviço SSH previamente provisionado, PXE ou gestão de uma frota. O [roteiro](ROADMAP.md) separa evolução prevista de funcionalidade demonstrada.
 
 ## 2 Arquitetura e fluxo de decisão
 

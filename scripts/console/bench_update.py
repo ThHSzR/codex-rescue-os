@@ -1,0 +1,99 @@
+"""Migrate the user console of a stage 24 Kingston. Run as the Live UID."""
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT=Path(__file__).resolve().parents[2]
+BACKUP=ROOT/"work/bench25-backup"
+OLD={
+    'menu':'3fd380b10e098422091ec0eef3c785766adacb74cbc85d6f9b02854af9522dd6',
+    'orchestrator':'0341976beae09d2db86ff2f83681694a9b57e14b4bd1fdf241ce19c7600cc5a9',
+    'planner':'370dd7ca3c54bbf026331b9ef0e850dd28c5254b3a234b417cbba571d9520156',
+}
+MODULES=["workshop","nextboot","recovery","bench",*OLD]
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("Destino, versão ou montagem incompatível")
+
+
+def check(path,root):
+    require(path.resolve()==path and path.parent.stat().st_dev==root.stat().st_dev
+            and path.parent.stat().st_uid==os.getuid())
+    if not path.exists():
+        require(not path.is_symlink())
+        return None
+    st=path.lstat()
+    require(path.is_file() and st.st_nlink==1 and st.st_uid==os.getuid()
+            and st.st_size<1048576 and st.st_dev==root.stat().st_dev)
+    return path.read_bytes()
+
+
+def replace(path,data):
+    if data is None:
+        path.unlink()
+        return
+    fd,name=tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd,"wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(fd)
+        os.replace(name,path)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+def main(mode):
+    require(mode in ("install","verify","restore") and os.getuid()!=0)
+    part=Path(next(x[5:] for x in (ROOT/"scripts/install-menu.sh").read_text().splitlines() if x.startswith("part=")))
+    def query(*args):
+        return subprocess.check_output(args,text=True).strip()
+    disk=Path(str(part).removesuffix("-part3")).resolve(strict=True)
+    require(part.is_block_device() and query("lsblk","-bdno","SIZE,RM,TRAN,MODEL",disk).split()==
+            ["15483273216","1","usb","DataTraveler","2.0"])
+    require(query("lsblk","-bdno","PKNAME,START,SIZE,FSTYPE,LABEL",part).split()==
+            [disk.name,"3983360","13443792896","ext4","RESCUE-PERSIST"])
+    root=Path(query("findmnt","-rn","-S",part.resolve(),"-o","TARGET"))
+    require(root.is_mount() and root.stat().st_dev==part.stat().st_rdev)
+    home=root/"rw/home/user"
+    changes=[]
+    for module in MODULES:
+        path=home/(".rescue-menu.py" if module=="menu" else ".rescue/"+module+".py")
+        current=check(path,root)
+        new=(ROOT/"src/rescue_os"/(module+".py")).read_bytes()
+        compile(new,module,"exec")
+        old=current if mode=="install" else ((BACKUP/module).read_bytes() if module in OLD else None)
+        require((old is None and module not in OLD) or
+                (old is not None and hashlib.sha256(old).hexdigest()==OLD.get(module)))
+        if mode!="install":
+            require(current==new)
+        changes.append((module,path,current,new if mode=="install" else old))
+    if mode=="install":
+        BACKUP.mkdir(mode=0o700)
+        for module,_,old,_ in changes:
+            if old is not None:
+                replace(BACKUP/module,old)
+                require((BACKUP/module).read_bytes()==old)
+    if mode!="verify":
+        done=[]
+        try:
+            for module,path,old,new in changes:
+                require(check(path,root)==old)
+                replace(path,new)
+                done.append((path,old,new))
+                require(check(path,root)==new)
+        except BaseException:
+            for path,old,new in reversed(done):
+                if check(path,root)==new:
+                    replace(path,old)
+            raise
+    print(mode,len(changes),"OK")
+
+
+if __name__=="__main__":
+    main(sys.argv[1])

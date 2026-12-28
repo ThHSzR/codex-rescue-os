@@ -29,3 +29,21 @@ kbd
 console-setup
 keyboard-configuration
 xkb-data
+
+# Bancada técnica • ferramentas de console
+efibootmgr
+mokutil
+grub-common
+fdisk
+pciutils
+usbutils
+dmidecode
+lm-sensors
+ethtool
+iw
+iputils-tracepath
+xfsprogs
+btrfs-progs
+exfatprogs
+python3-gi
+udisks2
