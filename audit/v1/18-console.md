@@ -38,4 +38,19 @@ A terceira execução recebeu SIGTERM antes da prova de navegação. O quarto bo
 
 Em teste separado com HOME apontando para a pasta de usuário do terceiro ensaio, `printf 'menu\n0\n' | PYTHONPATH=src /usr/bin/python3 "$HOME/.rescue-menu.py"` exibiu em ordem os prompts Você e Escolha e a instrução para voltar com rescue-menu. A navegação após o chat foi verificada localmente, sem confirmação desse comando dentro da VM.
 
-No Kingston, somente .hushlogin foi criado nesta etapa. A instalação do serviço depende da autenticação local do Polkit. Boot da nova versão pela mídia física ainda não confirmado. Nenhuma mudança no GRUB.
+Na primeira rodada, apenas .hushlogin foi criado no Kingston. A instalação e a validação foram concluídas na rodada seguinte.
+
+## Instalação e teste pelo Kingston em 28/12/2026
+
+A autenticação administrativa local permitiu aplicar scripts/console/install.py install apenas na persistência. Após desmontar e remontar em modo somente leitura, os três arquivos coincidiram com os conteúdos do instalador. O link de ativação apontava para o serviço correto e .hushlogin estava presente. A partição foi desmontada novamente antes da VM. O GRUB permaneceu intacto.
+
+Na execução física, uma cópia temporária de scripts/kingston-vm.py recebeu o descritor aberto para leitura pelo identificador estável em vez de solicitar OpenForBackup. O processo abandonou privilégios antes de executar Python e QEMU. As verificações de identidade, modo de leitura, assinatura 55aa e ausência de montagem passaram. O disco de 15.483.273.216 bytes foi apresentado por USB ao convidado UEFI com overlay qcow2 descartável, 1 vCPU, cota de 50%, 2 GiB de RAM e sem rede.
+
+O primeiro quadro após Enter ainda tinha o fundo do GRUB. Seguiu-se uma tela preta. A primeira captura do mascote ocorreu aos 27,8 s e a do chat em PT-BR aos 42,2 s, sem intervenção entre os dois. Não apareceu banner de login do Debian nas amostras. São tempos desta execução, sem garantia de duração em outra máquina.
+
+![Mascote no boot do Kingston](evidence/usb-console-start.png)
+![Chat iniciado automaticamente](evidence/usb-console-chat.png)
+
+O comando menu abriu Ferramentas com UEFI, persistência detectada e PT-BR/ABNT2. A VM encerrou após ACPI. Este ensaio não inclui reinício físico do Note, Legacy ou autenticação online.
+
+![Menu após o comando](evidence/usb-console-menu.png)
