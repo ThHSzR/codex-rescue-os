@@ -30,6 +30,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 18 | Como o Live entra no chat após o GRUB? | [Console e mascote](18-console.md) |
 | 19 | O que aparece antes da persistência? | [Carregamento no initramfs](19-loading.md) |
 | 20 | O carregamento funciona no Kingston físico? | [Instalação e boot UEFI](20-loading-kingston.md) |
+| 21 | Como o Lazarus OS foi aplicado no Kingston? | [Identidade e validação](21-lazarus.md) |
 
 ## Como conferir
 

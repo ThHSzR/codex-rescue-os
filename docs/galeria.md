@@ -1,22 +1,24 @@
 [Início](../README.md) · [Operação](v1.md) · [Auditoria](../audit/v1/README.md)
 
-# Galeria do console
+# Lazarus OS · Galeria do console
 
-As capturas vêm de sessões QEMU/KVM. Os links abrem os arquivos originais da auditoria. As telas da [etapa 14](../audit/v1/14-teclado.md) mostram a interface atual. As demais ilustram a evolução do projeto.
+As capturas vêm de sessões QEMU/KVM. Os links abrem os arquivos originais da auditoria. A [etapa 21](../audit/v1/21-lazarus.md) mostra o Lazarus OS no Kingston. As comparações de teclado, diagnóstico offline e reparo preservam as telas históricas.
 
 ## 01 · Abertura e navegação
 
-[![Tela inicial com o desenho do robô, o pulso verde e os atalhos](../audit/v1/evidence/ui-console.png)](../audit/v1/evidence/ui-console.png)
+![Carregamento do Lazarus OS](../audit/v1/evidence/lazarus-loading.png)
+
+[![Tela inicial com o desenho do robô, o pulso verde e os atalhos](../audit/v1/evidence/lazarus-chat.png)](../audit/v1/evidence/lazarus-chat.png)
 
 O chat abre no primeiro console local. Para começar sem internet, use `/local`. Para consultar os discos sem entrar em uma conversa, digite `menu` e escolha **2**.
 
-[![Menu de ferramentas com diagnóstico, discos, rede, auditoria, conversa, teclado e terminal](../audit/v1/evidence/ui-tools.png)](../audit/v1/evidence/ui-tools.png)
+[![Menu de ferramentas com diagnóstico, discos, rede, auditoria, conversa, teclado e terminal](../audit/v1/evidence/lazarus-menu.png)](../audit/v1/evidence/lazarus-menu.png)
 
 O cabeçalho permite verificar firmware, arquitetura, kernel e detecção da persistência antes de investigar a máquina. A opção **0** abre o terminal. Execute `rescue-menu` para voltar na sessão local iniciada pelo perfil.
 
 ## 02 · Teclado
 
-[![Seletor com ABNT2, US, US Internacional e Português de Portugal](../audit/v1/evidence/ui-keyboard.png)](../audit/v1/evidence/ui-keyboard.png)
+[![Seletor com ABNT2, US, US Internacional e Português de Portugal](../audit/v1/evidence/lazarus-keyboard.png)](../audit/v1/evidence/lazarus-keyboard.png)
 
 Digite `teclado` ou escolha **6**. O campo de teste permite conferir as teclas sem enviar o texto para o agente. Na VM, a troca de layout ficou no overlay descartável.
 
@@ -24,6 +26,8 @@ Digite `teclado` ou escolha **6**. O campo de teste permite conferir as teclas s
 |---|---|
 | [![Teste com ç e Ç](../audit/v1/evidence/ui-br-keys.png)](../audit/v1/evidence/ui-br-keys.png) | [![Teste com ponto e vírgula](../audit/v1/evidence/ui-us-keys.png)](../audit/v1/evidence/ui-us-keys.png) |
 | A tecla física gerou `ç`. | A mesma tecla gerou `;`. |
+
+![Prévia pública do QR no Lazarus OS](../audit/v1/evidence/lazarus-qr.png)
 
 ## 03 · Uso sem rede
 

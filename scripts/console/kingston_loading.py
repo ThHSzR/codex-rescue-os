@@ -11,16 +11,29 @@ USB = Path('/dev/disk/by-id/usb-Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0')
 PART = Path(str(USB)+'-part1')
 START = 64*512
 END = START+2022080512
-SAVE = Path('work/kingston-loading-backup')
+SAVE = Path('work/lazarus-base-backup')
 IMAGES = [
     ('outputs/rescue-os-debian-13.8.0-amd64.iso','1ec64e011196808fd7422403830125fdf3927e1b3c6e11210680937a69477621'),
-    ('outputs/rescue-os-loading.iso','d3077151ee34dbeffe4f03bede75bc0cee3146d365400a3f2dac3be21f4f129b'),
+    ('outputs/lazarus-os-loading.iso','b4935e132171f768550f8a82afc3b54d1dee73e02bd1f4282f31338886b35c01'),
 ]
 REGIONS = [
-    (1419730944,114076087,'3f7479a243f5c01123186f83774c919260678c312ebdcf59fddb2c192ef2ce1e','b45ec5a7cfb6c7a3d1d5056ea2709a0e5bb290816ae8ad082706c3f5e58b3719'),
-    (1545981952,78531,'699809d03dad21f05a28ec79c00031c9940fd6f462d9e09219fe4c0ffacf3972','8621c8f835596100854c8e48ac6b6715000556c965c7ec85e3f73776defe2eb1'),
-    (2021175296,107235,'28b01994d10f085bdbeb929baa065804a44f28b27cdcc03f328a21915004b0f3','5be6937495dd9b1b01706c105328622eaee74e7218c3b7172ca4e34a5a5ed974'),
+    (1419730944,114076087,'3f7479a243f5c01123186f83774c919260678c312ebdcf59fddb2c192ef2ce1e','69d69b3d9fc05737325e62a3859d2a48629d2c76b35708698f4ddc5ecc32ddbf'),
+    (1545981952,78531,'699809d03dad21f05a28ec79c00031c9940fd6f462d9e09219fe4c0ffacf3972','2fcf3abfd32d8bec7744187ad38fc2ee3545f65e710cbcd2d6c4831dfb012c7d'),
+    (2021175296,107235,'28b01994d10f085bdbeb929baa065804a44f28b27cdcc03f328a21915004b0f3','7b98c8b5943d199185a3bec1111b9d70a4c031ec8272a44050356f7d5d52a64c'),
 ]
+
+
+def from_stage20():
+    """Use the already installed loading image as source, retaining its own backup."""
+    global SAVE
+    SAVE = Path('work/lazarus-backup')
+    IMAGES[0] = ('outputs/rescue-os-loading.iso', 'd3077151ee34dbeffe4f03bede75bc0cee3146d365400a3f2dac3be21f4f129b')
+    previous = (
+        'b45ec5a7cfb6c7a3d1d5056ea2709a0e5bb290816ae8ad082706c3f5e58b3719',
+        '8621c8f835596100854c8e48ac6b6715000556c965c7ec85e3f73776defe2eb1',
+        '5be6937495dd9b1b01706c105328622eaee74e7218c3b7172ca4e34a5a5ed974',
+    )
+    REGIONS[:] = [(pos,n,old,new) for (pos,n,_,new),old in zip(REGIONS,previous,strict=True)]
 
 
 def require(ok, message):
@@ -151,6 +164,9 @@ def apply(version):
 
 if __name__=='__main__':
     os.environ['PATH']='/usr/sbin:/usr/bin:/sbin:/bin'
+    if sys.argv[1:2] == ['--from-stage20']:
+        from_stage20()
+        del sys.argv[1]
     require(len(sys.argv)==2,'mode')
     mode = sys.argv[1]
     if mode in ('backup','verify'):

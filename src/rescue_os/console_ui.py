@@ -74,18 +74,19 @@ def badge():
 def header(title):
     if sys.stdout.isatty() and os.getenv("TERM") != "dumb":
         print("\033[2J\033[H", end="")
-    if shutil.get_terminal_size().columns >= 66:
+    width = shutil.get_terminal_size().columns
+    if width >= 66:
         bot = ("      .--.      ", "   .--'--'--.   ", "  [|  o  o  |]  ",
                "   |   ++   |   ", "   '--------'   ")
-        logo = ("  ####   ####   ####   #####  #   #",
-                " #      #    #  #   #  #       # # ",
-                " #      #    #  #   #  ####     #  ",
-                " #      #    #  #   #  #       # # ",
-                "  ####   ####   ####   #####  #   #")
+        logo = ("#      ###  #####  ###  ####  #   #  ####",
+                "#     #   #    #  #   # #   # #   # #    ",
+                "#     #####   #   ##### ####  #   #  ### ",
+                "#     #   #  #    #   # #  #  #   #     #",
+                "##### #   # ##### #   # #   #  ###  #### ")
         pulse = ("", "       /|", "   /| / |  /", "--- |/  | /---", "        |/")
         for i, row in enumerate(bot):
-            print(" " + paint(row, 33 if i == 2 else 36) + paint(logo[i], 37) + paint(pulse[i], 32))
-    print("  " + paint("RESCUE OS", 36) + paint("  //  ", 33) + paint(title, 37) + "    " + badge())
+            print(" " + paint(row, 33 if i == 2 else 36) + paint(logo[i], 37) + paint(pulse[i] if width >= 74 else "", 32))
+    print("  " + paint("LAZARUS OS", 36) + paint("  //  ", 33) + paint(title, 37) + ("    " if width >= 66 else "\n  ") + badge())
     print(paint("  " + "-" * min(65, max(1, shutil.get_terminal_size().columns - 3)), 36))
 
 
@@ -177,7 +178,7 @@ def login_qr(preview=False):
                and "NO_COLOR" not in os.environ and width >= 42 and height >= 23)
     large = width >= 77 and height >= 42
     if visible:
-        print("\033[2J\033[H" + paint("  CODEX RESCUE OS   /   Login", 36))
+        print("\033[2J\033[H" + paint("  LAZARUS OS   /   Login", 36))
         if large:
             for row in qr_background():
                 print("  " + row)

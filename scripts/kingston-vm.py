@@ -69,6 +69,13 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                             sp.run(['convert',frame,dest/f'{elapsed:06}.png'],check=True)
                             previous = digest
                         time.sleep(.6)
+                    if os.getenv('RESCUE_BRAND_TEST') == '1':
+                        shot('lazarus-chat')
+                        keys('teclado')
+                        shot('lazarus-keyboard')
+                        keys('0')
+                        keys('qr')
+                        shot('lazarus-qr')
                     keys('menu')
                     shot('console-tools')
                     send('system_powerdown')

@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(dir='/tmp',prefix='rescue-live-') as tmp:
     overlay=tmp+'/usb.qcow2'
     sp.run(['qemu-img','create','-q','-u','-f','qcow2','-F','raw','-b','/dev/fdset/1',overlay,str(os.lseek(fd,0,2))],check=True)
     shutil.copyfile('/usr/share/OVMF/OVMF_VARS_4M.fd',tmp+'/vars')
-    args=['qemu-system-x86_64','-enable-kvm','-name','Codex Rescue OS - Kingston','-m','2560','-smp','1',
+    args=['qemu-system-x86_64','-enable-kvm','-name','Lazarus OS - Kingston','-m','2560','-smp','1',
           '-nic','user,model=e1000,ipv6=off','-display','none','-vnc','unix:'+tmp+'/vnc',
           '-monitor','unix:'+tmp+'/mon,server=on,wait=off','-add-fd',f'fd={fd},set=1',
           '-device','qemu-xhci','-blockdev','driver=host_device,filename=/dev/fdset/1,node-name=physical,read-only=on',

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
-<title id="title">Codex Rescue OS — V1</title>
+<title id="title">Lazarus OS — V1</title>
 <desc id="desc">Robô do console com olhos amarelos e um pulso verde sobre um painel azul-escuro.</desc>
 <defs>
   <linearGradient id="night" x2="1" y2=".3"><stop stop-color="#11314a"/><stop offset=".65" stop-color="#081928"/><stop offset="1" stop-color="#06131e"/></linearGradient>
@@ -21,7 +21,7 @@
   <path fill="#2e93b5" d="M33 140h98v6H33z"/>
 </g>
 <text x="265" y="91" font-size="17" fill="#60e2f4" letter-spacing="4">DEBIAN LIVE  /  AMD64</text>
-<text x="259" y="164" font-family="DejaVu Sans, sans-serif" font-size="66" letter-spacing="-2" fill="#f1f8ff">Codex <tspan fill="#65e4f6">Rescue OS</tspan></text>
+<text x="259" y="164" font-family="DejaVu Sans, sans-serif" font-size="66" letter-spacing="-2" fill="#f1f8ff">Lazarus <tspan fill="#65e4f6">OS</tspan></text>
 <text x="265" y="211" font-size="21" fill="#c3dbea">Diagnóstico e recuperação portátil</text>
 <rect x="900" y="83" width="250" height="128" rx="8" fill="url(#grid)"/>
 <path d="M899 151h44l13-16 15 41 22-75 21 98 19-48h40l10-10 10 10h54" stroke="#70ffb6" stroke-width="5" fill="none" stroke-linejoin="round"/>

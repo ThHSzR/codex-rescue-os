@@ -24,7 +24,8 @@ install -m 600 src/rescue_os/investigation.py "$dir/.rescue/investigation.py"
 install -m 600 src/rescue_os/orchestrator.py "$dir/.rescue/orchestrator.py"
 cp -n "$dir/.profile" "$dir/.profile.pre-rescue"
 install -m 600 src/rescue_os/menu.py "$dir/.rescue-menu.py"
-if ! grep -q '^# Codex Rescue OS - tty1' "$dir/.profile"; then
+# Recognize the installed launcher independently of its original title.
+if ! grep -Fq 'rescue-menu() { /usr/bin/python3 "$HOME/.rescue-menu.py"; }' "$dir/.profile"; then
     printf '\n' >> "$dir/.profile"
     cat scripts/menu-login.sh >> "$dir/.profile"
 fi

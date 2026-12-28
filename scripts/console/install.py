@@ -8,7 +8,7 @@ PART = Path('/dev/disk/by-id/usb-Kingston_DataTraveler_2.0_SERIAL_LOCAL-0:0-part
 SYSTEM = Path('etc/systemd/system')
 UNIT = 'rescue-welcome.service'
 SPLASH = """[Unit]
-Description=Codex Rescue OS console
+Description=Lazarus OS console
 DefaultDependencies=no
 ConditionKernelCommandLine=boot=live
 ConditionPathExists=/dev/tty1
@@ -34,7 +34,7 @@ RestartSec=2
 """
 ART = """\033[2J\033[H
 \033[1;36m          .--.
-       .--'--'--.        \033[1;37mC O D E X   R E S C U E   O S\033[1;36m
+       .--'--'--.        \033[1;37mL A Z A R U S   O S\033[1;36m
       [|  \033[1;33mo  o\033[1;36m  |]
        |   ++   |        \033[1;32m____/\\___/\\/\\________\033[1;36m
        '--------'

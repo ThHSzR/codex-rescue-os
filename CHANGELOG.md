@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Lazarus OS passa a identificar o sistema. O nome Codex identifica o agente. [Migração e verificação no Kingston](audit/v1/21-lazarus.md).
 - README reorganizado como manual da V1, com 16 seções, exemplos locais, limites de operação e referências às vinte etapas da auditoria.
 - Instalado e validado o carregamento em UEFI no Kingston físico. [Auditoria de integridade](audit/v1/20-loading-kingston.md).
 - Tela de carregamento no initramfs em ISO de laboratório. [Ensaio UEFI](audit/v1/19-loading.md).

@@ -28,7 +28,7 @@ mountroot
 
     def test_progress(self):
         stages = self.run_stage('boot=live components persistence quiet splash')
-        self.assertIn('C O D E X', stages)
+        self.assertIn('L A Z A R U S', stages)
         self.assertLess(stages.index('drivers'), stages.index('midia'))
         self.assertLess(stages.index('midia'), stages.index('montado'))
 

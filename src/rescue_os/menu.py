@@ -1,4 +1,4 @@
-"""Console local do Codex Rescue OS."""
+"""Console local do Lazarus OS."""
 import json
 import sys
 sys.path.insert(0, "/usr/lib/rescue-os")

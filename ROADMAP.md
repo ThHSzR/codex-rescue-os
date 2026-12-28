@@ -1,6 +1,6 @@
 [Início](README.md) · [Requisitos](docs/requirements.md) · [Diário](docs/development-log/)
 
-# Roteiro do Codex Rescue OS
+# Roteiro do Lazarus OS
 
 ## V1 · Demonstrado em laboratório
 

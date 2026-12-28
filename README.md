@@ -1,17 +1,17 @@
-# Codex Rescue OS
+# Lazarus OS
 
 [Primeiro uso](#4-primeira-sessão) · [Comandos](#5-comandos-e-teclado) · [Código](src/rescue_os/) · [Construção](#12-construção-da-imagem) · [Auditoria V1](audit/v1/README.md) · [Protocolo do TCC](docs/experiments/protocol.md)
 
-![Codex Rescue OS — ambiente portátil de diagnóstico e recuperação](docs/assets/rescue.svg)
+![Lazarus OS — ambiente portátil de diagnóstico e recuperação](docs/assets/rescue.svg)
 
-O **Codex Rescue OS** inicia um Linux pelo USB para investigar uma máquina mesmo quando o sistema instalado não consegue dar boot. O operador descreve o sintoma em português, acompanha as verificações e decide se autoriza uma mudança. A V1 também opera sem conta e sem internet, com inventário local, regras de diagnóstico e ferramentas de terminal.
+O **Lazarus OS** inicia um Linux pelo USB para investigar uma máquina mesmo quando o sistema instalado não consegue dar boot. O operador descreve o sintoma em português, acompanha as verificações e decide se autoriza uma mudança. A V1 também opera sem conta e sem internet, com inventário local, regras de diagnóstico e ferramentas de terminal.
 
-**V1 experimental · Debian Live 13.8.0 Standard · amd64 · console PT-BR / ABNT2.** O ensaio mais recente usou um Kingston DataTraveler 2.0 de 16 GB como dispositivo USB físico em uma VM UEFI. A [etapa 20](audit/v1/20-loading-kingston.md) registra a instalação da tela de carregamento, a abertura automática do chat e a passagem para o menu.
+**V1 experimental · Debian Live 13.8.0 Standard · amd64 · console PT-BR / ABNT2.** O ensaio mais recente usou um Kingston DataTraveler 2.0 de 16 GB como dispositivo USB físico em uma VM UEFI. A [etapa 21](audit/v1/21-lazarus.md) documenta a migração para Lazarus OS. O GRUB conserva o rótulo histórico. A nova marca aparece a partir do carregamento do Live. Codex é o agente de IA.
 
 > [!IMPORTANT]
 > **Para usar o Kingston preparado**, inicie pela entrada normal do USB e digite `/local`. **Para conhecer o projeto sem gravar um pendrive**, siga o [ensaio local](#11-laboratório-local). O Git contém os fontes, os testes e as evidências. A ISO, o executável do Codex, os backups e as credenciais ficam fora do repositório. Gravar apenas a ISO base não reproduz a sessão completa das fotos.
 
-[![Console de diagnóstico aberto automaticamente no Kingston físico em QEMU](audit/v1/evidence/kingston-loading-chat.png)](audit/v1/evidence/kingston-loading-chat.png)
+[![Console de diagnóstico aberto automaticamente no Kingston físico em QEMU](audit/v1/evidence/lazarus-chat.png)](audit/v1/evidence/lazarus-chat.png)
 
 *O prompt `Você >` já aceita comandos locais. O login do Codex é opcional e feito no próprio Live. [Ver todas as telas](docs/galeria.md) · [Guia da V1](docs/v1.md) · [Política de segurança](SECURITY.md).*
 
@@ -48,7 +48,7 @@ A primeira pergunta de um atendimento é **qual sistema está apresentando o pro
 | Reparo | Duas operações de resolução de nomes, cada uma com dois alvos possíveis | O [ensaio de reversão](audit/v1/14-teclado.md) cobre `localhost` no Live. O restante do catálogo tem cobertura diferente. |
 | Segurança | Catálogo fechado, revisão humana, verificação, checkpoint e registro | O operador com sudo e o próprio Live são confiáveis. Não há bloqueador físico de escrita. |
 
-O número `0.1.0` em [pyproject.toml](pyproject.toml) identifica o pacote Python. **V1** identifica o protótipo, **13.8.0** identifica a distribuição de origem e **01–20** identificam etapas da auditoria. Para repetir um resultado, anote também o commit e os hashes dos artefatos.
+O número `0.1.0` em [pyproject.toml](pyproject.toml) identifica o pacote Python. **V1** identifica o protótipo, **13.8.0** identifica a distribuição de origem e **01–21** identificam etapas da auditoria. Para repetir um resultado, anote também o commit e os hashes dos artefatos.
 
 A V1 não repara GRUB, EFI, tabelas de partição, firmware ou sistemas de arquivos. Também não oferece recuperação automática de Windows, serviço SSH previamente provisionado, PXE ou gestão de uma frota. O [roteiro](ROADMAP.md) separa evolução prevista de funcionalidade demonstrada.
 
@@ -130,7 +130,7 @@ A entrada EFI está **dentro** da faixa descrita pela primeira partição. Somar
 
 | Carregamento inicial | Sistema Live montado |
 |---|---|
-| [![Primeiras etapas](audit/v1/evidence/kingston-loading-start.png)](audit/v1/evidence/kingston-loading-start.png) | [![Indicadores de montagem concluída](audit/v1/evidence/kingston-loading.png)](audit/v1/evidence/kingston-loading.png) |
+| [![Primeiras etapas](audit/v1/evidence/lazarus-start.png)](audit/v1/evidence/lazarus-start.png) | [![Indicadores de montagem concluída](audit/v1/evidence/lazarus-loading.png)](audit/v1/evidence/lazarus-loading.png) |
 
 **Leitura da etapa 20** · Após Enter, a captura ainda mostrava o GRUB aos 0,153 s. Houve tela preta aos 10,533 s e um quadro distorcido aos 11,533 s. A arte ficou legível aos 12,637 s, a montagem aparecia concluída aos 23,092 s e o chat estava aberto aos 42,993 s. Esses valores são instantes de captura de uma execução limitada a 50% de CPU. Não representam duração de cada etapa, média ou garantia de desempenho.
 
@@ -202,7 +202,7 @@ menu
 
 | Ferramentas no Kingston | Seletor de teclado |
 |---|---|
-| [![Menu do ensaio físico](audit/v1/evidence/kingston-loading-menu.png)](audit/v1/evidence/kingston-loading-menu.png) | [![Teclados da etapa 14](audit/v1/evidence/ui-keyboard.png)](audit/v1/evidence/ui-keyboard.png) |
+| [![Menu do ensaio físico](audit/v1/evidence/lazarus-menu.png)](audit/v1/evidence/lazarus-menu.png) | [![Teclados do Lazarus OS](audit/v1/evidence/lazarus-keyboard.png)](audit/v1/evidence/lazarus-keyboard.png) |
 
 O teclado brasileiro é o padrão quando não existe preferência válida. A escolha fica em `~/.config/rescue-os/keyboard`. O programa usa o mapa do console Linux no Live e exige tty1 para aplicá-lo. A mudança alcança os consoles virtuais locais. Firmware, GRUB, cliente SSH e teclado do Linux instalado têm configurações próprias. Se aparecer “Teclado não confirmado”, teste `ç`, `Ç`, `/` e `?` antes de digitar caminhos ou códigos.
 
@@ -451,8 +451,8 @@ O validador exige os cinco campos, tempo numérico e evidência em objeto. Um re
 Com acesso ao repositório, use um diretório novo. Para quem já está na raiz do clone, basta conferir o estado e o commit. Guarde a identificação junto da evidência de cada ensaio.
 
 ```bash
-git clone https://github.com/ThHSzR/codex-rescue-os.git
-cd codex-rescue-os
+git clone https://github.com/ThHSzR/lazarus-os.git
+cd lazarus-os
 git status -sb
 git rev-parse HEAD
 ```
@@ -523,7 +523,7 @@ Para o teste adicional de OverlayFS, leia [test-overlay.sh](scripts/test-overlay
 |---|---|
 | `work/debian-live-13.8.0-amd64-standard.iso` | Entrada Debian Standard utilizada no laboratório, 2.024.095.744 bytes. |
 | `outputs/rescue-os-debian-13.8.0-amd64.iso` | Imagem personalizada com CLI. A revisão usada como base do carregamento tinha 2.022.440.960 bytes. |
-| `outputs/rescue-os-loading.iso` | Cópia experimental com a interface antecipada do initramfs e manifestos internos atualizados. |
+| `outputs/lazarus-os-loading.iso` | Cópia experimental com a interface antecipada do initramfs e manifestos internos atualizados. |
 | Kingston preparado | Conteúdo inicializável, tabela de partições ajustada e persistência ext4 com o perfil e os componentes do chat. |
 
 **Antes de construir**, use uma árvore de trabalho limpa, com espaço para a entrada, saída e intermediários. O construtor local reutiliza `work/local-live-stage` e remove uma saída anterior de mesmo nome. Preserve fora desse diretório qualquer imagem de referência necessária para a etapa de carregamento.
@@ -568,13 +568,14 @@ A alternativa [build-live.sh](scripts/build-live.sh) usa `live-build` e as árvo
 | Arquivo no ensaio 19 | SHA-256 |
 |---|---|
 | Base personalizada aceita | `1ec64e011196808fd7422403830125fdf3927e1b3c6e11210680937a69477621` |
-| Saída com carregamento | `d3077151ee34dbeffe4f03bede75bc0cee3146d365400a3f2dac3be21f4f129b` |
+| Saída histórica com carregamento | `d3077151ee34dbeffe4f03bede75bc0cee3146d365400a3f2dac3be21f4f129b` |
+| Saída atual do Lazarus OS | `b4935e132171f768550f8a82afc3b54d1dee73e02bd1f4282f31338886b35c01` |
 
 Com a entrada exata e um nome de saída ainda inexistente, execute na raiz do clone.
 
 ```bash
-python3 scripts/console/loading.py outputs/rescue-os-debian-13.8.0-amd64.iso outputs/rescue-os-loading.iso
-sha256sum outputs/rescue-os-loading.iso
+python3 scripts/console/loading.py outputs/rescue-os-debian-13.8.0-amd64.iso outputs/lazarus-os-loading.iso
+sha256sum outputs/lazarus-os-loading.iso
 ```
 
 O gerador preserva os dois primeiros arquivos CPIO, altera o registro `init` no arquivo principal, verifica a sintaxe com `dash` e recomprime com uma thread. O nível 5 excedeu o espaço reservado em 2.860.029 bytes. O nível 15 coube. A conferência final admite mudança no initramfs e nos manifestos internos MD5 e SHA-256. A segunda geração da [etapa 19](audit/v1/19-loading.md) foi idêntica à primeira com aquela entrada. Isso não demonstra reprodução binária de toda a distribuição a partir de qualquer clone.
@@ -629,9 +630,15 @@ Ao atualizar `repair.py`, revise a alteração, compare o hash com `REPAIR_HASH`
 | md5sum.txt | 1.545.981.952 | 78.531 |
 | sha256sum.txt | 2.021.175.296 | 107.235 |
 
-O caminho de manutenção específico segue `backup` → `install` → `verify`. O backup em `work/kingston-loading-backup` inclui MBR, EFI e as três áreas originais. O modo `restore` exige uma instalação completa reconhecida e o backup íntegro. Uma gravação parcial requer análise separada. Os deslocamentos da tabela são evidência de uma revisão específica e não devem ser usados manualmente em outra unidade.
+O caminho de manutenção específico segue `backup` → `install` → `verify`. O backup histórico da etapa 20 em `work/kingston-loading-backup` inclui MBR, EFI e as três áreas originais. O modo `restore` exige uma instalação completa reconhecida e o backup íntegro. Uma gravação parcial requer análise separada. Os deslocamentos da tabela são evidência de uma revisão específica e não devem ser usados manualmente em outra unidade.
 
 A EFI do Kingston já diferia da ISO em seis setores **antes** desta intervenção. A comparação da EFI física antes e depois da instalação confirmou o mesmo SHA-256. A contagem de setores escritos da partição 3 permaneceu em 2.056. Não houve cálculo de hash de todos os dados pessoais persistentes. Consulte [procedimento, hashes e limites da verificação](audit/v1/20-loading-kingston.md).
+
+### Atualização de identidade da etapa 21
+
+Para uma unidade com o carregamento da etapa 20, a opção `--from-stage20` escolhe a ISO anterior como origem e separa o backup em `work/lazarus-backup`. Sem a opção, a ferramenta espera a imagem base original e usa `work/lazarus-base-backup`. Confira a revisão antes de escolher. O [migrador do console](scripts/console/migrate.py) atende à transição da etapa 20 e exige os arquivos anteriores conhecidos. Consulte a [sequência de instalação e retorno](audit/v1/21-lazarus.md).
+
+A CLI continua disponível como `rescue-os`. O nome do pacote Python, o rótulo da persistência e os diretórios técnicos permanecem compatíveis. As capturas anteriores documentam a interface de cada revisão.
 
 ## 14 Validação em máquina virtual
 
@@ -742,7 +749,7 @@ A unidade de análise é uma tentativa a partir de um snapshot limpo. Mantenha a
 
 Os cenários propostos incluem falhas de boot Linux, GRUB e UEFI, sistemas de arquivos, DNS, rede, configuração e falhas simultâneas. Windows é uma expansão. Injetar falha de carregador em VM não implica que a V1 já automatize sua correção. Veja o [protocolo experimental](docs/experiments/protocol.md).
 
-### Trilha das vinte etapas
+### Trilha das etapas de validação
 
 | Etapas | O que consultar |
 |---|---|
@@ -751,6 +758,7 @@ Os cenários propostos incluem falhas de boot Linux, GRUB e UEFI, sistemas de ar
 | 09–12 | [Reparos](audit/v1/09-autonomia.md) · [Planejamento](audit/v1/10-planejamento.md) · [Propostas](audit/v1/11-propostas.md) · [Falha reproduzida](audit/v1/12-laboratorio-usb.md) |
 | 13–16 | [OverlayFS](audit/v1/13-kingston-overlay.md) · [Teclado e reversão](audit/v1/14-teclado.md) · [Login no convidado](audit/v1/15-login-live.md) · [QR](audit/v1/16-login-qr.md) |
 | 17–20 | [Leitura no console](audit/v1/17-qr-kingston.md) · [Entrada automática](audit/v1/18-console.md) · [Carregamento](audit/v1/19-loading.md) · [Instalação e prova no Kingston](audit/v1/20-loading-kingston.md) |
+| 21 | [Lazarus OS no GitHub, initramfs, console e Kingston](audit/v1/21-lazarus.md) |
 
 ### Onde continuar no repositório
 

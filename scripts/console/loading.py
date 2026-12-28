@@ -25,7 +25,7 @@ case " $(cat /proc/cmdline) " in
             rescue_ui=yes
             {
                 printf '\033[2J\033[H\n\033[1;36m          .--.\n'
-                printf "       .--'--'--.        \033[1;37mC O D E X   R E S C U E   O S\033[1;36m\n"
+                printf "       .--'--'--.        \033[1;37mL A Z A R U S   O S\033[1;36m\n"
                 printf '      [|  \033[1;33mo  o\033[1;36m  |]\n'
                 printf '       |   ++   |        \033[1;32m____/\\___/\\/\\________\033[1;36m\n'
                 printf "       '--------'\033[0m\n\n"
