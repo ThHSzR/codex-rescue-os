@@ -13,7 +13,7 @@ OLD={
     'orchestrator':'0341976beae09d2db86ff2f83681694a9b57e14b4bd1fdf241ce19c7600cc5a9',
     'planner':'370dd7ca3c54bbf026331b9ef0e850dd28c5254b3a234b417cbba571d9520156',
 }
-MODULES=["offline","workshop","nextboot","recovery","bench",*OLD]
+MODULES=["partition","offline","workshop","nextboot","recovery","bench",*OLD]
 
 
 def require(ok):
@@ -104,7 +104,15 @@ if __name__=="__main__":
             'planner': 'aa2c336038a44a90c95ae268283a5a262f15745999d07182110dc79eebc40921',
             'recovery': '48d934c557b3a95ce0b82f33c2cf818380cf7d2e9966a44df71e2f5ef8612159',
         }
-        MODULES=["offline",*OLD]
+        MODULES=["partition","offline",*OLD]
+        del sys.argv[1]
+    elif sys.argv[1:2]==['--from-stage26']:
+        BACKUP=ROOT/"work/bench27-backup"
+        OLD={
+            'planner': 'bc59bd2e55d9973b56013f51269493b536c2e05bbf726dfc1b7b8dddf5f668f1',
+            'workshop': 'd32954e1843128e0edb7b642bb14814ea7231dab6d4e8cbe37bf26da6b039f8e',
+        }
+        MODULES=["partition",*OLD]
         del sys.argv[1]
     require(len(sys.argv)==2)
     main(sys.argv[1])

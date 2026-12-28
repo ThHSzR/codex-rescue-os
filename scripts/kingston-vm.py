@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     sp.run(['convert',base+'.ppm',base+'.png'],check=True)
                     print(base,flush=True)
                 def keys(cmd):
-                    for c in cmd: send('sendkey '+('shift-'+c.lower() if c.isupper() else {'*':'shift-8','/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c)))
+                    for c in cmd: send('sendkey '+('shift-'+c.lower() if c.isupper() else {'&':'shift-7','*':'shift-8','/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c)))
                     send('sendkey ret')
                     time.sleep(2)
                 if firmware_test:
@@ -112,6 +112,21 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                         time.sleep(4)
                         shot('local-diagnosis')
                         keys('')
+                    if firmware_test and mode=="bios" and os.getenv("RESCUE_BENCH_TEST")=="1":
+                        keys("6")
+                        keys("2")
+                        keys("")
+                        keys("0")
+                        keys("clear")
+                        keys("cd .rescue/toolkit/bin")
+                        keys("./ddrescue --version")
+                        keys("./sgdisk --version")
+                        shot("toolkit")
+                        keys("clear")
+                        keys("./grub-script-check /run/live/medium/boot/grub/grub.cfg && echo grub-ok")
+                        keys("./ddrescue -q -n /etc/os-release /tmp/copy /tmp/map")
+                        keys("./ddrescuelog -D /tmp/map && cmp /etc/os-release /tmp/copy && echo copy-ok")
+                        shot("toolkit-test")
                     if secure:
                         # Switch only the disposable guest to US before sending shell keys.
                         keys('6')

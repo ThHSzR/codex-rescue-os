@@ -25,6 +25,7 @@ Manter iguais os privilégios, as ações disponíveis, os requisitos de autoriz
 | Entrada localhost ausente | Comparar bytes e consultar resolução IPv4 | Ensaio funcional na [etapa 14](../../audit/v1/14-teclado.md) |
 | Consulta NSS induzida a falhar | Confirmar reversão e hash original | Ensaio funcional na mesma etapa |
 | DNS ausente em rede isolada | Consultar registro conhecido e verificar configuração | Avaliação comparativa pendente |
+| GPT primária ou ambos os cabeçalhos corrompidos | Hash da imagem inteira, validação com sfdisk e recusa sem escrita quando o espelho falha | [Seis ensaios de desenvolvimento](../../audit/v1/27-laboratorio.md), condição script |
 | fstab inválido, boot Linux, GRUB ou UEFI | Reiniciar a VM e conferir serviço, montagem e arquivos de controle | Planejado em discos virtuais descartáveis |
 | Falhas simultâneas | Conferir cada causa e detectar regressões | Planejado |
 | Inicialização do Windows | Verificar boot em VM própria e dados de controle | Expansão futura |

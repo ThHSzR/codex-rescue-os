@@ -1,5 +1,7 @@
 # Alterações ainda sem release
 
+- Corrigidos os lançadores relativos dos 23 utilitários. Ensaio de transferência por SSH com chave e verificação de integridade em loopback.
+- Oficina de imagens com criação GPT e MBR, realinhamento MBR, ampliação e recuperação da GPT. [Testes, checkpoints e limites](audit/v1/27-laboratorio.md).
 - Bancada com verificação offline Linux e Windows, perfis, retomada de imagens e 23 programas no Kingston. [Evidências](audit/v1/26-recuperacao.md).
 - Escopo corrigido após a entrega da bancada. O Lazarus OS deve substituir o WinPE e funcionar de forma independente.
 - Bancada técnica no chat e menu, oficina em arquivos, BootNext local e relatório privado. [Testes e restrições](audit/v1/25-bancada.md).

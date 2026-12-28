@@ -36,6 +36,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 24 | O Kingston chega ao chat sem Enter? | [Fênix e boot direto](24-direct.md) |
 | 25 | Quais operações da bancada já funcionam? | [Bancada e oficina](25-bancada.md) |
 | 26 | Como recuperar perfis e retomar imagens? | [Recuperação nativa e ferramentas](26-recuperacao.md) |
+| 27 | A bancada inicia pelo Kingston e as cópias resistem a falhas? | [Boot e laboratório de partições](27-laboratorio.md) |
 
 ## Como conferir
 

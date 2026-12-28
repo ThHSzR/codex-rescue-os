@@ -2,7 +2,7 @@
 
 O objetivo do Lazarus OS é substituir o WinPE personalizado na bancada técnica com um sistema independente baseado em Debian Live. O diagnóstico e a recuperação de instalações Windows devem rodar a partir do Linux, sem exigir WinPE.
 
-**Bancada técnica** · Digite `/bancada` no chat ou use a opção 7 do menu. [Sondas, relatório, oficina de cópias, BootNext e limites](audit/v1/25-bancada.md) · [Recuperação de perfis e 23 utilitários](audit/v1/26-recuperacao.md) · [Escopo da issue 1](https://github.com/ThHSzR/lazarus-os/issues/1)
+**Bancada técnica** · Digite `/bancada` no chat ou use a opção 7 do menu. [Sondas, relatório, oficina de cópias, BootNext e limites](audit/v1/25-bancada.md) · [Recuperação de perfis e 23 utilitários](audit/v1/26-recuperacao.md) · [Boot e laboratório GPT/MBR](audit/v1/27-laboratorio.md) · [Escopo da issue 1](https://github.com/ThHSzR/lazarus-os/issues/1)
 
 [Primeiro uso](#4-primeira-sessão) · [Comandos](#5-comandos-e-teclado) · [Código](src/rescue_os/) · [Construção](#12-construção-da-imagem) · [Auditoria V1](audit/v1/README.md) · [Protocolo do TCC](docs/experiments/protocol.md)
 
@@ -54,7 +54,7 @@ A primeira pergunta de um atendimento é **qual sistema está apresentando o pro
 
 O número `0.1.0` em [pyproject.toml](pyproject.toml) identifica o pacote Python. **V1** identifica o protótipo, **13.8.0** identifica a distribuição de origem e **01–22** identificam etapas da auditoria. Para repetir um resultado, anote também o commit e os hashes dos artefatos.
 
-A oficina trabalha em cópias de configuração GRUB, GPT e ext. BootNext altera uma escolha UEFI no Live mediante autorização. Não há reparo geral de firmware ou discos físicos. Também não oferece recuperação automática de Windows, serviço SSH previamente provisionado, PXE ou gestão de uma frota. O [roteiro](ROADMAP.md) separa evolução prevista de funcionalidade demonstrada.
+A oficina trabalha em cópias de configuração GRUB, tabelas GPT e MBR e volumes ext, FAT e exFAT. BootNext altera uma escolha UEFI no Live mediante autorização. Não há reparo geral de firmware ou discos físicos. Também não oferece recuperação automática de Windows, serviço SSH previamente provisionado, PXE ou gestão de uma frota. O [roteiro](ROADMAP.md) separa evolução prevista de funcionalidade demonstrada.
 
 ## 2 Arquitetura e fluxo de decisão
 

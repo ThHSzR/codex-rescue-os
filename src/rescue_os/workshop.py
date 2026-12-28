@@ -11,13 +11,17 @@ import tempfile
 import time
 
 from rescue_os.core import append_audit
+if __package__:
+    from . import partition
+else:
+    import partition
 
 TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin")
 
 
 ROOT = Path.home()/".local/state/rescue-os/oficina"
 LOG = ROOT.parent/"audit.jsonl"
-TARGET = {"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
+TARGET = {**dict.fromkeys(partition.ACTIONS,"disk.img"),"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
 LIMIT = 256 * 1024**2
 
 
@@ -74,6 +78,8 @@ def inspect(action):
     check(action in TARGET,"Operação desconhecida")
     data=read(TARGET[action])
     stamp={"alvo":sha(data)}
+    if action in partition.ACTIONS:
+        stamp.update(partition.plan(action,ROOT/TARGET[action],data,read,cmd))
     if action=="grub":
         stamp["origem"]=sha(read("grub.cfg.good"))
     if action=="gpt":
@@ -126,6 +132,8 @@ def offers():
 
 
 def transform(action,path,stamp):
+    if action in partition.ACTIONS:
+        return partition.apply(action,path,stamp,cmd)
     if action=="grub":
         source=read("grub.cfg.good")
         check(sha(source)==stamp["origem"] and b"menuentry" in source,"Backup inválido")
@@ -170,6 +178,20 @@ def save(path,data):
         os.fsync(f.fileno())
 
 
+def sync_folder():
+    fd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def validate_installed(path,expected):
+    with path.open("rb") as stream:
+        check(hashlib.file_digest(stream,"sha256").hexdigest()==sha(expected),
+              "Hash final divergente")
+
+
 def commit(action,stamp,confirm=input,undo=None):
     private()
     check(action in TARGET,"Operação desconhecida")
@@ -187,7 +209,7 @@ def commit(action,stamp,confirm=input,undo=None):
     code=secrets.token_hex(4)
     started=time.monotonic()
     print("Somente arquivo de trabalho",path,"\n",stamp)
-    print("Restaurar "+undo if undo else {"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
+    print("Restaurar "+undo if undo else {**partition.ACTIONS,"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
           "gpt":"Mover partição e limpar os setores de origem na cópia",
           "ext":"Corrigir sistema ext na cópia com e2fsck -p"}[action])
     answer=confirm(f"Digite {code} para autorizar ou Enter para cancelar > ")
@@ -202,6 +224,7 @@ def commit(action,stamp,confirm=input,undo=None):
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         copy=Path(folder)/"target.img"
         save(copy,restored if undo else old)
+        installed=False
         try:
             if undo is None:
                 transform(action,copy,stamp)
@@ -210,11 +233,27 @@ def commit(action,stamp,confirm=input,undo=None):
             save(ROOT/(token+".json"),json.dumps(dict(acao=action,antes=sha(old),depois=sha(new))).encode())
             with copy.open("rb") as f:
                 os.fsync(f.fileno())
+            sync_folder()
             check(read(name)==old,"Alvo alterado durante validação")
             os.replace(copy,path)
-            check(read(name)==new,"Releitura divergente, preserve o checkpoint")
-        except Exception:
-            append_audit(LOG,str(os.getuid()),"oficina."+action,"falha",{"id":token})
+            installed=True
+            sync_folder()
+            validate_installed(path,new)
+        except BaseException:
+            status="falha"
+            try:
+                if installed:
+                    status="revisao_manual"
+                    check(read(name)==new,"Mudança concorrente. Preserve o checkpoint.")
+                    check(read(token+".bak")==old,"Checkpoint divergente")
+                    save(copy,old)
+                    check(read(name)==new,"Alvo mudou antes do retorno")
+                    os.replace(copy,path)
+                    sync_folder()
+                    check(read(name)==old,"Falha de restauração")
+                    status="revertido"
+            finally:
+                append_audit(LOG,str(os.getuid()),"oficina."+action,status,{"id":token})
             raise
     append_audit(LOG,str(os.getuid()),"oficina."+action,"restaurado" if undo else "validado",{"id":token})
     print("Checkpoint",token)
@@ -226,7 +265,9 @@ def manual():
     print("Arquivos de trabalho em",ROOT)
     print("grub.cfg + grub.cfg.good | disk.img + setor.txt | volume.ext4, .fat, .exfat")
     print("Somente cópias. Nenhum disco físico será atualizado.")
-    choice=input("grub, gpt, ext, fat, exfat ou voltar <ação> <checkpoint> > ").split()
+    print("disk.img • novagpt ou novambr exigem imagem vazia. recuperargpt usa o espelho.")
+    print("gpt e mbr usam setor.txt. ampliar usa tamanho.txt (tamanho final em setores).")
+    choice=input("Ação ("+", ".join(TARGET)+") ou voltar <ação> <checkpoint> > ").split()
     if len(choice)==1 and choice[0] in TARGET:
         commit(choice[0],inspect(choice[0]))
     elif len(choice)==3 and choice[0]=="voltar" and choice[1] in TARGET:

@@ -18,6 +18,11 @@ def digest(path):
         return hashlib.file_digest(stream,"sha256").hexdigest()
 
 
+def launcher(name):
+    return ('#!/bin/sh\nset -eu\nroot=$(CDPATH= cd -P -- "$(dirname -- "$0")/.." && pwd -P)\n'
+                               'exec /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path "$root/lib" "$root/programs/'+name+'" "$@"\n')
+
+
 def build(cache,output):
     cache.mkdir(exist_ok=True,parents=True)
     if output.exists():
@@ -48,8 +53,7 @@ def build(cache,output):
             shutil.copyfile(source,binary)
             binary.chmod(0o700)
             wrapper=stage/"bin"/name
-            wrapper.write_text('#!/bin/sh\nset -eu\nroot=${0%/bin/*}\n'
-                               'exec /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --library-path "$root/lib" "$root/programs/'+name+'" "$@"\n')
+            wrapper.write_text(launcher(name))
             wrapper.chmod(0o700)
         shutil.copyfile(LOCK,stage/LOCK.name)
         hashes={str(p.relative_to(stage)):digest(p) for p in sorted(stage.rglob("*")) if p.is_file()}

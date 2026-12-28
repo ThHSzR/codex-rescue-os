@@ -1,0 +1,1 @@
+{"transport": "loopback", "authorized_sessions": 3, "diagnostics": 2, "no_key_denied": true, "synthetic_report_sha256": "73ed261b9b5ec3fbca4836a26916cfb7e1b3109600ae696473c775ce2fd6ab12", "password_config": false, "forwarding_config": false, "listener_stop_verified": true}
