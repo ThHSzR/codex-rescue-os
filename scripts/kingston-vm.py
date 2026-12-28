@@ -18,6 +18,14 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
     for mode in (('uefi',) if os.getenv('RESCUE_UEFI_ONLY') == '1' else ('bios',) if os.getenv('RESCUE_BIOS_ONLY') == '1' else ('uefi','bios')):
         mon=tmp+'/'+mode
         args=['qemu-system-x86_64','-enable-kvm','-m','2048','-smp','1','-nic','none','-display','none','-monitor','unix:'+mon+',server=on,wait=off','-add-fd',f'fd={fd},set=1','-device','qemu-xhci','-blockdev','driver=host_device,filename=/dev/fdset/1,node-name=physical,read-only=on','-blockdev','driver=raw,file=physical,node-name=base,read-only=on','-blockdev','driver=qcow2,node-name=stick,backing=base,file.driver=file,file.filename='+overlay,'-device','usb-storage,drive=stick,bootindex=1']
+        firmware_test = os.getenv('RESCUE_FIRMWARE_TEST') == '1'
+        if firmware_test:
+            if os.getenv('RESCUE_CONSOLE_TEST') != '1' or sum(
+                os.getenv(k) == '1' for k in ('RESCUE_BIOS_ONLY','RESCUE_UEFI_ONLY')
+            ) != 1 or os.getenv('RESCUE_REPAIR_LAB') == '1':
+                raise ValueError('Select console test and exactly one firmware, without lab disk')
+            if mode == 'bios':
+                args += ['-bios','/usr/share/seabios/bios-256k.bin']
         if mode=='uefi':
             shutil.copyfile('/usr/share/OVMF/OVMF_VARS_4M.fd',tmp+'/vars')
             args+=['-drive','if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd','-drive','if=pflash,format=raw,file='+tmp+'/vars']
@@ -42,7 +50,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     except BlockingIOError: pass
                     sock.setblocking(True)
                 def shot(name):
-                    base='work/chat-'+mode+'-'+name
+                    base=(str(dest/name) if firmware_test else 'work/chat-'+mode+'-'+name)
                     send('screendump '+base+'.ppm')
                     time.sleep(.6)
                     sp.run(['convert',base+'.ppm',base+'.png'],check=True)
@@ -51,24 +59,30 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     for c in cmd: send('sendkey '+('shift-'+c.lower() if c.isupper() else {'/':'slash',' ':'spc','-':'minus','.':'dot'}.get(c,c)))
                     send('sendkey ret')
                     time.sleep(2)
+                if firmware_test:
+                    dest = Path(tempfile.mkdtemp(prefix='firmware-'+mode+'-', dir='work'))
+                    print(dest, flush=True)
                 time.sleep(10)
                 shot('menu')
                 if os.getenv('RESCUE_CONSOLE_TEST') == '1':
                     import hashlib
-                    dest = Path(tempfile.mkdtemp(prefix='console-', dir='work'))
+                    if not firmware_test:
+                        dest = Path(tempfile.mkdtemp(prefix='console-', dir='work'))
                     print(dest, flush=True)
                     frame = Path(tmp)/'boot.ppm'
                     previous = None
                     send('sendkey ret')
                     start = time.monotonic()
-                    while time.monotonic()-start < 100:
+                    while time.monotonic()-start < (115 if firmware_test else 100):
                         send('screendump '+str(frame))
                         digest = hashlib.sha256(frame.read_bytes()).digest()
                         if digest != previous:
                             elapsed = int((time.monotonic()-start)*1000)
                             sp.run(['convert',frame,dest/f'{elapsed:06}.png'],check=True)
                             previous = digest
-                        time.sleep(.6)
+                        time.sleep(1.5 if firmware_test else .6)
+                    if firmware_test:
+                        shot('chat')
                     if os.getenv('RESCUE_BRAND_TEST') == '1':
                         shot('lazarus-chat')
                         keys('teclado')
@@ -78,9 +92,16 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                         shot('lazarus-qr')
                     keys('menu')
                     shot('console-tools')
+                    if firmware_test:
+                        keys('1')
+                        time.sleep(4)
+                        shot('local-diagnosis')
+                        keys('')
                     send('system_powerdown')
                     try:
-                        p.wait(timeout=15)
+                        p.wait(timeout=25 if firmware_test else 15)
+                        if firmware_test:
+                            print('ACPI exit', p.returncode, flush=True)
                     except sp.TimeoutExpired:
                         print('Timeout ACPI, encerrando VM descartável')
                     continue

@@ -6,7 +6,7 @@
 
 O **Lazarus OS** inicia um Linux pelo USB para investigar uma máquina mesmo quando o sistema instalado não consegue dar boot. O operador descreve o sintoma em português, acompanha as verificações e decide se autoriza uma mudança. A V1 também opera sem conta e sem internet, com inventário local, regras de diagnóstico e ferramentas de terminal.
 
-**V1 experimental · Debian Live 13.8.0 Standard · amd64 · console PT-BR / ABNT2.** O ensaio mais recente usou um Kingston DataTraveler 2.0 de 16 GB como dispositivo USB físico em uma VM UEFI. A [etapa 21](audit/v1/21-lazarus.md) documenta a migração para Lazarus OS. O GRUB conserva o rótulo histórico. A nova marca aparece a partir do carregamento do Live. Codex é o agente de IA.
+**V1 experimental · Debian Live 13.8.0 Standard · amd64 · console PT-BR / ABNT2.** [BIOS Legacy e UEFI validados em QEMU/KVM](audit/v1/22-firmware.md) pelo mesmo Kingston DataTraveler 2.0 de 16 GB físico. A [etapa 21](audit/v1/21-lazarus.md) documenta a migração para Lazarus OS. Os menus de boot conservam o rótulo histórico. A nova marca aparece a partir do carregamento do Live. Codex é o agente de IA.
 
 > [!IMPORTANT]
 > **Para usar o Kingston preparado**, inicie pela entrada normal do USB e digite `/local`. **Para conhecer o projeto sem gravar um pendrive**, siga o [ensaio local](#11-laboratório-local). O Git contém os fontes, os testes e as evidências. A ISO, o executável do Codex, os backups e as credenciais ficam fora do repositório. Gravar apenas a ISO base não reproduz a sessão completa das fotos.
@@ -41,14 +41,14 @@ A primeira pergunta de um atendimento é **qual sistema está apresentando o pro
 | Componente | O que existe na V1 | Limite da evidência |
 |---|---|---|
 | Base inicializável | Debian Live, SquashFS e CLI Python | A [imagem de laboratório](audit/v1/03-build-v1.md) é construída separadamente dos arquivos persistentes. |
-| Pendrive de referência | USB físico apresentado ao QEMU com camada de escrita descartável | [UEFI e BIOS](audit/v1/06-kingston-real.md) foram exercitados em revisão anterior. A revisão com o novo carregamento foi testada em [UEFI](audit/v1/20-loading-kingston.md). |
+| Pendrive de referência | USB físico apresentado ao QEMU com camada de escrita descartável | [Revisão inicial](audit/v1/06-kingston-real.md) e [Lazarus OS em SeaBIOS e OVMF](audit/v1/22-firmware.md). Os ensaios não certificam o firmware de cada placa-mãe. |
 | Interface | Chat em terminal, menu numérico, teclado e shell de manutenção | O perfil inicia a interface no primeiro console local. Não há desktop gráfico na configuração de referência. |
 | Diagnóstico | CLI de inventário, regras locais e 11 sondas para planejamento | As informações dependem dos comandos, permissões, sensores e dispositivos visíveis. |
 | Integração online | Codex CLI executado dentro do convidado | [Login e conversa](audit/v1/15-login-live.md) foram testados separadamente da sessão de boot sem rede da etapa 20. |
 | Reparo | Duas operações de resolução de nomes, cada uma com dois alvos possíveis | O [ensaio de reversão](audit/v1/14-teclado.md) cobre `localhost` no Live. O restante do catálogo tem cobertura diferente. |
 | Segurança | Catálogo fechado, revisão humana, verificação, checkpoint e registro | O operador com sudo e o próprio Live são confiáveis. Não há bloqueador físico de escrita. |
 
-O número `0.1.0` em [pyproject.toml](pyproject.toml) identifica o pacote Python. **V1** identifica o protótipo, **13.8.0** identifica a distribuição de origem e **01–21** identificam etapas da auditoria. Para repetir um resultado, anote também o commit e os hashes dos artefatos.
+O número `0.1.0` em [pyproject.toml](pyproject.toml) identifica o pacote Python. **V1** identifica o protótipo, **13.8.0** identifica a distribuição de origem e **01–22** identificam etapas da auditoria. Para repetir um resultado, anote também o commit e os hashes dos artefatos.
 
 A V1 não repara GRUB, EFI, tabelas de partição, firmware ou sistemas de arquivos. Também não oferece recuperação automática de Windows, serviço SSH previamente provisionado, PXE ou gestão de uma frota. O [roteiro](ROADMAP.md) separa evolução prevista de funcionalidade demonstrada.
 
@@ -142,7 +142,7 @@ A entrada EFI está **dentro** da faixa descrita pela primeira partição. Somar
 
 - Confirme que você tem autorização para examinar a máquina. Identifique o disco do cliente e o USB de resgate antes de qualquer montagem.
 - Para uma coleta sem provedor remoto, deixe a rede desconectada. Para autenticar o Codex, prefira uma conexão cabeada com DHCP disponível e separe um celular ou navegador confiável.
-- Use o seletor temporário de boot da máquina e escolha a entrada UEFI do Kingston. Não é necessário instalar o Debian no disco interno. O ensaio da etapa 20 não comprova compatibilidade com Secure Boot.
+- Use o seletor temporário de boot. Para UEFI, escolha a entrada UEFI do Kingston. Para BIOS Legacy, escolha a entrada USB convencional quando o firmware a oferecer. Selecione a primeira opção Live do menu, que ainda tem o nome antigo. Não escolha o instalador. A validação não cobre Secure Boot.
 - Se o dispositivo estiver em uma VM, confira se a lista de discos do convidado contém somente as mídias previstas no ensaio.
 
 ### Um primeiro atendimento sem escrita no sistema do cliente
@@ -680,6 +680,16 @@ O ensaio usou uma vCPU, 2 GiB de RAM e OVMF. O controlador envia Enter, coleta m
 
 **Critérios de aceitação** — imagem de carregamento legível, progresso até montagem, prompt sem comando manual, abertura das ferramentas, identificação de UEFI e persistência, ausência de escritas físicas durante a VM e remoção da camada descartável. Não reutilize esse roteiro de capturas durante a autenticação.
 
+### Como distinguir BIOS Legacy e UEFI
+
+Use o [roteiro da etapa 22](audit/v1/22-firmware.md). Combine `RESCUE_FIRMWARE_TEST=1` e `RESCUE_CONSOLE_TEST=1` com somente um seletor por processo, `RESCUE_BIOS_ONLY=1` ou `RESCUE_UEFI_ONLY=1`. A coleta separa as capturas em pastas próprias e acrescenta o diagnóstico da opção 1. O firmware é reconhecido no convidado, além de ser configurado no QEMU.
+
+| Legacy com SeaBIOS | UEFI com OVMF |
+|---|---|
+| [![Convidado com BIOS](audit/v1/evidence/legacy-console-tools.png)](audit/v1/evidence/legacy-local-diagnosis.png) | [![Convidado com UEFI](audit/v1/evidence/ovmf-console-tools.png)](audit/v1/evidence/ovmf-local-diagnosis.png) |
+
+Clique na imagem de cada menu para abrir o diagnóstico do mesmo boot. A entrada do USB no firmware depende da máquina. Um computador exclusivamente UEFI pode não oferecer modo Legacy.
+
 ### Login e recuperação são experimentos separados
 
 O teste online usou NAT, 2.560 MiB de RAM e um visualizador com socket Unix privado. O observador exportou eventos autorizados. Consulte os [pré-requisitos e sinais de sucesso](audit/v1/15-login-live.md) antes de usar o roteiro. O [extrato sanitizado](audit/v1/evidence/live-login.txt) preserva as etapas sem publicar a sessão.
@@ -759,6 +769,7 @@ Os cenários propostos incluem falhas de boot Linux, GRUB e UEFI, sistemas de ar
 | 13–16 | [OverlayFS](audit/v1/13-kingston-overlay.md) · [Teclado e reversão](audit/v1/14-teclado.md) · [Login no convidado](audit/v1/15-login-live.md) · [QR](audit/v1/16-login-qr.md) |
 | 17–20 | [Leitura no console](audit/v1/17-qr-kingston.md) · [Entrada automática](audit/v1/18-console.md) · [Carregamento](audit/v1/19-loading.md) · [Instalação e prova no Kingston](audit/v1/20-loading-kingston.md) |
 | 21 | [Lazarus OS no GitHub, initramfs, console e Kingston](audit/v1/21-lazarus.md) |
+| 22 | [BIOS Legacy e UEFI pelo Kingston físico, com diagnóstico e verificação de escrita](audit/v1/22-firmware.md) |
 
 ### Onde continuar no repositório
 

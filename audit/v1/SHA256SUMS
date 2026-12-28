@@ -19,8 +19,9 @@ bb09e853836c41ecc091802c58c29b481625d3945b8e14294476a5793c91e8d3  ./18-console.m
 f1e7e85c434738197574708c252943b1a7c756d9a9979515d568a637d860b090  ./19-loading.md
 68e3a288ac44ee02a5b1c413f0c70e257ed68c59079318956144c7df0235fa46  ./20-loading-kingston.md
 194eae8e2319981cde3637a2029d404b68f2d723be3ee88e6224dc1dd6b4a7b7  ./21-lazarus.md
-c6b845471f7e69947558989578765159af219f432c1bffe39518888518376516  ./README.md
-49f3b586ea822aa1d1272cf8ec74d9210c55759630e41fa6a2852d6af10e1a5a  ./eventos.jsonl
+a118b2533d9a5b44d04972b0cf10ea3e7a618913a0141abc06ffb59c4977b80e  ./22-firmware.md
+3cdf4824ea411b101cb48f4e5759c1ce1f1fff13b33bb48bfb6bf925e644f44d  ./README.md
+2369821453e90d03b73fad5dc1ae8296c4a9743a64127736c970011c636e6d23  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d1cc7cd3d3f162df4bd38ac4b3ac129a6f082eb036df8fdcf92098d1de443453  ./evidence/boot-disco-bios.png
 470127af7edb74a0f906c7a8e672cf77c43dd54c1775b048d2d1a81a03e4b510  ./evidence/boot-usb-uefi-persistencia.png
@@ -46,6 +47,11 @@ b5e9051168160d91653e2c98bd3fe87d3750ccc5bf075f7496470a4c90dec4f4  ./evidence/laz
 8e89217e35667c4d8ad3d45c7718f2b2ebed3440357b0048e8843985bcdc2d2c  ./evidence/lazarus-menu.png
 ccb8b188532e51703689d892e50fd45892d4fbcae99ad6ba753e992afa0f3a75  ./evidence/lazarus-qr.png
 a025846c605883e422f2a079302ebdc72fabd197e8df874af884d17a7053fe70  ./evidence/lazarus-start.png
+dfffc4db32f2a11fa42d1a2873cfe8e6bae2b59f01f70d0145f24e614d4fda8b  ./evidence/legacy-chat.png
+4ce57cbb0d680c58d1dc12f970f819777dcaa8ebb94d49cf4219ff445b7d32a7  ./evidence/legacy-console-tools.png
+12d4b98587d0825465427c4d630f0d1cdd2b590f9b5309cb5584c2b0a6249fa2  ./evidence/legacy-loading.png
+d82eba1b9e32d13d2babb5c0098b5ac5aefe25862facd72ffaa633608354e940  ./evidence/legacy-local-diagnosis.png
+b23b06320ea3134165fd5a03a01039d0aa18ac05c7052129da8bf39594c2af6e  ./evidence/legacy-menu.png
 9973dd7234c421217efe09f12d3abdd8c6dca5e8f9e1e21c45ede01c4ef9684a  ./evidence/live-login.txt
 1bf8e834953fceaf49f502714b8e27cf69957c404c4dda3673fe919b0291a31c  ./evidence/live-viewer.sha256
 c5619e56cc50c069623f666205d3595dd8b60fae4a97228d903fcc288a36f381  ./evidence/loading-live.png
@@ -54,6 +60,11 @@ c5619e56cc50c069623f666205d3595dd8b60fae4a97228d903fcc288a36f381  ./evidence/loa
 28924ce23a6a56698c75140a5c3a0c1f5c103d6facf1f4a51d3ebd24c8c60a26  ./evidence/menu-uefi-console.png
 0de1f2d50ddffa906d5966890ab5b1a46545b4d7d68230948b19c5505dddf0f1  ./evidence/menu-uefi-menu-diagnostic.png
 563e69fbed1c0e4d33c026f85bfb0b65415f6d0116f2f9c5c15669352d39718e  ./evidence/overlay-mounts.txt
+32ab47f31ff40df9e606617ebc6476e111ccc6036c68c1951df4df1e6376fb65  ./evidence/ovmf-chat.png
+11b9b23a1193d5440305011e527be55fb31c6391dc5f9982fa2803d068c398aa  ./evidence/ovmf-console-tools.png
+dc5d2deaad860bf80325a45a65de07a7bedc568ec30945d6d5f13bc9a6713d3c  ./evidence/ovmf-loading.png
+efa9f497171c6a737f0e8de9a432142d1d21f87521ad089b1b33824354c56cd2  ./evidence/ovmf-local-diagnosis.png
+493da7dbf9ed3725fd7166eb44dd24469a23a070d97f093bd573f19bfd662766  ./evidence/ovmf-menu.png
 1742a743daece74a7b53f1c229e20e5e09d9baef0b907bc0ce9e66a384e1c9bb  ./evidence/persistence-session-1.png
 b627bfb36eca79517bc9c455be696a6c10996d21cdbb2d91a7ab6da56761c6b5  ./evidence/persistence-session-2.png
 47a58e7191dbb64005c0c8c8a5ebf226840e4721240181b18b0e8560bcc40d6e  ./evidence/planner-codex.txt
