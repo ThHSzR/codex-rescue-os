@@ -13,7 +13,7 @@ OLD={
     'orchestrator':'0341976beae09d2db86ff2f83681694a9b57e14b4bd1fdf241ce19c7600cc5a9',
     'planner':'370dd7ca3c54bbf026331b9ef0e850dd28c5254b3a234b417cbba571d9520156',
 }
-MODULES=["workshop","nextboot","recovery","bench",*OLD]
+MODULES=["offline","workshop","nextboot","recovery","bench",*OLD]
 
 
 def require(ok):
@@ -96,4 +96,15 @@ def main(mode):
 
 
 if __name__=="__main__":
+    if sys.argv[1:2]==['--from-stage25']:
+        BACKUP=ROOT/"work/bench26-backup"
+        OLD={
+            'bench': '09b9190e66c850c94b0e1cd427309b4a2a1644c6bd64d4955e987fc5326eb7c2',
+            'workshop': 'fb0529844c35a2a42f49d58e3f406926134d95a2c5c4e02adfd0f2dca2c964ec',
+            'planner': 'aa2c336038a44a90c95ae268283a5a262f15745999d07182110dc79eebc40921',
+            'recovery': '48d934c557b3a95ce0b82f33c2cf818380cf7d2e9966a44df71e2f5ef8612159',
+        }
+        MODULES=["offline",*OLD]
+        del sys.argv[1]
+    require(len(sys.argv)==2)
     main(sys.argv[1])

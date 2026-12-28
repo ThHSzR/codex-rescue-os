@@ -12,6 +12,9 @@ import time
 
 from rescue_os.core import append_audit
 
+TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin")
+
+
 DEST=Path("/mnt/rescue-backup")
 LOG=Path.home()/".local/state/rescue-os/audit.jsonl"
 
@@ -64,8 +67,53 @@ def open_source(name):
         return fds.get(reply.unpack()[0])
 
 
+def signature(name,size,token):
+    result=subprocess.check_output(["lsblk","-Jdn","-o","WWN,SERIAL,MODEL",name],timeout=5)
+    row=json.loads(result)["blockdevices"][0]
+    if not (row.get("wwn") or row.get("serial")):
+        return None
+    return hashlib.sha256(json.dumps([token,size,row],sort_keys=True).encode()).hexdigest()
+
+
+def safe_file(path):
+    st=path.lstat()
+    guard(path.resolve()==path and stat.S_ISREG(st.st_mode) and st.st_nlink==1
+          and st.st_uid==os.getuid() and not st.st_mode&0o002)
+    with path.open("rb") as f:
+        return hashlib.file_digest(f,"sha256").hexdigest()
+
+
+def partial(folder,identity):
+    return {"origem":identity,"imagem":safe_file(folder/"disk.img"),"mapa":safe_file(folder/"map")}
+
+
+def resume_check(folder,identity):
+    manifest=folder/"partial.json"
+    guard(identity and not os.path.lexists(folder/"SHA256SUMS"))
+    safe_file(manifest)
+    guard(manifest.stat().st_size<1024 and json.loads(manifest.read_text())==partial(folder,identity))
+
+
+def transfer(fd,folder,size):
+    image=folder/"disk.img"
+    log=folder/"map"
+    os.lseek(fd,0,os.SEEK_SET)
+    subprocess.run([shutil.which("ddrescue",path=TOOLS_PATH) or "ddrescue","-n",f"/proc/self/fd/{fd}",str(image),str(log)],
+                   pass_fds=(fd,),check=True)
+    subprocess.run([shutil.which("ddrescuelog",path=TOOLS_PATH) or "ddrescuelog","-D",str(log)],check=True,timeout=30)
+    guard(image.is_file() and image.stat().st_size==size)
+    with image.open("rb") as f:
+        os.fsync(f.fileno())
+        digest=hashlib.file_digest(f,"sha256").hexdigest()
+    with (folder/"SHA256SUMS").open("x") as out:
+        out.write(digest+"  disk.img\n")
+        out.flush()
+        os.fsync(out.fileno())
+    return digest
+
+
 def acquire(confirm=input):
-    guard(shutil.which("ddrescue") and shutil.which("ddrescuelog"))
+    guard(shutil.which("ddrescue",path=TOOLS_PATH) and shutil.which("ddrescuelog",path=TOOLS_PATH))
     disks=sources()
     for i,(name,_,size,_) in enumerate(disks,1):
         print(i,name,size,"bytes")
@@ -75,7 +123,7 @@ def acquire(confirm=input):
     guard(choice.isdecimal() and 1<=int(choice)<=len(disks))
     selected=disks[int(choice)-1]
     name,dev,size,target=selected
-    guard(size>0 and shutil.disk_usage(DEST).free>size+64*1024**2)
+    guard(size>0)
     try:
         fd=open_source(name)
     except Exception as error:
@@ -85,32 +133,41 @@ def acquire(confirm=input):
         guard(stat.S_ISBLK(st.st_mode) and dev==f"{os.major(st.st_rdev)}:{os.minor(st.st_rdev)}")
         guard(os.lseek(fd,0,os.SEEK_END)==size)
         os.lseek(fd,0,os.SEEK_SET)
-        token=secrets.token_hex(8)
+        resume=input("ID parcial para retomar ou Enter para nova imagem > ").strip()
+        guard(not resume or re.fullmatch("[0-9a-f]{16}",resume))
+        token=resume or secrets.token_hex(8)
         folder=DEST/token
+        identity=signature(name,size,token)
+        remaining=size
+        if resume:
+            guard(folder.resolve()==folder and folder.is_dir() and folder.stat().st_uid==os.getuid()
+                  and not folder.stat().st_mode&0o077 and folder.stat().st_dev==DEST.stat().st_dev)
+            resume_check(folder,identity)
+            remaining=max(0,size-(folder/"disk.img").stat().st_blocks*512)
+        guard(shutil.disk_usage(DEST).free>remaining+64*1024**2)
         print("Cópia integral de",name,"para",folder,"• pode levar horas e conter dados pessoais.")
         code=secrets.token_hex(4)
         start=time.monotonic()
         if confirm(f"Autorize com {code} ou Enter para cancelar > ")!=code or time.monotonic()-start>300:
             return
-        guard(selected in sources())
-        folder.mkdir(mode=0o700)
+        guard(selected in sources() and signature(name,size,token)==identity)
+        if not resume:
+            folder.mkdir(mode=0o700)
         guard(folder.resolve()==folder and folder.stat().st_dev==DEST.stat().st_dev
               and folder.stat().st_uid==os.getuid() and folder.stat().st_mode&0o077==0)
-        image=folder/"disk.img"
-        log=folder/"map"
-        append_audit(LOG,str(os.getuid()),"resgate","inicio",{"id":token})
+        if resume:
+            resume_check(folder,identity)
+            (folder/"partial.json").unlink()
+        append_audit(LOG,str(os.getuid()),"resgate","retomada" if resume else "inicio",{"id":token})
         try:
-            subprocess.run(["ddrescue","-n",f"/proc/self/fd/{fd}",str(image),str(log)],
-                           pass_fds=(fd,),check=True)
-            subprocess.run(["ddrescuelog","-D",str(log)],check=True,timeout=30)
-            guard(image.is_file() and image.stat().st_size==size)
-            with image.open("rb") as f:
-                os.fsync(f.fileno())
-                digest=hashlib.file_digest(f,"sha256").hexdigest()
-            with (folder/"SHA256SUMS").open("x") as out:
-                out.write(digest+"  disk.img\n")
+            digest=transfer(fd,folder,size)
         except (OSError,subprocess.SubprocessError,ValueError,KeyboardInterrupt):
             append_audit(LOG,str(os.getuid()),"resgate","incompleto",{"id":token})
+            if identity and (folder/"disk.img").is_file() and (folder/"map").is_file():
+                state=partial(folder,identity)
+                with (folder/"partial.json").open("x") as f:
+                    json.dump(state,f)
+                print("Parcial preservada. ID",token)
             raise
         append_audit(LOG,str(os.getuid()),"resgate","mapa_completo",{"id":token})
         print("Mapa concluído. SHA-256 da imagem",digest)

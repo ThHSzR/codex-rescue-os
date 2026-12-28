@@ -21,7 +21,7 @@ else:
 
 CATALOG = {
     **bench.CATALOG,
-    "oficina": "Somente cópias preparadas pelo operador. grub restaura configuração, gpt move partição, ext corrige volume ext.",
+    "oficina": "Somente cópias preparadas pelo operador. grub restaura configuração, gpt move partição, ext, fat e exfat corrigem cópias de volumes.",
     "linux_offline": "configuração de nomes do Linux montado em /mnt/rescue-target, somente se o relato indicar esse alvo",
     "links": "interfaces não loopback, portadora e endereçamento IPv4",
     "rotas": "rotas padrão IPv4 e IPv6",

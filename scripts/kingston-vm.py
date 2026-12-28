@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     if not firmware_test:
                         send('sendkey ret')
                     start = time.monotonic()
-                    while time.monotonic()-start < (115 if firmware_test else 100):
+                    while time.monotonic()-start < (240 if os.getenv("RESCUE_BENCH_TEST")=="1" else 115 if firmware_test else 100):
                         send('screendump '+str(frame))
                         digest = hashlib.sha256(frame.read_bytes()).digest()
                         if digest != previous:
@@ -99,6 +99,14 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                         shot('lazarus-qr')
                     keys('menu')
                     shot('console-tools')
+                    if firmware_test and os.getenv("RESCUE_BENCH_TEST")=="1":
+                        keys("7")
+                        shot("bench")
+                        for item in ("sistema", "placa", "imagens"):
+                            keys(item)
+                            shot("bench-"+item)
+                            keys("")
+                        keys("0")
                     if firmware_test:
                         keys('1')
                         time.sleep(4)

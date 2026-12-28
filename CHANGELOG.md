@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Bancada com verificação offline Linux e Windows, perfis, retomada de imagens e 23 programas no Kingston. [Evidências](audit/v1/26-recuperacao.md).
 - Escopo corrigido após a entrega da bancada. O Lazarus OS deve substituir o WinPE e funcionar de forma independente.
 - Bancada técnica no chat e menu, oficina em arquivos, BootNext local e relatório privado. [Testes e restrições](audit/v1/25-bancada.md).
 - O Kingston inicia sem Enter pelo GRUB em UEFI e pelo ISOLINUX em Legacy. A fênix aparece no carregamento e no console. [Reprodução e retorno](audit/v1/24-direct.md).

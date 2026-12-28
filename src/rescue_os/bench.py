@@ -9,12 +9,16 @@ import time
 import unicodedata
 
 from rescue_os.core import append_audit
+
+TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin")
+
 if __package__:
-    from . import workshop, nextboot, recovery
+    from . import workshop, nextboot, recovery, offline as foreign
 else:
     import workshop
     import nextboot
     import recovery
+    import offline as foreign
 
 LOG = Path.home()/".local/state/rescue-os/audit.jsonl"
 TOOLS = {
@@ -30,6 +34,9 @@ TOOLS = {
     "offline": "journalctl systemctl chroot clamscan sha256sum",
 }
 CATALOG = {
+    "sistema": "Windows e Linux offline, BCD, registro, hibernação, EFI, kernels e fstab",
+    "fabricante": "DMI e parâmetros de firmware expostos pelo driver do fabricante",
+    "imagens": "verificação offline de cópias FAT, exFAT, Btrfs, XFS, NTFS e ext",
     "smart": "saúde SMART, temperatura e erros NVMe de até quatro discos",
     "placa": "PCI, USB, vídeo, bateria e drivers",
     "uefi": "Secure Boot, BootOrder, BootNext e quantidade de entradas",
@@ -99,10 +106,23 @@ def offline(root=Path("/mnt/rescue-target")):
 
 def command(*argv):
     return subprocess.run(argv, capture_output=True, text=True, check=True,
-                          timeout=6, env={"PATH":"/usr/sbin:/usr/bin:/sbin:/bin","LC_ALL":"C"}).stdout
+                          timeout=6, env={"PATH":TOOLS_PATH,"LC_ALL":"C"}).stdout
 
 
 def collect(name):
+    if name=="sistema":
+        return foreign.inspect()
+    if name=="imagens":
+        return workshop.scan()
+    if name=="fabricante":
+        vendor=Path("/sys/class/dmi/id/sys_vendor")
+        raw=vendor.read_text().lower() if vendor.is_file() else ""
+        family=next((k for k in ("dell","lenovo","asus","hewlett","hp","acer","apple","samsung","intel","gigabyte","msi","qemu") if k in raw),"outro")
+        attrs=list(Path("/sys/class/firmware-attributes").glob("*/attributes/*/current_value"))
+        return {"familia":family,"atributos_visiveis":len(attrs),
+                "com_opcoes":sum((p.parent/"possible_values").is_file() for p in attrs),
+                "capsulas_expostas":len(list(Path("/sys/firmware/efi/esrt/entries").glob("entry*")))}
+
     if name=="smart":
         return recovery.health()
     if name == "uefi":
@@ -113,7 +133,7 @@ def collect(name):
     if name == "instalado":
         return offline()
     if name == "ferramentas":
-        return {k:{x:bool(shutil.which(x,path="/usr/sbin:/usr/bin:/sbin:/bin"))
+        return {k:{x:bool(shutil.which(x,path=TOOLS_PATH))
                    for x in v.split()} for k,v in TOOLS.items()}
     if name == "energia":
         temps=[n/1000 for p in Path("/sys/class/thermal").glob("thermal_zone*/temp")
@@ -177,18 +197,20 @@ def report():
 def panel():
     favorites=set()
     while True:
-        print("\n  LAZARUS OS   //   BANCADA   •   somente leitura")
+        print("\n  LAZARUS OS   //   BANCADA   •   sondas e ações locais")
         for key,label in CATALOG.items():
             print(" *" if key in favorites else "  ",f"{key:13}",label)
         print("  ?texto buscar   +nome favorito   * favoritos   exportar")
-        print("  oficina   bootnext   resgate   0 voltar")
+        print("  oficina   bootnext   resgate   perfis   0 voltar")
         key=input("  Bancada > ").strip().lower()
         if key in ("","0"):
             return
         if key.startswith("+") and key[1:] in CATALOG:
             favorites.symmetric_difference_update([key[1:]])
             continue
-        if key=="resgate":
+        if key=="perfis":
+            foreign.manual()
+        elif key=="resgate":
             recovery.acquire()
         elif key=="bootnext":
             nextboot.manual()

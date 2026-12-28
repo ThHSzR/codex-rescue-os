@@ -1,0 +1,82 @@
+{
+  "btrfs-progs": {
+    "Filename": "pool/main/b/btrfs-progs/btrfs-progs_6.14-1_amd64.deb",
+    "SHA256": "ae3ab86d467b8b765ea1ea3e264c11a07a6f8a73e6b3df665c787d45b9b3491f",
+    "Version": "6.14-1"
+  },
+  "dosfstools": {
+    "Filename": "pool/main/d/dosfstools/dosfstools_4.2-1.2_amd64.deb",
+    "SHA256": "628551496a02e80eee83054b9c696b06ba8177159bf0afe9a5b4ab2fb94b1b41",
+    "Version": "4.2-1.2"
+  },
+  "exfatprogs": {
+    "Filename": "pool/main/e/exfatprogs/exfatprogs_1.2.9-1+deb13u1_amd64.deb",
+    "SHA256": "b48c77643a13fa6e33d362b993a251c6528cfec158b772b1d115df59117be32f",
+    "Version": "1.2.9-1+deb13u1"
+  },
+  "gddrescue": {
+    "Filename": "pool/main/g/gddrescue/gddrescue_1.29-1_amd64.deb",
+    "SHA256": "c19d45f14e11d28f8e87f3ac2e22cef57b0995ffe354e260f26230695a420f03",
+    "Version": "1.29-1"
+  },
+  "gdisk": {
+    "Filename": "pool/main/g/gdisk/gdisk_1.0.10-2_amd64.deb",
+    "SHA256": "a64944b38e8477bf23b9a0ffb6fc653c8847facb1f851864b1a5c40a931456d2",
+    "Version": "1.0.10-2"
+  },
+  "grub-common": {
+    "Filename": "pool/main/g/grub2/grub-common_2.12-9+deb13u4_amd64.deb",
+    "SHA256": "bb246af29765f5e96d27291f473995eb251ff8485320df9ef9fff565a563deec",
+    "Version": "2.12-9+deb13u4"
+  },
+  "libefiboot1t64": {
+    "Filename": "pool/main/e/efivar/libefiboot1t64_38-3.1+deb13u1_amd64.deb",
+    "SHA256": "87d3bb9728ec06ea22068380d3df4d13b20177a27133f124609fbf0c4202c9ed",
+    "Version": "38-3.1+deb13u1"
+  },
+  "libefivar1t64": {
+    "Filename": "pool/main/e/efivar/libefivar1t64_38-3.1+deb13u1_amd64.deb",
+    "SHA256": "cd7fa94e5f7487ecbe0cf3e9e4289497d7164130644695fa8bb8a3997f77441b",
+    "Version": "38-3.1+deb13u1"
+  },
+  "libfuse3-4": {
+    "Filename": "pool/main/f/fuse3/libfuse3-4_3.17.2-3_amd64.deb",
+    "SHA256": "92e2d521ff872755a13aa69dba7b24025a7dc0f0f5aa708c9a86cd3565f570da",
+    "Version": "3.17.2-3"
+  },
+  "liblzo2-2": {
+    "Filename": "pool/main/l/lzo2/liblzo2-2_2.10-3+b1_amd64.deb",
+    "SHA256": "f3032201fe2928a87e13f05ce256ff3ac2a7860c7e594dc51ae6d7348a4466ce",
+    "Version": "2.10-3+b1"
+  },
+  "libntfs-3g89t64": {
+    "Filename": "pool/main/n/ntfs-3g/libntfs-3g89t64_2022.10.3-5+deb13u3_amd64.deb",
+    "SHA256": "eac375d5e7b0c0a4bfba7f228218e61296362bd19f2851a48f292ec417a6d690",
+    "Version": "1:2022.10.3-5+deb13u3"
+  },
+  "libparted2t64": {
+    "Filename": "pool/main/p/parted/libparted2t64_3.6-5+deb13u1_amd64.deb",
+    "SHA256": "aaf7487a40f3efe00274dd65b9fab3b6373535ceb8394ea7fc0c80a3ccad39a8",
+    "Version": "3.6-5+deb13u1"
+  },
+  "libreiserfscore0t64": {
+    "Filename": "pool/main/r/reiserfsprogs/libreiserfscore0t64_3.6.27-9_amd64.deb",
+    "SHA256": "138245c2abc72dc0428328da0a5991cae176d51b20552a313f566ccbca7f8a98",
+    "Version": "1:3.6.27-9"
+  },
+  "ntfs-3g": {
+    "Filename": "pool/main/n/ntfs-3g/ntfs-3g_2022.10.3-5+deb13u3_amd64.deb",
+    "SHA256": "2e2f42d3051f5ddd6f5c0d449543f23fc0e3fc4631a8a82207dfaab9213bdfaa",
+    "Version": "1:2022.10.3-5+deb13u3"
+  },
+  "parted": {
+    "Filename": "pool/main/p/parted/parted_3.6-5+deb13u1_amd64.deb",
+    "SHA256": "7ede0fb6719dc38e76a9c94786035fe9aa46a5abf22a186b64183c673f172b5b",
+    "Version": "3.6-5+deb13u1"
+  },
+  "testdisk": {
+    "Filename": "pool/main/t/testdisk/testdisk_7.2-0.1_amd64.deb",
+    "SHA256": "3479bf5ab228ee0f773a5e3b0b0bc193cec777a0ef836bc066c5592adbee38aa",
+    "Version": "7.2-0.1"
+  }
+}

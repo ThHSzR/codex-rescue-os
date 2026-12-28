@@ -12,9 +12,12 @@ import time
 
 from rescue_os.core import append_audit
 
+TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin")
+
+
 ROOT = Path.home()/".local/state/rescue-os/oficina"
 LOG = ROOT.parent/"audit.jsonl"
-TARGET = {"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4"}
+TARGET = {"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
 LIMIT = 256 * 1024**2
 
 
@@ -50,7 +53,7 @@ def sha(data):
 
 def cmd(*args,stdin=None,allowed=(0,)):
     result=subprocess.run(args,input=stdin,capture_output=True,timeout=45,
-                          env={"PATH":"/usr/sbin:/usr/bin:/sbin:/bin","LC_ALL":"C"})
+                          env={"PATH":TOOLS_PATH,"LC_ALL":"C"})
     check(result.returncode in allowed, f"{args[0]} retornou {result.returncode}")
     return result.stdout
 
@@ -84,6 +87,34 @@ def inspect(action):
     return stamp
 
 
+CHECKS = {
+    "fat": ("fsck.fat","-n"), "ext4": ("e2fsck","-fn"),
+    "ntfs": ("ntfsfix","-n"), "exfat": ("fsck.exfat","-n"),
+    "xfs": ("xfs_repair","-n","-f"), "btrfs": ("btrfs","check","--readonly")
+}
+
+
+def scan():
+    private()
+    results={}
+    for fs,argv in CHECKS.items():
+        name="volume."+fs
+        try:
+            data=read(name)
+            with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+                path=Path(folder)/"volume"
+                save(path,data)
+                cmd(*argv,str(path))
+                check(path.read_bytes()==data,"Verificador alterou a cópia temporária")
+            results[fs]="verificador retornou zero"
+        except FileNotFoundError:
+            if (ROOT/name).exists():
+                results[fs]="ferramenta ausente"
+        except (OSError,ValueError,subprocess.SubprocessError):
+            results[fs]="falha ou estado inconclusivo"
+    return results or {"indisponivel":"nenhuma imagem na oficina"}
+
+
 def offers():
     plans={}
     for action in TARGET:
@@ -100,6 +131,12 @@ def transform(action,path,stamp):
         check(sha(source)==stamp["origem"] and b"menuentry" in source,"Backup inválido")
         path.write_bytes(source)
         cmd("grub-script-check",str(path))
+    elif action in ("fat","exfat"):
+        tool=CHECKS[action][0]
+        cmd(tool,"-a" if action=="fat" else "-p",str(path),allowed=(0,1))
+        cmd(tool,"-n",str(path))
+        detected=cmd("blkid","-p","-o","value","-s","TYPE",str(path)).strip()
+        check(detected==(b"vfat" if action=="fat" else b"exfat"),"Sistema de arquivos divergente")
     elif action=="ext":
         cmd("e2fsck","-fp",str(path),allowed=(0,1))
         cmd("e2fsck","-fn",str(path))
@@ -150,7 +187,7 @@ def commit(action,stamp,confirm=input,undo=None):
     code=secrets.token_hex(4)
     started=time.monotonic()
     print("Somente arquivo de trabalho",path,"\n",stamp)
-    print("Restaurar "+undo if undo else {"grub":"Substituir configuração pela cópia revisada",
+    print("Restaurar "+undo if undo else {"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
           "gpt":"Mover partição e limpar os setores de origem na cópia",
           "ext":"Corrigir sistema ext na cópia com e2fsck -p"}[action])
     answer=confirm(f"Digite {code} para autorizar ou Enter para cancelar > ")
@@ -187,9 +224,9 @@ def commit(action,stamp,confirm=input,undo=None):
 def manual():
     private()
     print("Arquivos de trabalho em",ROOT)
-    print("grub.cfg + grub.cfg.good | disk.img + setor.txt | volume.ext4")
+    print("grub.cfg + grub.cfg.good | disk.img + setor.txt | volume.ext4, .fat, .exfat")
     print("Somente cópias. Nenhum disco físico será atualizado.")
-    choice=input("grub, gpt, ext ou voltar <ação> <checkpoint> > ").split()
+    choice=input("grub, gpt, ext, fat, exfat ou voltar <ação> <checkpoint> > ").split()
     if len(choice)==1 and choice[0] in TARGET:
         commit(choice[0],inspect(choice[0]))
     elif len(choice)==3 and choice[0]=="voltar" and choice[1] in TARGET:

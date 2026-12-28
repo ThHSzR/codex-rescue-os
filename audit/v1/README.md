@@ -35,6 +35,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 23 | Secure Boot permaneceu ativo no Linux? | [Variáveis EFI e lockdown](23-secure-boot.md) |
 | 24 | O Kingston chega ao chat sem Enter? | [Fênix e boot direto](24-direct.md) |
 | 25 | Quais operações da bancada já funcionam? | [Bancada e oficina](25-bancada.md) |
+| 26 | Como recuperar perfis e retomar imagens? | [Recuperação nativa e ferramentas](26-recuperacao.md) |
 
 ## Como conferir
 
