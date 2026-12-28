@@ -28,6 +28,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 16 | Como abrir a página oficial no celular? | [Login por QR](16-login-qr.md) |
 | 17 | A prévia é legível no console do Kingston? | [Ensaio de QR no Live](17-qr-kingston.md) |
 | 18 | Como o Live entra no chat após o GRUB? | [Console e mascote](18-console.md) |
+| 19 | O que aparece antes da persistência? | [Carregamento no initramfs](19-loading.md) |
 
 ## Como conferir
 
