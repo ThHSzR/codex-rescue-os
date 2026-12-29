@@ -16,6 +16,8 @@ A bancada deve substituir o WinPE com ferramentas executadas no Lazarus OS. O Wi
 
 - [x] Exercitar a bancada pelo Kingston e testar a [recuperação da GPT em cópias](audit/v1/27-laboratorio.md).
 
+- [x] Verificar a execução do [carregador EFI restaurado](audit/v1/28-boot.md) em OVMF isolado.
+
 ## Próxima validação
 
 | Prioridade | Trabalho | Como encerrar |

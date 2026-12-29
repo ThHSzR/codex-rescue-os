@@ -114,5 +114,10 @@ if __name__=="__main__":
         }
         MODULES=["partition",*OLD]
         del sys.argv[1]
+    elif sys.argv[1:2]==['--from-stage27']:
+        BACKUP=ROOT/"work/bench28-backup"
+        OLD={'bench': 'e1083bab015a86f311cc80d90a003a68f8f7c089c00319308bc5cf279c9d63e6', 'planner': 'e41f10befee1640aa1a1f6f8d7579a4283d986634372e4e3f48fcff8cb7351b0', 'workshop': '05bdfca087f98609d1a9e136dd5fe770c2e427249548d74f12201df319a8c370'}
+        MODULES=["bootlab","bootfiles",*OLD]
+        del sys.argv[1]
     require(len(sys.argv)==2)
     main(sys.argv[1])

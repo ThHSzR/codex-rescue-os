@@ -47,3 +47,7 @@ Manter iguais os privilégios, as ações disponíveis, os requisitos de autoriz
 - **Recursos** — registrar CPU, pico de RAM, tokens, custo, duração e origem da medição. Use indisponível para dados ausentes.
 
 Relate diferenças entre condições por cenário. Identifique efeitos de aprendizagem, latência, cache, limitações térmicas e mudanças de modelo. Uma melhora em um cenário dirigido não estabelece superioridade geral.
+
+### Decisão sobre o espelho GPT
+
+O [laboratório da etapa 28](../../audit/v1/28-boot.md) oferece os modos manual, script e codex sobre os mesmos dois estados de assinatura. A ordem é aleatória e as evidências não identificam o cenário por nome. Trata-se de um exercício de decisão com executor compartilhado e aprovação simulada. Não use o número de escolhas nesse exercício como medida de todas as intervenções em campo. Reserve falhas inéditas para a avaliação.

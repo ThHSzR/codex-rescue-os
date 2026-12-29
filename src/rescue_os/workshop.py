@@ -12,16 +12,16 @@ import time
 
 from rescue_os.core import append_audit
 if __package__:
-    from . import partition
+    from . import partition, bootfiles
 else:
-    import partition
+    import partition, bootfiles
 
 TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin")
 
 
 ROOT = Path.home()/".local/state/rescue-os/oficina"
 LOG = ROOT.parent/"audit.jsonl"
-TARGET = {**dict.fromkeys(partition.ACTIONS,"disk.img"),"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
+TARGET = {**bootfiles.FILES,**dict.fromkeys(partition.ACTIONS,"disk.img"),"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
 LIMIT = 256 * 1024**2
 
 
@@ -78,6 +78,10 @@ def inspect(action):
     check(action in TARGET,"Operação desconhecida")
     data=read(TARGET[action])
     stamp={"alvo":sha(data)}
+    if action in bootfiles.FILES:
+        source=read(TARGET[action]+".good")
+        check(source!=data,"Arquivos já são iguais")
+        stamp.update(origem=sha(source),**bootfiles.validate(action,source))
     if action in partition.ACTIONS:
         stamp.update(partition.plan(action,ROOT/TARGET[action],data,read,cmd))
     if action=="grub":
@@ -132,6 +136,14 @@ def offers():
 
 
 def transform(action,path,stamp):
+    if action in bootfiles.FILES:
+        source=read(TARGET[action]+".good")
+        check(sha(source)==stamp["origem"],"Backup alterado")
+        bootfiles.validate(action,source)
+        path.write_bytes(source)
+        bootfiles.external(action,path,cmd)
+        check(path.read_bytes()==source,"Cópia divergente")
+        return
     if action in partition.ACTIONS:
         return partition.apply(action,path,stamp,cmd)
     if action=="grub":
@@ -209,7 +221,7 @@ def commit(action,stamp,confirm=input,undo=None):
     code=secrets.token_hex(4)
     started=time.monotonic()
     print("Somente arquivo de trabalho",path,"\n",stamp)
-    print("Restaurar "+undo if undo else {**partition.ACTIONS,"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
+    print("Restaurar "+undo if undo else {**partition.ACTIONS,**dict.fromkeys(bootfiles.FILES,"Substituir cópia pelo backup .good revisado. Confira origem e compatibilidade."),"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
           "gpt":"Mover partição e limpar os setores de origem na cópia",
           "ext":"Corrigir sistema ext na cópia com e2fsck -p"}[action])
     answer=confirm(f"Digite {code} para autorizar ou Enter para cancelar > ")
@@ -267,6 +279,7 @@ def manual():
     print("Somente cópias. Nenhum disco físico será atualizado.")
     print("disk.img • novagpt ou novambr exigem imagem vazia. recuperargpt usa o espelho.")
     print("gpt e mbr usam setor.txt. ampliar usa tamanho.txt (tamanho final em setores).")
+    print("Backup revisado com sufixo .good",bootfiles.FILES)
     choice=input("Ação ("+", ".join(TARGET)+") ou voltar <ação> <checkpoint> > ").split()
     if len(choice)==1 and choice[0] in TARGET:
         commit(choice[0],inspect(choice[0]))

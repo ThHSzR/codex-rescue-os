@@ -34,6 +34,8 @@ TOOLS = {
     "offline": "journalctl systemctl chroot clamscan sha256sum",
 }
 CATALOG = {
+    "volumes": "LVM, RAID, LUKS, BitLocker, discos ausentes e dependências ativas",
+    "redelocal": "DHCP, rotas padrão, DNS e vizinhos em falha, sem tráfego ativo",
     "sistema": "Windows e Linux offline, BCD, registro, hibernação, EFI, kernels e fstab",
     "fabricante": "DMI e parâmetros de firmware expostos pelo driver do fabricante",
     "imagens": "verificação offline de cópias FAT, exFAT, Btrfs, XFS, NTFS e ext",
@@ -109,7 +111,48 @@ def command(*argv):
                           timeout=6, env={"PATH":TOOLS_PATH,"LC_ALL":"C"}).stdout
 
 
+def volumes(rows,sysroot=Path("/sys/class/block")):
+    signatures=("LVM2_member","linux_raid_member","crypto_LUKS","BitLocker")
+    result={sig:sum(r.get("fstype")==sig for r in rows) for sig in signatures}
+    layers=[]
+    for dev in sorted(sysroot.iterdir()):
+        if not re.fullmatch(r"(md|dm-)\d+",dev.name):
+            continue
+        if (dev/"md").is_dir():
+            degraded=number(dev/"md/degraded")
+            expected=number(dev/"md/raid_disks")
+            layers.append({"tipo":"md","previstos":expected,"degradado":degraded,
+                           "membros_falhos":sum("faulty" in p.read_text().strip().split(",")
+                            for p in (dev/"md").glob("dev-*/state"))})
+        elif (dev/"dm/uuid").is_file():
+            family=(dev/"dm/uuid").read_text().split("-",1)[0]
+            layers.append({"tipo":family if family in ("LVM","CRYPT") else "dm",
+                           "suspenso":number(dev/"dm/suspended")})
+        else:
+            continue
+        layers[-1]["dependencias"]=len(list((dev/"slaves").iterdir()))
+        layers[-1]["somente_leitura"]=number(dev/"ro")
+        if len(layers)>=64:
+            break
+    result["camadas"]=layers
+    return result
+
+
 def collect(name):
+    if name=="volumes":
+        rows=json.loads(command("lsblk","-Jl","-o","TYPE,FSTYPE"))["blockdevices"]
+        return volumes(rows)
+    if name=="redelocal":
+        routes=json.loads(command("ip","-j","route","show","table","main"))
+        addresses=json.loads(command("ip","-j","address","show"))
+        neighbors=json.loads(command("ip","-j","neigh","show"))
+        return {"rotas_padrao_ipv4":sum(r.get("dst")=="default" for r in routes),
+                "rotas_dhcp":sum(r.get("protocol")=="dhcp" for r in routes),
+                "enderecos_globais":sum(a.get("scope")=="global" for r in addresses
+                                        for a in r.get("addr_info",[])),
+                "vizinhos_falhos":sum("FAILED" in r.get("state",[]) for r in neighbors),
+                "dns_configurados":sum(s.strip().startswith("nameserver ")
+                    for s in Path("/etc/resolv.conf").read_text().splitlines())}
     if name=="sistema":
         return foreign.inspect()
     if name=="imagens":

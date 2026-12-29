@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     if not firmware_test:
                         send('sendkey ret')
                     start = time.monotonic()
-                    while time.monotonic()-start < (240 if os.getenv("RESCUE_BENCH_TEST")=="1" else 115 if firmware_test else 100):
+                    while time.monotonic()-start < (int(os.getenv("RESCUE_BOOT_WAIT","240")) if os.getenv("RESCUE_BENCH_TEST")=="1" else 115 if firmware_test else 100):
                         send('screendump '+str(frame))
                         digest = hashlib.sha256(frame.read_bytes()).digest()
                         if digest != previous:
@@ -102,7 +102,7 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                     if firmware_test and os.getenv("RESCUE_BENCH_TEST")=="1":
                         keys("7")
                         shot("bench")
-                        for item in ("sistema", "placa", "imagens"):
+                        for item in ("sistema", "placa", "imagens", "volumes", "redelocal"):
                             keys(item)
                             shot("bench-"+item)
                             keys("")
@@ -139,6 +139,10 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                             keys('od -An -tu1 -j4 '+variable+'-*')
                         keys('cat /sys/kernel/security/lockdown')
                         shot('secure-state')
+                        if os.getenv("RESCUE_BENCH_TEST")=="1":
+                            keys("cd")
+                            keys("python3 .rescue/bootlab.py")
+                            shot("bootlab")
                     send('system_powerdown')
                     try:
                         p.wait(timeout=25 if firmware_test else 15)

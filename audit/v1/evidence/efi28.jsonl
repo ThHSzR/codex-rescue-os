@@ -1,0 +1,3 @@
+{"phase": "missing_loader", "result": "firmware", "expected": "firmware"}
+{"phase": "repaired", "result": "marker", "expected": "marker"}
+{"phase": "broken_again", "result": "firmware", "expected": "firmware"}
