@@ -43,3 +43,4 @@
 {"data":"2026-12-28","evento":"boot_direto_fenix","origem":"Kingston","bios":"ok","uefi":"ok","SecureBoot":1,"SetupMode":0,"lockdown":"integrity","teclas_antes_do_chat":0,"acpi":[0,0],"delta_setores_escritos_durante_testes":0}
 {"data":"2026-12-28","evento":"bancada","modulos_verificados":7,"entrada":"USB com Python do host","eventos_validos":2,"testes_ok":83,"omitidos":1,"nvram":"simulada","boot_novo":false}
 {"data":"2026-12-28","evento":"recuperacao_nativa","modulos":5,"executaveis":23,"manifesto":70,"eventos_validos":3,"boot":"udisks_timeout","testes_publicos_ok":90,"omitido_repetido_localmente":"ok"}
+{"data":"2026-12-28","evento":"bancada_kingston","uefi_secure_etapa26":"ok","legacy_etapa27":"ok","lancadores":"falha_relativa_corrigida","grub_script_check":"ok","ddrescue_cmp":"ok","escrita_vm_setores":0,"gpt_restauradas":3,"gpt_recusadas":3,"ssh":"loopback","testes_com_iso":100}

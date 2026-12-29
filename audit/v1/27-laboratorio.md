@@ -74,3 +74,19 @@ Após desmontar e remontar somente para leitura, `pack_install.py verify` confir
 `python3 scripts/console/pack_lab.py` usa os pacotes das etapas 26 e 27 em diretório temporário. A atualização, o retorno ao manifesto anterior e a recusa de um lançador adulterado passaram. O laboratório dispensa acesso ao pendrive.
 
 **Regressão final.** Na árvore de publicação, com a ISO local e as dependências no PATH, `make test` passou em 100 testes em 87,401 s, sem omissões. Inclui oferta de reparo por provedor simulado sem escrita na proposta, recusa de GPT com GUIDs divergentes e CRCs válidos, recusa de ampliação até os setores da GPT secundária, testes de retorno e regressão do lançador. Os seis experimentos GPT foram executados fora da VM.
+
+## Repetição Legacy com pacote atualizado
+
+O UDisks abriu novamente o Kingston físico. Nos dois ensaios Legacy a espera fixa do roteiro foi reduzida de 240 a 160 segundos antes da interação. O boot sem Enter chegou ao [chat ABNT2](evidence/bios27-chat.png). O menu 7 abriu a [bancada](evidence/bios27-bench.png). A opção sistema indicou [ausência de alvo montado](evidence/bios27-bench-sistema.png), placa mostrou [dados virtuais](evidence/bios27-bench-placa.png) e imagens identificou [oficina vazia](evidence/bios27-bench-imagens.png). A opção 1 produziu [diagnóstico local](evidence/bios27-local-diagnosis.png).
+
+Após selecionar teclado US apenas no overlay e abrir o terminal, a [execução relativa](evidence/bios27-toolkit.png) identificou GNU ddrescue 1.29 e GPT fdisk 1.0.10. Em /home/user/.rescue/toolkit/bin, os comandos seguintes produziram [grub-ok e copy-ok](evidence/bios27-toolkit-test.png).
+
+```bash
+./grub-script-check /run/live/medium/boot/grub/grub.cfg && echo grub-ok
+./ddrescue -q -n /etc/os-release /tmp/copy /tmp/map
+./ddrescuelog -D /tmp/map && cmp /etc/os-release /tmp/copy && echo copy-ok
+```
+
+O primeiro comando verifica sintaxe. A inicialização Legacy usa ISOLINUX. A cópia foi verificada com o mapa concluído e comparação byte a byte. Saída ACPI 0. Antes e depois do boot, os contadores de setores escritos permaneceram em 703052 no dispositivo e 669568, 4 e 33480 nas partições. A troca de pacote entre ensaios alterou somente o contador da terceira partição e o agregado. Não houve repetição Secure Boot após a troca do pacote. Os comandos de alteração de partições foram avaliados em cópias no laboratório, fora do convidado.
+
+**Roteiro do README sem ISO.** A primeira execução de make test no verificador do manual terminou com erro 1. A saída truncada não permitiu determinar a causa. Uma repetição do controlador recebeu sinal 15. O teste isolado passou em seguida e a nova execução completa dos quatro blocos Bash do laboratório passou com cota de 16%. A suíte descobriu 100 casos, executou 99 com sucesso e omitiu apenas test_release_image por ausência da ISO. O log novo conteve um evento válido e a tentativa de escrita bruta foi bloqueada. Também foram conferidos os destinos locais e âncoras do README e a leitura de dez imagens. A falha inicial não foi reproduzida.

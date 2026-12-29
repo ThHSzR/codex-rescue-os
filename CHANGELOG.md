@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Repetição Legacy no Kingston com cópia comparada byte a byte. [Capturas do terminal](docs/galeria.md).
 - Corrigidos os lançadores relativos dos 23 utilitários. Ensaio de transferência por SSH com chave e verificação de integridade em loopback.
 - Oficina de imagens com criação GPT e MBR, realinhamento MBR, ampliação e recuperação da GPT. [Testes, checkpoints e limites](audit/v1/27-laboratorio.md).
 - Bancada com verificação offline Linux e Windows, perfis, retomada de imagens e 23 programas no Kingston. [Evidências](audit/v1/26-recuperacao.md).

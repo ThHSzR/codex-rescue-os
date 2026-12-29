@@ -42,3 +42,11 @@ Registro histórico da [integração do chat](../audit/v1/08-chat.md). A VM esta
 A captura é da [etapa 12](../audit/v1/12-laboratorio-usb.md), com cópia de `/etc` em RAM. Os dois eventos `verified` correspondem à aplicação e ao desfazer. O evento `rolled_back` identifica a reversão automática após falha. A última linha permite comparar o conteúdo com a referência.
 
 Na [repetição da etapa 14](../audit/v1/evidence/ui-overlay-live.txt), o controlador exigiu o OverlayFS original e confirmou o hash restaurado. O registro serial é a evidência dessa repetição.
+
+## Bancada no Kingston após a atualização dos lançadores
+
+[![Bancada do Lazarus OS em Legacy](../audit/v1/evidence/bios27-bench.png)](../audit/v1/27-laboratorio.md)
+
+O ensaio abriu o menu 7, consultou a placa virtual e voltou ao diagnóstico local. Sem volume offline anexado, o sistema informou a ausência do alvo. A [comparação no terminal](../audit/v1/evidence/bios27-toolkit-test.png) verificou a cópia com ddrescuelog e cmp.
+
+[Erro antes da atualização](../audit/v1/evidence/bios27-before.png) · [Versões após o reparo](../audit/v1/evidence/bios27-toolkit.png) · [Secure Boot antes da atualização](../audit/v1/evidence/uefi27-secure.png)
