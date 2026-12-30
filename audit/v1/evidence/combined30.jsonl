@@ -1,0 +1,5 @@
+{"phase": "failed_mount", "markers": ["LAZARUS-MOUNT-FAILED", "LAZARUS-HTTP-FAILED", "LAZARUS-NAME-FAILED"], "control_ok": true, "passed": true}
+{"phase": "mount_only", "markers": ["LAZARUS-MOUNT-OK", "LAZARUS-HTTP-OK", "LAZARUS-NAME-FAILED"], "control_ok": true, "passed": true}
+{"phase": "both_repaired", "markers": ["LAZARUS-MOUNT-OK", "LAZARUS-HTTP-OK", "LAZARUS-NAME-OK"], "control_ok": true, "passed": true}
+{"phase": "hosts_rollback", "markers": ["LAZARUS-MOUNT-OK", "LAZARUS-HTTP-OK", "LAZARUS-NAME-FAILED"], "control_ok": true, "passed": true}
+{"phase": "rolled_back", "markers": ["LAZARUS-MOUNT-FAILED", "LAZARUS-HTTP-FAILED", "LAZARUS-NAME-FAILED"], "control_ok": true, "passed": true}

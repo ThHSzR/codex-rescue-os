@@ -27,8 +27,9 @@ d66f06a87dd3cdfaf1e4619da364396b463a71850b792c735214bf9df39a0a5c  ./26-recuperac
 6efcca238fe704de15f5a1aae8ec4ca5dfa649538ed50d84556c4e1a57c2bf4a  ./27-laboratorio.md
 93804f7ce4f734e8875b40ed3c3f185e8bf7ef3bffbcda06020a28b6dd3f1ebb  ./28-boot.md
 f80b44556a95b638d270b1913244a15acce3605a7067c9cc47abc23e54966ba8  ./29-triagem.md
-c05da501578d2601ac1d86dbc6d687f9ed8215ec0e51f61e6a40fc1ede2136ec  ./README.md
-5d120d5dc78b6c424781e3ffa23834b4a9d2719ec8d3d11733a6cd07581cef5c  ./eventos.jsonl
+e18c15ecd38d57d395244c20078aec13d423420e6f50ca57f3e3cf0cfb3c30a0  ./30-esp.md
+272efe6b00b3d6a19d735ff441420bed706b18f41bb920a2e1057e460f7ee34a  ./README.md
+e6fea3a715c280e3522b119da1b6fa6e5d14dcc326d5677f1d999a85344ff922  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d01f171f10f75b846688a4b96a384f20524cbe0048303c2123c4a2afca7d0771  ./evidence/bios27-before.png
 a10e380d8ba3d6dff860f55e9f4406a8be3709ffd7cd2b247e87e291b4b579b7  ./evidence/bios27-bench-imagens.png
@@ -47,6 +48,7 @@ f8dca982198c92e886cac7aece0391c7e02edfb993da5fda972012ea03321e74  ./evidence/cha
 3df6f4114d3896e16c0078328b36537d9ebd6ba4a10fbb1c4c821ee9effe8cd7  ./evidence/chat-uefi-investigation.png
 064e1dbf78ea732ed59686b5b551601192e50123d1b7cf2261247ae0bc61012a  ./evidence/chat-uefi-menu-diagnostic.png
 df4e9debe5765233e2a466a3c84335435034bd7ca7f9fe2129e1d4cb5289b5ba  ./evidence/chat-uefi-offline.png
+a4a53efce54f3c789826dd43c7560bad9272b7908882fb01aa3350552184cb65  ./evidence/combined30.jsonl
 99801537ff00c3ca63f1c55cf6298a4a60b098c334fdf223c8d5531763972e35  ./evidence/compare28.jsonl
 17a09e73d3faf2498fe40349d6227b693535b62ca971d5e138d557bbddd35ad8  ./evidence/console-chat.png
 e5615d37ba2d21bfdf3f471f2f6a5909cb60159cc1f5c5dd8938a531f822eebe  ./evidence/console-start.png
@@ -55,6 +57,8 @@ cf49fbc403ba9b4404638e9547c9a1492f57295951fa3d55306c0366fd146330  ./evidence/dir
 7326fc98cc739fc60927b69e024b32aee1c2a7e4196d83f7a2a31e5cbf03615d  ./evidence/direct-uefi-console-tools.png
 85db3829ad8976ac0d101b24e86c71b93f32206abcbf19cd6d43bcac20cbdd04  ./evidence/direct-uefi-local-diagnosis.png
 d62d31ba45a9cb1c23338bba59516c0b97cdb3cc8852141938444e6a3ced8e9b  ./evidence/efi28.jsonl
+d62d31ba45a9cb1c23338bba59516c0b97cdb3cc8852141938444e6a3ced8e9b  ./evidence/efi30.jsonl
+12326c623909067fa421e3e97263d9810351956ba373d475afd03bb1341f1c28  ./evidence/esp30.jsonl
 5057745fbe09b196775c148cfdcd7d49d5c8a0be070505bfa92371542eec68da  ./evidence/gpt27.jsonl
 e7e0effd222a2216697b9165374e3609c92d90d157cb18ba14c0c2dcd5d07d11  ./evidence/install-usb.log
 420f699c0324d5871caa3b74a7fb61d545f6a839d69d6bc1399e62938b2f7683  ./evidence/keyboard-tests.txt

@@ -55,3 +55,7 @@ O [laboratório da etapa 28](../../audit/v1/28-boot.md) oferece os modos manual,
 ### Montagem e serviço no Linux sintético
 
 A [etapa 29](../../audit/v1/29-triagem.md) testa o efeito do fstab em três partidas independentes. O arquivo de controle deve permanecer íntegro. Exigir montagem e resposta HTTP na fase reparada, além da reprodução dos sintomas antes e depois da reversão. Este ensaio não mede inicialização completa de uma distribuição instalada.
+
+### Falhas simultâneas e ausência de ESP
+
+Nos [ensaios da etapa 30](../../audit/v1/30-esp.md) registre cada estado intermediário. Uma resposta HTTP por IP, por si só, não comprova a resolução de localhost. No caso da ESP, diferencie execução do carregador e inicialização de um sistema completo. O ensaio descarta os discos e as variáveis de firmware.

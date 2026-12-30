@@ -14,7 +14,8 @@ from rescue_os import workshop
 MARKER=b"LAZARUS-EFI-RECOVERED"
 
 
-def boot(root,phase):
+def boot(root,phase,*,raw=False):
+    source=str(root/"disk.img") if raw else f"fat:ro:{root}/fat"
     firmware=Path("/usr/share/OVMF")
     nvram=root/(phase+".fd")
     shutil.copyfile(firmware/"OVMF_VARS_4M.fd",nvram)
@@ -24,7 +25,7 @@ def boot(root,phase):
           "-serial","file:"+str(serial),
           "-drive",f"if=pflash,format=raw,readonly=on,file={firmware}/OVMF_CODE_4M.fd",
           "-drive",f"if=pflash,format=raw,file={nvram}",
-          "-device","qemu-xhci","-drive",f"if=none,id=esp,format=raw,readonly=on,file=fat:ro:{root}/fat",
+          "-device","qemu-xhci","-drive",f"if=none,id=esp,format=raw,readonly=on,file={source}",
           "-device","usb-storage,drive=esp,bootindex=1"]
     started=time.monotonic()
     with subprocess.Popen(args,stdout=subprocess.DEVNULL) as vm:

@@ -1,0 +1,3 @@
+{"phase": "missing_esp", "result": "firmware", "control": true, "occupied_rejected": true}
+{"phase": "restored_esp", "result": "marker", "control": true, "occupied_rejected": true}
+{"phase": "rollback", "result": "firmware", "control": true, "occupied_rejected": true}

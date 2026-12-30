@@ -46,3 +46,4 @@
 {"data":"2026-12-28","evento":"bancada_kingston","uefi_secure_etapa26":"ok","legacy_etapa27":"ok","lancadores":"falha_relativa_corrigida","grub_script_check":"ok","ddrescue_cmp":"ok","escrita_vm_setores":0,"gpt_restauradas":3,"gpt_recusadas":3,"ssh":"loopback","testes_com_iso":100}
 {"data":"2026-12-28","evento":"boot_kingston_28","modulos":5,"secure_boot":1,"setup_mode":0,"lockdown":"integrity","escrita_vm_setores":0,"acpi":0,"bootlab":["fstab","entrada"],"testes":110,"comparacao_real_ia":false}
 {"data":"2026-12-30","evento":"laboratorio_linux_29","testes":117,"partidas_linux":3,"controle_preservado":true,"ssh_loopback":true,"quarentena":"amostra_inerte","boot_kingston_etapa29":"pendente"}
+{"data":"2026-12-30","evento":"esp_e_falhas_simultaneas","partidas_esp":3,"regressao_efi":3,"partidas_linux_combinado":5,"controle_preservado":true,"udisks_openforbackup":"timeout","kingston_verificados":[12,70],"testes":117}

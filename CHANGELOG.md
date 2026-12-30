@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Laboratório de reconstrução de uma ESP ausente em GPT sintética e diagnóstico de falhas simultâneas no Linux. [Etapa 30](audit/v1/30-esp.md).
 - Triagem por SHA-256, isolamento reversível em cópia e exportação SSH com comando fixo por chave. [Etapa 29](audit/v1/29-triagem.md).
 - Oficina com restauração de seis tipos de arquivo de boot. Sondas de volumes e rede local. [Etapa 28](audit/v1/28-boot.md).
 - Repetição Legacy no Kingston com cópia comparada byte a byte. [Capturas do terminal](docs/galeria.md).
