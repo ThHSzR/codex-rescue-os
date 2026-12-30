@@ -51,3 +51,7 @@ Relate diferenças entre condições por cenário. Identifique efeitos de aprend
 ### Decisão sobre o espelho GPT
 
 O [laboratório da etapa 28](../../audit/v1/28-boot.md) oferece os modos manual, script e codex sobre os mesmos dois estados de assinatura. A ordem é aleatória e as evidências não identificam o cenário por nome. Trata-se de um exercício de decisão com executor compartilhado e aprovação simulada. Não use o número de escolhas nesse exercício como medida de todas as intervenções em campo. Reserve falhas inéditas para a avaliação.
+
+### Montagem e serviço no Linux sintético
+
+A [etapa 29](../../audit/v1/29-triagem.md) testa o efeito do fstab em três partidas independentes. O arquivo de controle deve permanecer íntegro. Exigir montagem e resposta HTTP na fase reparada, além da reprodução dos sintomas antes e depois da reversão. Este ensaio não mede inicialização completa de uma distribuição instalada.

@@ -4,7 +4,7 @@ O objetivo do Lazarus OS é substituir o WinPE personalizado na bancada técnica
 
 **Bancada técnica** · Digite `/bancada` no chat ou use a opção 7 do menu. [Sondas, relatório, oficina de cópias, BootNext e limites](audit/v1/25-bancada.md) · [Recuperação de perfis e 23 utilitários](audit/v1/26-recuperacao.md) · [Boot e laboratório GPT/MBR](audit/v1/27-laboratorio.md) · [Escopo da issue 1](https://github.com/ThHSzR/lazarus-os/issues/1)
 
-[Recuperação de arquivos de boot, volumes e rede local](audit/v1/28-boot.md)
+[Recuperação de arquivos de boot, volumes e rede local](audit/v1/28-boot.md) · [Triagem, quarentena e SSH](audit/v1/29-triagem.md)
 
 [Primeiro uso](#4-primeira-sessão) · [Comandos](#5-comandos-e-teclado) · [Código](src/rescue_os/) · [Construção](#12-construção-da-imagem) · [Auditoria V1](audit/v1/README.md) · [Protocolo do TCC](docs/experiments/protocol.md)
 

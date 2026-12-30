@@ -26,8 +26,9 @@ aaa65cbd5c4f71b4fc922e0b0a8f07898fbaab27bd93f669a962ebda6d9a7344  ./25-bancada.m
 d66f06a87dd3cdfaf1e4619da364396b463a71850b792c735214bf9df39a0a5c  ./26-recuperacao.md
 6efcca238fe704de15f5a1aae8ec4ca5dfa649538ed50d84556c4e1a57c2bf4a  ./27-laboratorio.md
 93804f7ce4f734e8875b40ed3c3f185e8bf7ef3bffbcda06020a28b6dd3f1ebb  ./28-boot.md
-59393046a5a71aafd23c3881c3643027479e3868dc53f01af50c6c30420eaa86  ./README.md
-b12ca92516c387a3ab9b462f69eb8d6fc6ee7932df51b5bb7cfdc6b6489240d5  ./eventos.jsonl
+f80b44556a95b638d270b1913244a15acce3605a7067c9cc47abc23e54966ba8  ./29-triagem.md
+c05da501578d2601ac1d86dbc6d687f9ed8215ec0e51f61e6a40fc1ede2136ec  ./README.md
+5d120d5dc78b6c424781e3ffa23834b4a9d2719ec8d3d11733a6cd07581cef5c  ./eventos.jsonl
 12ed5fb5df56717aacd753b72e05b5efedc9f5f2091c361eb8a63d3387a4277d  ./evidence/bios-smoke.png
 d01f171f10f75b846688a4b96a384f20524cbe0048303c2123c4a2afca7d0771  ./evidence/bios27-before.png
 a10e380d8ba3d6dff860f55e9f4406a8be3709ffd7cd2b247e87e291b4b579b7  ./evidence/bios27-bench-imagens.png
@@ -74,6 +75,7 @@ dfffc4db32f2a11fa42d1a2873cfe8e6bae2b59f01f70d0145f24e614d4fda8b  ./evidence/leg
 12d4b98587d0825465427c4d630f0d1cdd2b590f9b5309cb5584c2b0a6249fa2  ./evidence/legacy-loading.png
 d82eba1b9e32d13d2babb5c0098b5ac5aefe25862facd72ffaa633608354e940  ./evidence/legacy-local-diagnosis.png
 b23b06320ea3134165fd5a03a01039d0aa18ac05c7052129da8bf39594c2af6e  ./evidence/legacy-menu.png
+2b4c2aa8900127d3932c581e7eac87a7234c80d4ce61d71fe9cf4dbf65a67fdd  ./evidence/linux29.jsonl
 9973dd7234c421217efe09f12d3abdd8c6dca5e8f9e1e21c45ede01c4ef9684a  ./evidence/live-login.txt
 1bf8e834953fceaf49f502714b8e27cf69957c404c4dda3673fe919b0291a31c  ./evidence/live-viewer.sha256
 c5619e56cc50c069623f666205d3595dd8b60fae4a97228d903fcc288a36f381  ./evidence/loading-live.png
@@ -117,6 +119,7 @@ cd07305cd5f8efd789733f57ff05c9117f3650d652dd142498bcd665d72a13fd  ./evidence/rep
 1509c7ae4aa1dccc36e768bceef7c0a8ff51e5898f9570b636d02eb03ae21c7e  ./evidence/secure-before.png
 63e7ac06113bc2e5f1f038fd4e841fcb0dcddae36e86ed655803c73970954dac  ./evidence/secure-direct.png
 0ef5fdddd482d269269c155cfd97ff2343037afbe809a359bcb148f33f96dac9  ./evidence/ssh27.json
+502a79f87a8dd0d625e84219b3fc71ce4360dad0114c9e3e939a0288fa873725  ./evidence/ssh29.json
 0fabfba7c8db9c76b9641849679dee8367381862ff2e52950a1a3ed3df8a7205  ./evidence/uefi-smoke.png
 5a25107ad350ecfcd3a109672278d81abfcaadb7c986a2722f74e69bc5ef63ff  ./evidence/uefi27-bench-imagens.png
 6027871dad2511e4bcd675fc3cdc5efe2ea6b3d846477c79e8ae2e8f5e069925  ./evidence/uefi27-bench-placa.png

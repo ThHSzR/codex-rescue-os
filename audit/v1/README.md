@@ -38,6 +38,7 @@ Registros de 24 a 28 de dezembro de 2026, no fuso America/Sao_Paulo. Cada etapa 
 | 26 | Como recuperar perfis e retomar imagens? | [Recuperação nativa e ferramentas](26-recuperacao.md) |
 | 27 | A bancada inicia pelo Kingston e as cópias resistem a falhas? | [Boot e laboratório de partições](27-laboratorio.md) |
 | 28 | Como recuperar arquivos de boot e testar o retorno? | [Oficina, volumes e rede](28-boot.md) |
+| 29 | Como isolar uma cópia e exportar um resumo por chave? | [Triagem e SSH](29-triagem.md) |
 
 ## Como conferir
 

@@ -143,6 +143,9 @@ with tempfile.TemporaryDirectory(dir='work') as tmp:
                             keys("cd")
                             keys("python3 .rescue/bootlab.py")
                             shot("bootlab")
+                            keys("clear")
+                            keys("python3 .rescue/remote.py")
+                            shot("ssh-lab")
                     send('system_powerdown')
                     try:
                         p.wait(timeout=25 if firmware_test else 15)

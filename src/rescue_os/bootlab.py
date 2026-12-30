@@ -19,11 +19,15 @@ def main():
     with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
         workshop.ROOT=Path(tmp)
         workshop.LOG=Path(tmp)/"audit.jsonl"
-        for key,data in [("fstab",b"UUID=sample / ext4 defaults 0 1\n"),
+        digest=workshop.sha(b"invalid")
+        (Path(tmp)/"indicadores.sha256").write_text(digest+"\n")
+        for key,data in [("quarentena",b"LAZARUS:QUARANTINE:"+digest.encode()+b"\n"),
+                         ("fstab",b"UUID=sample / ext4 defaults 0 1\n"),
                          ("entrada",b"title Test\nlinux /kernel\ninitrd /initrd.img\n")]:
             path=Path(tmp)/workshop.TARGET[key]
             path.write_bytes(b"invalid")
-            path.with_name(path.name+".good").write_bytes(data)
+            if key!="quarentena":
+                path.with_name(path.name+".good").write_bytes(data)
             stamp=workshop.inspect(key)
             def approve(prompt):
                 if workshop.ROOT!=Path(tmp) or path.parent!=Path(tmp):

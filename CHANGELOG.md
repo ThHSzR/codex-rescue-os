@@ -1,5 +1,6 @@
 # Alterações ainda sem release
 
+- Triagem por SHA-256, isolamento reversível em cópia e exportação SSH com comando fixo por chave. [Etapa 29](audit/v1/29-triagem.md).
 - Oficina com restauração de seis tipos de arquivo de boot. Sondas de volumes e rede local. [Etapa 28](audit/v1/28-boot.md).
 - Repetição Legacy no Kingston com cópia comparada byte a byte. [Capturas do terminal](docs/galeria.md).
 - Corrigidos os lançadores relativos dos 23 utilitários. Ensaio de transferência por SSH com chave e verificação de integridade em loopback.

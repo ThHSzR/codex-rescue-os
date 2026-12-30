@@ -25,7 +25,7 @@ A bancada deve substituir o WinPE com ferramentas executadas no Lazarus OS. O Wi
 | 1 | Partida direta em hardware | Registrar firmware, chegada ao chat, layout físico e retenção da preferência após reinício |
 | 2 | Persistência e modo limpo | Comparar marcadores e arquivos sensíveis antes e depois de cada modo |
 | 3 | Fim da sessão online | Verificar descarte após saída, interrupção e reinício sem credenciais remanescentes |
-| 4 | Reparos em Linux offline descartável | Reiniciar o alvo, verificar o serviço e comparar hashes de controle |
+| 4 | Reparos em distribuição Linux completa após [ensaio com initramfs sintético](audit/v1/29-triagem.md) | Reiniciar o alvo, verificar o serviço e comparar hashes de controle |
 | 5 | Acesso remoto | Testar SSH por chave em rede isolada, recusa de senha, queda e reconexão |
 | 6 | Desempenho | Medir duas portas USB, RAM em repouso e tempo de partida com o [mesmo protocolo](docs/decisions/001.md) |
 

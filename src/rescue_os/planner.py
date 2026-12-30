@@ -21,7 +21,7 @@ else:
 
 CATALOG = {
     **bench.CATALOG,
-    "oficina": "Somente cópias preparadas pelo operador. grub, fstab, entrada (systemd-boot), efi, bootmgr, bcd e initrd restauram backups .good revisados, gpt ou mbr movem, ampliar aumenta a partição, novagpt e novambr iniciam imagem vazia, recuperargpt restaura o espelho, ext, fat e exfat corrigem cópias de volumes.",
+    "oficina": "Somente cópias preparadas pelo operador. quarentena isola uma cópia com indicador SHA-256 local. grub, fstab, entrada (systemd-boot), efi, bootmgr, bcd e initrd restauram backups .good revisados, gpt ou mbr movem, ampliar aumenta a partição, novagpt e novambr iniciam imagem vazia, recuperargpt restaura o espelho, ext, fat e exfat corrigem cópias de volumes.",
     "linux_offline": "configuração de nomes do Linux montado em /mnt/rescue-target, somente se o relato indicar esse alvo",
     "links": "interfaces não loopback, portadora e endereçamento IPv4",
     "rotas": "rotas padrão IPv4 e IPv6",

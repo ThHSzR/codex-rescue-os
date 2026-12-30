@@ -13,12 +13,13 @@ from rescue_os.core import append_audit
 TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin")
 
 if __package__:
-    from . import workshop, nextboot, recovery, offline as foreign
+    from . import workshop, nextboot, recovery, remote, offline as foreign
 else:
     import workshop
     import nextboot
     import recovery
     import offline as foreign
+    import remote
 
 LOG = Path.home()/".local/state/rescue-os/audit.jsonl"
 TOOLS = {
@@ -34,6 +35,7 @@ TOOLS = {
     "offline": "journalctl systemctl chroot clamscan sha256sum",
 }
 CATALOG = {
+    "triagem": "indicadores SHA-256 offline na cópia, sem execução",
     "volumes": "LVM, RAID, LUKS, BitLocker, discos ausentes e dependências ativas",
     "redelocal": "DHCP, rotas padrão, DNS e vizinhos em falha, sem tráfego ativo",
     "sistema": "Windows e Linux offline, BCD, registro, hibernação, EFI, kernels e fstab",
@@ -139,6 +141,8 @@ def volumes(rows,sysroot=Path("/sys/class/block")):
 
 
 def collect(name):
+    if name=="triagem":
+        return workshop.triage()
     if name=="volumes":
         rows=json.loads(command("lsblk","-Jl","-o","TYPE,FSTYPE"))["blockdevices"]
         return volumes(rows)
@@ -244,14 +248,23 @@ def panel():
         for key,label in CATALOG.items():
             print(" *" if key in favorites else "  ",f"{key:13}",label)
         print("  ?texto buscar   +nome favorito   * favoritos   exportar")
-        print("  oficina   bootnext   resgate   perfis   0 voltar")
+        print("  oficina   bootnext   resgate   perfis   ssh   0 voltar")
         key=input("  Bancada > ").strip().lower()
         if key in ("","0"):
             return
         if key.startswith("+") and key[1:] in CATALOG:
             favorites.symmetric_difference_update([key[1:]])
             continue
-        if key=="perfis":
+        if key=="ssh":
+            summary={k:run(k) for k in ("placa","energia","volumes","redelocal")}
+            def record(status):
+                append_audit(LOG,str(os.getuid()),"bancada.ssh",status,{})
+            try:
+                remote.manual((json.dumps(summary,sort_keys=True)+"\n").encode(),record)
+            except (OSError,ValueError,subprocess.SubprocessError):
+                record("indisponivel")
+                print("SSH indisponível. Confira a rede, o pacote e a chave pública.")
+        elif key=="perfis":
             foreign.manual()
         elif key=="resgate":
             recovery.acquire()

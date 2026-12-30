@@ -21,7 +21,7 @@ TOOLS_PATH="/usr/sbin:/usr/bin:/sbin:/bin:"+str(Path.home()/".rescue/toolkit/bin
 
 ROOT = Path.home()/".local/state/rescue-os/oficina"
 LOG = ROOT.parent/"audit.jsonl"
-TARGET = {**bootfiles.FILES,**dict.fromkeys(partition.ACTIONS,"disk.img"),"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
+TARGET = {"quarentena":"amostra.bin",**bootfiles.FILES,**dict.fromkeys(partition.ACTIONS,"disk.img"),"grub":"grub.cfg","gpt":"disk.img","ext":"volume.ext4","fat":"volume.fat","exfat":"volume.exfat"}
 LIMIT = 256 * 1024**2
 
 
@@ -73,11 +73,33 @@ def geometry(path):
     return table,p
 
 
+def indicators():
+    path=ROOT/"indicadores.sha256"
+    check(path.lstat().st_size<=1024*1024,"Lista excede 1 MiB")
+    data=read(path.name)
+    rows=data.splitlines()
+    check(0<len(rows)<=16000 and all(re.fullmatch(rb"[a-fA-F0-9]{64}",row) for row in rows),
+          "Use um SHA-256 hexadecimal por linha")
+    return sha(data),{row.decode().lower() for row in rows}
+
+
+def triage():
+    private()
+    _,known=indicators()
+    sample=read("amostra.bin")
+    return {"indicadores_unicos":len(known),"coincidencia_exata":sha(sample) in known,
+            "escopo":"uma cópia. Ausência de correspondência não prova segurança"}
+
+
 def inspect(action):
     private()
     check(action in TARGET,"Operação desconhecida")
     data=read(TARGET[action])
     stamp={"alvo":sha(data)}
+    if action=="quarentena":
+        stamp["lista"],known=indicators()
+        check(stamp["alvo"] in known,"Amostra fora da lista de indicadores")
+        check(not data.startswith(b"LAZARUS:QUARANTINE:"),"Cópia já isolada")
     if action in bootfiles.FILES:
         source=read(TARGET[action]+".good")
         check(source!=data,"Arquivos já são iguais")
@@ -136,6 +158,10 @@ def offers():
 
 
 def transform(action,path,stamp):
+    if action=="quarentena":
+        check(sha(path.read_bytes())==stamp["alvo"],"Cópia divergente")
+        path.write_bytes(b"LAZARUS:QUARANTINE:"+stamp["alvo"].encode()+b"\n")
+        return
     if action in bootfiles.FILES:
         source=read(TARGET[action]+".good")
         check(sha(source)==stamp["origem"],"Backup alterado")
@@ -221,7 +247,7 @@ def commit(action,stamp,confirm=input,undo=None):
     code=secrets.token_hex(4)
     started=time.monotonic()
     print("Somente arquivo de trabalho",path,"\n",stamp)
-    print("Restaurar "+undo if undo else {**partition.ACTIONS,**dict.fromkeys(bootfiles.FILES,"Substituir cópia pelo backup .good revisado. Confira origem e compatibilidade."),"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
+    print("Restaurar "+undo if undo else {"quarentena":"Isolar a cópia em checkpoint privado sem execução e substituir por recibo",**partition.ACTIONS,**dict.fromkeys(bootfiles.FILES,"Substituir cópia pelo backup .good revisado. Confira origem e compatibilidade."),"fat":"Corrigir FAT na cópia","exfat":"Corrigir exFAT na cópia","grub":"Substituir configuração pela cópia revisada",
           "gpt":"Mover partição e limpar os setores de origem na cópia",
           "ext":"Corrigir sistema ext na cópia com e2fsck -p"}[action])
     answer=confirm(f"Digite {code} para autorizar ou Enter para cancelar > ")
@@ -279,6 +305,7 @@ def manual():
     print("Somente cópias. Nenhum disco físico será atualizado.")
     print("disk.img • novagpt ou novambr exigem imagem vazia. recuperargpt usa o espelho.")
     print("gpt e mbr usam setor.txt. ampliar usa tamanho.txt (tamanho final em setores).")
+    print("quarentena • amostra.bin e indicadores.sha256. O retorno recupera os bytes, sem execução.")
     print("Backup revisado com sufixo .good",bootfiles.FILES)
     choice=input("Ação ("+", ".join(TARGET)+") ou voltar <ação> <checkpoint> > ").split()
     if len(choice)==1 and choice[0] in TARGET:

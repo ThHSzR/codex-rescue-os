@@ -1,0 +1,3 @@
+{"phase": "failed_mount", "markers": ["LAZARUS-MOUNT-FAILED", "LAZARUS-HTTP-FAILED"], "control_ok": true, "passed": true}
+{"phase": "repaired", "markers": ["LAZARUS-MOUNT-OK", "LAZARUS-HTTP-OK"], "control_ok": true, "passed": true}
+{"phase": "rolled_back", "markers": ["LAZARUS-MOUNT-FAILED", "LAZARUS-HTTP-FAILED"], "control_ok": true, "passed": true}
